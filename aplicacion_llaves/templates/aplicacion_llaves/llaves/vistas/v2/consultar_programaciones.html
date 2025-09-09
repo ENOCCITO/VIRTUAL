@@ -1,0 +1,1374 @@
+{% extends 'aplicacion_llaves/llaves/vistas/v2/base_v2.html' %}
+
+{% block title %}Gestión de Programaciones - Sistema V2{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header con gradiente -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg" style="background: linear-gradient(135deg, #f6c23e 0%, #f8b500 100%);">
+                <div class="card-body text-white p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1 class="h2 mb-1 fw-bold">
+                                <i class="fas fa-calendar-alt me-3"></i>Gestión de Programaciones
+                            </h1>
+                            <p class="mb-0 opacity-75">Configure horarios y programaciones del sistema</p>
+                        </div>
+                        <div>
+                            <button class="btn btn-light btn-lg shadow-sm" data-bs-toggle="modal" data-bs-target="#modalAgregarProgramacion">
+                                <i class="fas fa-plus me-2"></i>Agregar Programación
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas mejoradas -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #f6c23e;">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <div class="text-xs fw-bold text-uppercase text-warning mb-1">
+                                Total Programaciones
+                            </div>
+                            <div class="h2 mb-0 fw-bold text-gray-800">{{ total_programaciones }}</div>
+                            <div class="text-warning small">
+                                <i class="fas fa-arrow-up"></i> 15% este mes
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="bg-warning bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-calendar-alt fa-2x text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #1cc88a;">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <div class="text-xs fw-bold text-uppercase text-success mb-1">
+                                Programaciones Activas
+                            </div>
+                            <div class="h2 mb-0 fw-bold text-gray-800">{{ programaciones_activas }}</div>
+                            <div class="text-success small">
+                                <i class="fas fa-check-circle"></i> {{ porcentaje_activas|floatformat:1 }}% del total
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="bg-success bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-check-circle fa-2x text-success"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #4e73df;">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <div class="text-xs fw-bold text-uppercase text-primary mb-1">
+                                Día Completo
+                            </div>
+                            <div class="h2 mb-0 fw-bold text-gray-800">{{ dia_completo }}</div>
+                            <div class="text-primary small">
+                                <i class="fas fa-clock"></i> {{ porcentaje_dia_completo|floatformat:1 }}% del total
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-clock fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #e74a3b;">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <div class="text-xs fw-bold text-uppercase text-danger mb-1">
+                                Medio Día
+                            </div>
+                            <div class="h2 mb-0 fw-bold text-gray-800">{{ medio_dia }}</div>
+                            <div class="text-danger small">
+                                <i class="fas fa-hourglass-half"></i> {{ porcentaje_medio_dia|floatformat:1 }}% del total
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="bg-danger bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-hourglass-half fa-2x text-danger"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtros mejorados -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3 border-0">
+                    <h6 class="m-0 fw-bold text-primary">
+                        <i class="fas fa-filter me-2"></i>Filtros Avanzados
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <form method="get" class="row g-3">
+                        <div class="col-md-3">
+                            <label for="search" class="form-label fw-semibold">
+                                <i class="fas fa-search me-1"></i>Buscar
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="search" name="search" 
+                                   value="{{ search_query }}" placeholder="Nombre, descripción...">
+                        </div>
+                        <div class="col-md-2">
+                            <label for="tipo" class="form-label fw-semibold">
+                                <i class="fas fa-tag me-1"></i>Tipo
+                            </label>
+                            <select class="form-select form-select-lg" id="tipo" name="tipo">
+                                <option value="">Todos</option>
+                                <option value="DIA_COMPLETO" {% if filter_tipo == 'DIA_COMPLETO' %}selected{% endif %}>Día Completo</option>
+                                <option value="MEDIO_DIA" {% if filter_tipo == 'MEDIO_DIA' %}selected{% endif %}>Medio Día</option>
+                                <option value="HORARIO_ESPECIFICO" {% if filter_tipo == 'HORARIO_ESPECIFICO' %}selected{% endif %}>Horario Específico</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="dia" class="form-label fw-semibold">
+                                <i class="fas fa-calendar-day me-1"></i>Día
+                            </label>
+                            <select class="form-select form-select-lg" id="dia" name="dia">
+                                <option value="">Todos</option>
+                                <option value="LUNES" {% if filter_dia == 'LUNES' %}selected{% endif %}>Lunes</option>
+                                <option value="MARTES" {% if filter_dia == 'MARTES' %}selected{% endif %}>Martes</option>
+                                <option value="MIERCOLES" {% if filter_dia == 'MIERCOLES' %}selected{% endif %}>Miércoles</option>
+                                <option value="JUEVES" {% if filter_dia == 'JUEVES' %}selected{% endif %}>Jueves</option>
+                                <option value="VIERNES" {% if filter_dia == 'VIERNES' %}selected{% endif %}>Viernes</option>
+                                <option value="SABADO" {% if filter_dia == 'SABADO' %}selected{% endif %}>Sábado</option>
+                                <option value="DOMINGO" {% if filter_dia == 'DOMINGO' %}selected{% endif %}>Domingo</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="activa" class="form-label fw-semibold">
+                                <i class="fas fa-toggle-on me-1"></i>Estado
+                            </label>
+                            <select class="form-select form-select-lg" id="activa" name="activa">
+                                <option value="">Todos</option>
+                                <option value="true" {% if filter_activa == 'true' %}selected{% endif %}>Activa</option>
+                                <option value="false" {% if filter_activa == 'false' %}selected{% endif %}>Inactiva</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="page_size" class="form-label fw-semibold">
+                                <i class="fas fa-list me-1"></i>Por página
+                            </label>
+                            <select class="form-select form-select-lg" id="page_size" name="page_size">
+                                <option value="10" {% if page_size == 10 %}selected{% endif %}>10</option>
+                                <option value="20" {% if page_size == 20 %}selected{% endif %}>20</option>
+                                <option value="50" {% if page_size == 50 %}selected{% endif %}>50</option>
+                            </select>
+                        </div>
+                        <div class="col-md-1 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista de programaciones -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3 border-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 fw-bold text-primary">
+                            <i class="fas fa-calendar-check me-2"></i>Programaciones del Sistema
+                        </h6>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-primary btn-sm" onclick="cambiarVista('grid')">
+                                <i class="fas fa-th-large me-1"></i>Grid
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" onclick="cambiarVista('list')">
+                                <i class="fas fa-list me-1"></i>Lista
+                            </button>
+                            <button class="btn btn-outline-success btn-sm" onclick="exportarExcel()">
+                                <i class="fas fa-file-excel me-1"></i>Exportar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if programaciones %}
+                    <!-- Vista Grid -->
+                    <div id="vista-grid" class="row g-4">
+                        {% for programacion in programaciones %}
+                        <div class="col-xl-4 col-lg-6 col-md-6">
+                            <div class="card border-0 shadow-sm h-100 programacion-card">
+                                <div class="card-body p-4">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-warning bg-opacity-10 rounded-circle p-3 me-3">
+                                                <i class="fas fa-calendar-alt fa-2x text-warning"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="fw-bold text-primary mb-1">{{ programacion.nombre }}</h5>
+                                                <span class="badge bg-info bg-opacity-10 text-info border border-info">
+                                                    <i class="fas fa-tag me-1"></i>{{ programacion.tipo_programacion }}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="dropdown">
+                                            <button class="btn btn-link text-muted p-0" type="button" data-bs-toggle="dropdown">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item" href="#" onclick="verDetalles({{ programacion.id }})">
+                                                    <i class="fas fa-eye me-2"></i>Ver Detalles
+                                                </a></li>
+                                                <li><a class="dropdown-item" href="#" onclick="editarProgramacion({{ programacion.id }})">
+                                                    <i class="fas fa-edit me-2"></i>Editar
+                                                </a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item text-danger" href="#" onclick="eliminarProgramacion({{ programacion.id }})">
+                                                    <i class="fas fa-trash me-2"></i>Eliminar
+                                                </a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <p class="text-muted mb-2">{{ programacion.descripcion|default:"Sin descripción" }}</p>
+                                        <div class="d-flex align-items-center text-muted small mb-2">
+                                            <i class="fas fa-calendar-day me-2"></i>
+                                            <span>{{ programacion.get_dia_semana_display }}</span>
+                                        </div>
+                                        <div class="d-flex align-items-center text-muted small">
+                                            <i class="fas fa-clock me-2"></i>
+                                            <span>{{ programacion.hora_inicio|time:"H:i" }} - {{ programacion.hora_fin|time:"H:i" }}</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-6">
+                                            <div class="text-center p-2 bg-light rounded">
+                                                <div class="fw-bold text-primary">{{ programacion.duracion_horas|default:"0" }}h</div>
+                                                <small class="text-muted">Duración</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="text-center p-2 bg-light rounded">
+                                                <div class="fw-bold text-success">{{ programacion.capacidad_maxima|default:"0" }}</div>
+                                                <small class="text-muted">Capacidad</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            {% if programacion.activa %}
+                                            <span class="badge bg-success bg-opacity-10 text-success border border-success">
+                                                <i class="fas fa-check-circle me-1"></i>Activa
+                                            </span>
+                                            {% else %}
+                                            <span class="badge bg-danger bg-opacity-10 text-danger border border-danger">
+                                                <i class="fas fa-times-circle me-1"></i>Inactiva
+                                            </span>
+                                            {% endif %}
+                                        </div>
+                                        <div>
+                                            {% if programacion.tipo_programacion == 'DIA_COMPLETO' %}
+                                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary">
+                                                <i class="fas fa-clock me-1"></i>Día Completo
+                                            </span>
+                                            {% elif programacion.tipo_programacion == 'MEDIO_DIA' %}
+                                            <span class="badge bg-warning bg-opacity-10 text-warning border border-warning">
+                                                <i class="fas fa-hourglass-half me-1"></i>Medio Día
+                                            </span>
+                                            {% else %}
+                                            <span class="badge bg-info bg-opacity-10 text-info border border-info">
+                                                <i class="fas fa-clock me-1"></i>Específico
+                                            </span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Vista Lista (oculta por defecto) -->
+                    <div id="vista-lista" class="d-none">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="border-0 fw-semibold text-primary">Programación</th>
+                                        <th class="border-0 fw-semibold text-primary">Tipo</th>
+                                        <th class="border-0 fw-semibold text-primary">Día</th>
+                                        <th class="border-0 fw-semibold text-primary">Horario</th>
+                                        <th class="border-0 fw-semibold text-primary">Duración</th>
+                                        <th class="border-0 fw-semibold text-primary">Estado</th>
+                                        <th class="border-0 fw-semibold text-primary text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for programacion in programaciones %}
+                                    <tr class="align-middle">
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="bg-warning bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                                    <i class="fas fa-calendar-alt text-warning"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="fw-semibold">{{ programacion.nombre }}</div>
+                                                    <small class="text-muted">{{ programacion.descripcion|default:"Sin descripción"|truncatechars:50 }}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info bg-opacity-10 text-info border border-info">
+                                                <i class="fas fa-tag me-1"></i>{{ programacion.tipo_programacion }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="fw-semibold">{{ programacion.get_dia_semana_display }}</div>
+                                        </td>
+                                        <td>
+                                            <div class="fw-semibold">{{ programacion.hora_inicio|time:"H:i" }} - {{ programacion.hora_fin|time:"H:i" }}</div>
+                                        </td>
+                                        <td>
+                                            <div class="fw-semibold">{{ programacion.duracion_horas|default:"0" }} horas</div>
+                                            <small class="text-muted">{{ programacion.capacidad_maxima|default:"0" }} personas</small>
+                                        </td>
+                                        <td>
+                                            {% if programacion.activa %}
+                                            <span class="badge bg-success bg-opacity-10 text-success border border-success">
+                                                <i class="fas fa-check-circle me-1"></i>Activa
+                                            </span>
+                                            {% else %}
+                                            <span class="badge bg-danger bg-opacity-10 text-danger border border-danger">
+                                                <i class="fas fa-times-circle me-1"></i>Inactiva
+                                            </span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <div class="d-flex justify-content-center gap-1">
+                                                <button class="btn btn-info btn-sm" onclick="verDetalles({{ programacion.id }})" title="Ver Detalles">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn btn-primary btn-sm" onclick="editarProgramacion({{ programacion.id }})" title="Editar">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="btn btn-danger btn-sm" onclick="eliminarProgramacion({{ programacion.id }})" title="Eliminar">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Paginación mejorada -->
+                    {% if page_obj.has_other_pages %}
+                    <div class="card-footer bg-white border-0 mt-4">
+                        <nav aria-label="Paginación">
+                            <ul class="pagination justify-content-center mb-0">
+                                {% if page_obj.has_previous %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}&search={{ search_query }}&tipo={{ filter_tipo }}&dia={{ filter_dia }}&activa={{ filter_activa }}&page_size={{ page_size }}">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </a>
+                                </li>
+                                {% endif %}
+
+                                {% for num in page_obj.paginator.page_range %}
+                                {% if page_obj.number == num %}
+                                <li class="page-item active">
+                                    <span class="page-link">{{ num }}</span>
+                                </li>
+                                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ num }}&search={{ search_query }}&tipo={{ filter_tipo }}&dia={{ filter_dia }}&activa={{ filter_activa }}&page_size={{ page_size }}">{{ num }}</a>
+                                </li>
+                                {% endif %}
+                                {% endfor %}
+
+                                {% if page_obj.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ page_obj.next_page_number }}&search={{ search_query }}&tipo={{ filter_tipo }}&dia={{ filter_dia }}&activa={{ filter_activa }}&page_size={{ page_size }}">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </a>
+                                </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                    </div>
+                    {% endif %}
+
+                    {% else %}
+                    <div class="text-center py-5">
+                        <div class="mb-4">
+                            <i class="fas fa-calendar-alt fa-4x text-muted opacity-50"></i>
+                        </div>
+                        <h5 class="text-muted mb-2">No se encontraron programaciones</h5>
+                        <p class="text-muted mb-4">No hay registros que coincidan con los filtros aplicados</p>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAgregarProgramacion">
+                            <i class="fas fa-plus me-2"></i>Agregar Primera Programación
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Agregar Programación Mejorado -->
+<div class="modal fade" id="modalAgregarProgramacion" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <!-- Header moderno con gradiente -->
+            <div class="modal-header border-0 bg-gradient text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <h5 class="modal-title fw-bold fs-4">
+                    <i class="fas fa-calendar-plus me-3"></i>Agregar Nueva Programación
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            
+            <form id="formAgregarProgramacion">
+                <div class="modal-body p-4">
+                    <!-- Información del sistema -->
+                    <div class="alert alert-info border-0 bg-light-info text-info mb-4 rounded-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-info-circle fs-4 me-3"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Sistema de Programaciones</h6>
+                                <p class="mb-0 small">Complete la información para crear una nueva programación en el sistema. Los campos marcados con * son obligatorios.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pestañas de navegación -->
+                    <ul class="nav nav-tabs nav-fill mb-4" id="programacionTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-semibold" id="info-basica-tab" data-bs-toggle="tab" data-bs-target="#info-basica" type="button" role="tab">
+                                <i class="fas fa-info-circle me-2"></i>Información Básica
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold" id="horarios-tab" data-bs-toggle="tab" data-bs-target="#horarios" type="button" role="tab">
+                                <i class="fas fa-clock me-2"></i>Horarios y Fechas
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold" id="detalles-tab" data-bs-toggle="tab" data-bs-target="#detalles" type="button" role="tab">
+                                <i class="fas fa-cog me-2"></i>Detalles Adicionales
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Contenido de las pestañas -->
+                    <div class="tab-content" id="programacionTabContent">
+                        <!-- Pestaña: Información Básica -->
+                        <div class="tab-pane fade show active" id="info-basica" role="tabpanel">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control form-control-lg" id="nombre" name="nombre" placeholder="Nombre de la programación" required>
+                                        <label for="nombre" class="fw-semibold">
+                                            <i class="fas fa-calendar me-2"></i>Nombre de la Programación *
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select form-select-lg" id="ambiente_id" name="ambiente_id" required>
+                                            <option value="">Seleccionar ambiente</option>
+                                            {% for ambiente in ambientes %}
+                                            <option value="{{ ambiente.id }}">{{ ambiente.nombre }} - {{ ambiente.tipo_ambiente|default:"Sin tipo" }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="ambiente_id" class="fw-semibold">
+                                            <i class="fas fa-building me-2"></i>Ambiente *
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select form-select-lg" id="personal_id" name="personal_id" required>
+                                            <option value="">Seleccionar instructor</option>
+                                            {% for persona in personal %}
+                                            <option value="{{ persona.id }}">{{ persona.nombres }} {{ persona.apellidos }} - {{ persona.tipo_personal }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="personal_id" class="fw-semibold">
+                                            <i class="fas fa-user-tie me-2"></i>Instructor Principal *
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select form-select-lg" id="personal_secundario_id" name="personal_secundario_id">
+                                            <option value="">Seleccionar instructor secundario</option>
+                                            {% for persona in personal %}
+                                            <option value="{{ persona.id }}">{{ persona.nombres }} {{ persona.apellidos }} - {{ persona.tipo_personal }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="personal_secundario_id" class="fw-semibold">
+                                            <i class="fas fa-user-friends me-2"></i>Instructor Secundario
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select form-select-lg" id="tipo_programacion" name="tipo_programacion" required>
+                                            <option value="">Seleccionar tipo</option>
+                                            <option value="DIA_COMPLETO">Día Completo</option>
+                                            <option value="MEDIO_DIA">Medio Día</option>
+                                            <option value="HORARIO_ESPECIFICO">Horario Específico</option>
+                                        </select>
+                                        <label for="tipo_programacion" class="fw-semibold">
+                                            <i class="fas fa-tag me-2"></i>Tipo de Programación *
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pestaña: Horarios y Fechas -->
+                        <div class="tab-pane fade" id="horarios" role="tabpanel">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select form-select-lg" id="dia_semana" name="dia_semana" required>
+                                            <option value="">Seleccionar día</option>
+                                            <option value="LUNES">Lunes</option>
+                                            <option value="MARTES">Martes</option>
+                                            <option value="MIERCOLES">Miércoles</option>
+                                            <option value="JUEVES">Jueves</option>
+                                            <option value="VIERNES">Viernes</option>
+                                            <option value="SABADO">Sábado</option>
+                                            <option value="DOMINGO">Domingo</option>
+                                        </select>
+                                        <label for="dia_semana" class="fw-semibold">
+                                            <i class="fas fa-calendar-day me-2"></i>Día de la Semana *
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select form-select-lg" id="activa" name="activa" required>
+                                            <option value="">Seleccionar estado</option>
+                                            <option value="true">Activa</option>
+                                            <option value="false">Inactiva</option>
+                                        </select>
+                                        <label for="activa" class="fw-semibold">
+                                            <i class="fas fa-toggle-on me-2"></i>Estado *
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="time" class="form-control form-control-lg" id="hora_inicio" name="hora_inicio" required>
+                                        <label for="hora_inicio" class="fw-semibold">
+                                            <i class="fas fa-clock me-2"></i>Hora de Inicio *
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="time" class="form-control form-control-lg" id="hora_fin" name="hora_fin" required>
+                                        <label for="hora_fin" class="fw-semibold">
+                                            <i class="fas fa-clock me-2"></i>Hora de Fin *
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="date" class="form-control form-control-lg" id="fecha_inicio" name="fecha_inicio" required>
+                                        <label for="fecha_inicio" class="fw-semibold">
+                                            <i class="fas fa-calendar-plus me-2"></i>Fecha de Inicio *
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="date" class="form-control form-control-lg" id="fecha_fin" name="fecha_fin">
+                                        <label for="fecha_fin" class="fw-semibold">
+                                            <i class="fas fa-calendar-minus me-2"></i>Fecha de Fin
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pestaña: Detalles Adicionales -->
+                        <div class="tab-pane fade" id="detalles" role="tabpanel">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control form-control-lg" id="duracion_horas" name="duracion_horas" min="0" step="0.5">
+                                        <label for="duracion_horas" class="fw-semibold">
+                                            <i class="fas fa-hourglass-half me-2"></i>Duración (horas)
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control form-control-lg" id="capacidad_maxima" name="capacidad_maxima" min="0">
+                                        <label for="capacidad_maxima" class="fw-semibold">
+                                            <i class="fas fa-users me-2"></i>Capacidad Máxima
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="descripcion" name="descripcion" rows="3" placeholder="Descripción de la programación"></textarea>
+                                        <label for="descripcion" class="fw-semibold">
+                                            <i class="fas fa-align-left me-2"></i>Descripción
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="observaciones" name="observaciones" rows="2" placeholder="Observaciones adicionales"></textarea>
+                                        <label for="observaciones" class="fw-semibold">
+                                            <i class="fas fa-sticky-note me-2"></i>Observaciones
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="notas" name="notas" rows="2" placeholder="Notas importantes"></textarea>
+                                        <label for="notas" class="fw-semibold">
+                                            <i class="fas fa-clipboard-list me-2"></i>Notas
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="card border-0 bg-light-primary">
+                                        <div class="card-body p-3">
+                                            <label for="color" class="form-label fw-semibold text-primary mb-2">
+                                                <i class="fas fa-palette me-2"></i>Color de Identificación
+                                            </label>
+                                            <div class="d-flex align-items-center">
+                                                <input type="color" class="form-control form-control-color me-3" id="color" name="color" value="#f6c23e" style="width: 60px; height: 60px;">
+                                                <div class="small text-muted">
+                                                    <div>Color para identificar</div>
+                                                    <div>la programación</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer moderno -->
+                <div class="modal-footer border-0 bg-light p-4">
+                    <div class="d-flex justify-content-between w-100">
+                        <button type="button" class="btn btn-outline-secondary btn-lg px-4" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-2"></i>Cancelar
+                        </button>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-info btn-lg px-4" onclick="resetForm()">
+                                <i class="fas fa-undo me-2"></i>Limpiar
+                            </button>
+                            <button type="submit" class="btn btn-primary btn-lg px-4 shadow-sm">
+                                <i class="fas fa-save me-2"></i>Guardar Programación
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Variables globales
+let vistaActual = 'grid';
+
+// Función para cambiar vista
+function cambiarVista(tipo) {
+    vistaActual = tipo;
+    
+    if (tipo === 'grid') {
+        $('#vista-grid').removeClass('d-none');
+        $('#vista-lista').addClass('d-none');
+        $('button[onclick="cambiarVista(\'grid\')"]').addClass('active');
+        $('button[onclick="cambiarVista(\'list\')"]').removeClass('active');
+    } else {
+        $('#vista-grid').addClass('d-none');
+        $('#vista-lista').removeClass('d-none');
+        $('button[onclick="cambiarVista(\'grid\')"]').removeClass('active');
+        $('button[onclick="cambiarVista(\'list\')"]').addClass('active');
+    }
+}
+
+// Función para agregar programación
+$('#formAgregarProgramacion').on('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const $btn = $(this).find('button[type="submit"]');
+    const originalText = $btn.html();
+    
+    $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i>Guardando...');
+    
+    $.ajax({
+        url: '{% url "agregar_programacion_ajax" %}',
+        type: 'POST',
+        data: formData,
+        processData: false,
+        contentType: false,
+        success: function(response) {
+            if (response.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Programación agregada exitosamente!',
+                    text: response.message,
+                    confirmButtonText: 'Aceptar'
+                });
+                $('#modalAgregarProgramacion').modal('hide');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error al agregar programación',
+                    text: response.message,
+                    confirmButtonText: 'Aceptar'
+                });
+            }
+        },
+        error: function() {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error de conexión',
+                text: 'No se pudo conectar con el servidor',
+                confirmButtonText: 'Aceptar'
+            });
+        },
+        complete: function() {
+            $btn.prop('disabled', false).html(originalText);
+        }
+    });
+});
+
+// Función para ver detalles
+function verDetalles(programacionId) {
+    $.ajax({
+        url: `{% url 'obtener_programacion_ajax' 0 %}`.replace('0', programacionId),
+        type: 'GET',
+        success: function(response) {
+            if (response.success) {
+                const programacion = response.programacion;
+                
+                Swal.fire({
+                    title: `Detalles de la Programación`,
+                    html: `
+                        <div class="text-start">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <strong>Ambiente:</strong> ${programacion.ambiente_nombre}<br>
+                                    <strong>Personal Principal:</strong> ${programacion.personal_nombre}<br>
+                                    <strong>Personal Secundario:</strong> ${programacion.personal_secundario_nombre || 'No asignado'}<br>
+                                    <strong>Tipo:</strong> ${programacion.tipo_programacion}<br>
+                                    <strong>Estado:</strong> ${programacion.activo ? 'Activa' : 'Inactiva'}
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Fecha Inicio:</strong> ${programacion.fecha_inicio}<br>
+                                    <strong>Fecha Fin:</strong> ${programacion.fecha_fin || 'No especificada'}<br>
+                                    <strong>Día Semana:</strong> ${programacion.dia_semana || 'No especificado'}<br>
+                                    <strong>Hora Inicio:</strong> ${programacion.hora_inicio || 'No especificada'}<br>
+                                    <strong>Hora Fin:</strong> ${programacion.hora_fin || 'No especificada'}
+                                </div>
+                            </div>
+                            <hr>
+                            <strong>Notas:</strong><br>
+                            <p class="mb-2">${programacion.notas || 'Sin notas'}</p>
+                            <hr>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <strong>Creado:</strong> ${programacion.created_at}
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Estado Actual:</strong> ${programacion.esta_activa ? 'Activa' : 'Inactiva'}
+                                </div>
+                            </div>
+                        </div>
+                    `,
+                    width: '700px',
+                    confirmButtonText: 'Cerrar'
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: response.message,
+                    confirmButtonText: 'Aceptar'
+                });
+            }
+        },
+        error: function() {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error de conexión',
+                text: 'No se pudo conectar con el servidor',
+                confirmButtonText: 'Aceptar'
+            });
+        }
+    });
+}
+
+// Función para editar programación
+function editarProgramacion(programacionId) {
+    programacionIdEdit = programacionId; // Establecer el ID para la edición
+    $.ajax({
+        url: `{% url 'obtener_programacion_ajax' 0 %}`.replace('0', programacionId),
+        type: 'GET',
+        success: function(response) {
+            if (response.success) {
+                const programacion = response.programacion;
+                
+                // Llenar el formulario de edición
+                $('#edit_programacion_id').val(programacion.id);
+                $('#edit_ambiente_id').val(programacion.ambiente_id);
+                $('#edit_personal_id').val(programacion.personal_id);
+                $('#edit_personal_secundario_id').val(programacion.personal_secundario_id || '');
+                $('#edit_tipo_programacion').val(programacion.tipo_programacion);
+                $('#edit_dia_semana').val(programacion.dia_semana || '');
+                $('#edit_hora_inicio').val(programacion.hora_inicio || '');
+                $('#edit_hora_fin').val(programacion.hora_fin || '');
+                $('#edit_fecha_inicio').val(programacion.fecha_inicio);
+                $('#edit_fecha_fin').val(programacion.fecha_fin || '');
+                $('#edit_notas').val(programacion.notas || '');
+                $('#edit_activo').prop('checked', programacion.activo);
+                
+                // Abrir modal
+                $('#modalEditarProgramacion').modal('show');
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: response.message,
+                    confirmButtonText: 'Aceptar'
+                });
+            }
+        },
+        error: function() {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error de conexión',
+                text: 'No se pudo conectar con el servidor',
+                confirmButtonText: 'Aceptar'
+            });
+        }
+    });
+}
+
+// Función para eliminar programación
+function eliminarProgramacion(programacionId) {
+    Swal.fire({
+        title: '¿Eliminar programación?',
+        text: '¿Está seguro de que desea eliminar esta programación? Esta acción no se puede deshacer.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Sí, eliminar',
+        cancelButtonText: 'Cancelar'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajax({
+                url: `{% url 'eliminar_programacion_ajax' 0 %}`.replace('0', programacionId),
+                type: 'POST',
+                data: {
+                    csrfmiddlewaretoken: '{{ csrf_token }}'
+                },
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: '¡Programación eliminada exitosamente!',
+                            text: response.message,
+                            confirmButtonText: 'Aceptar'
+                        });
+                        setTimeout(() => {
+                            location.reload();
+                        }, 1500);
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: response.message,
+                            confirmButtonText: 'Aceptar'
+                        });
+                    }
+                },
+                error: function() {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error de conexión',
+                        text: 'No se pudo conectar con el servidor',
+                        confirmButtonText: 'Aceptar'
+                    });
+                }
+            });
+        }
+    });
+}
+
+// Función para exportar a Excel
+function exportarExcel() {
+    Swal.fire({
+        icon: 'info',
+        title: 'Función en desarrollo',
+        text: 'Próximamente: Exportación a Excel',
+        confirmButtonText: 'Aceptar'
+    });
+}
+
+// Animaciones al cargar la página
+$(document).ready(function() {
+    // Animar las tarjetas de estadísticas
+    $('.card').each(function(index) {
+        $(this).css('opacity', '0').animate({
+            opacity: 1
+        }, 500 + (index * 100));
+    });
+    
+    // Animar las tarjetas de programaciones
+    $('.programacion-card').each(function(index) {
+        $(this).css('opacity', '0').animate({
+            opacity: 1
+        }, 300 + (index * 50));
+    });
+    
+    // Tooltips
+    $('[title]').tooltip();
+    
+    // Marcar vista grid como activa por defecto
+    $('button[onclick="cambiarVista(\'grid\')"]').addClass('active');
+    
+    // Configurar modal de agregar programación
+    $('#modalAgregarProgramacion').on('show.bs.modal', function () {
+        // Establecer fecha de inicio como hoy
+        const today = new Date().toISOString().split('T')[0];
+        $('#fecha_inicio').val(today);
+        
+        // Limpiar otros campos
+        $('#nombre').val('');
+        $('#ambiente_id').val('');
+        $('#personal_id').val('');
+        $('#personal_secundario_id').val('');
+        $('#tipo_programacion').val('');
+        $('#dia_semana').val('');
+        $('#hora_inicio').val('');
+        $('#hora_fin').val('');
+        $('#fecha_fin').val('');
+        $('#duracion_horas').val('');
+        $('#capacidad_maxima').val('');
+        $('#descripcion').val('');
+        $('#observaciones').val('');
+        $('#notas').val('');
+        $('#color').val('#f6c23e');
+        $('#activa').val('true');
+    });
+});
+
+// Variables para edición de programaciones
+let programacionIdEdit = null;
+
+// Manejo del formulario de edición
+$('#formEditarProgramacion').on('submit', function(e) {
+    e.preventDefault();
+    
+    const $form = $(this);
+    const $btn = $form.find('button[type="submit"]');
+    const originalText = $btn.html();
+    
+    $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i>Actualizando...');
+    
+    const formData = new FormData(this);
+    formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+    
+    $.ajax({
+        url: `{% url 'editar_programacion_ajax' 0 %}`.replace('0', programacionIdEdit),
+        type: 'POST',
+        data: formData,
+        processData: false,
+        contentType: false,
+        success: function(response) {
+            if (response.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Programación actualizada exitosamente!',
+                    text: response.message,
+                    confirmButtonText: 'Aceptar'
+                });
+                $('#modalEditarProgramacion').modal('hide');
+                setTimeout(() => {
+                    location.reload();
+                }, 1500);
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: response.message,
+                    confirmButtonText: 'Aceptar'
+                });
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error('Error AJAX:', error);
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Error de conexión al actualizar programación',
+                confirmButtonText: 'Aceptar'
+            });
+        },
+        complete: function() {
+            $btn.prop('disabled', false).html(originalText);
+        }
+    });
+});
+
+// Actualizar programacionIdEdit cuando se abre el modal
+$('#modalEditarProgramacion').on('show.bs.modal', function() {
+    // programacionIdEdit se establece en la función editarProgramacion
+    console.log('Modal de edición abierto para programación ID:', programacionIdEdit);
+});
+</script>
+
+<!-- Modal Editar Programación -->
+<div class="modal fade" id="modalEditarProgramacion" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <!-- Header moderno con gradiente -->
+            <div class="modal-header border-0 bg-gradient text-white" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                <h5 class="modal-title fw-bold fs-4">
+                    <i class="fas fa-edit me-3"></i>Editar Programación
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            
+            <form id="formEditarProgramacion">
+                <input type="hidden" id="edit_programacion_id" name="programacion_id">
+                <div class="modal-body p-4">
+                    <!-- Información del sistema -->
+                    <div class="alert alert-success border-0 bg-light-success text-success mb-4 rounded-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-info-circle fs-4 me-3"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Modo de Edición</h6>
+                                <p class="mb-0 small">Modifique la información de la programación seleccionada. Los cambios se guardarán al confirmar la actualización.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pestañas de navegación -->
+                    <ul class="nav nav-tabs nav-fill mb-4" id="editProgramacionTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-semibold" id="edit-info-basica-tab" data-bs-toggle="tab" data-bs-target="#edit-info-basica" type="button" role="tab">
+                                <i class="fas fa-info-circle me-2"></i>Información Básica
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold" id="edit-horarios-tab" data-bs-toggle="tab" data-bs-target="#edit-horarios" type="button" role="tab">
+                                <i class="fas fa-clock me-2"></i>Horarios y Fechas
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold" id="edit-detalles-tab" data-bs-toggle="tab" data-bs-target="#edit-detalles" type="button" role="tab">
+                                <i class="fas fa-cog me-2"></i>Configuración
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Contenido de las pestañas -->
+                    <div class="tab-content" id="editProgramacionTabContent">
+                        <!-- Pestaña: Información Básica -->
+                        <div class="tab-pane fade show active" id="edit-info-basica" role="tabpanel">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select form-select-lg" id="edit_ambiente_id" name="ambiente_id" required>
+                                            <option value="">Seleccionar ambiente</option>
+                                            {% for ambiente in ambientes %}
+                                            <option value="{{ ambiente.id }}">{{ ambiente.nombre }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="edit_ambiente_id" class="fw-semibold">
+                                            <i class="fas fa-building me-2"></i>Ambiente *
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select form-select-lg" id="edit_personal_id" name="personal_id" required>
+                                            <option value="">Seleccionar personal</option>
+                                            {% for persona in personal %}
+                                            <option value="{{ persona.id }}">{{ persona.nombres }} {{ persona.apellidos }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="edit_personal_id" class="fw-semibold">
+                                            <i class="fas fa-user me-2"></i>Personal Principal *
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select form-select-lg" id="edit_personal_secundario_id" name="personal_secundario_id">
+                                            <option value="">Sin personal secundario</option>
+                                            {% for persona in personal %}
+                                            <option value="{{ persona.id }}">{{ persona.nombres }} {{ persona.apellidos }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="edit_personal_secundario_id" class="fw-semibold">
+                                            <i class="fas fa-user-friends me-2"></i>Personal Secundario
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select form-select-lg" id="edit_tipo_programacion" name="tipo_programacion">
+                                            <option value="">Seleccionar tipo</option>
+                                            {% for value, label in tipo_programacion_choices %}
+                                            <option value="{{ value }}">{{ label }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="edit_tipo_programacion" class="fw-semibold">
+                                            <i class="fas fa-tag me-2"></i>Tipo de Programación
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pestaña: Horarios y Fechas -->
+                        <div class="tab-pane fade" id="edit-horarios" role="tabpanel">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select form-select-lg" id="edit_dia_semana" name="dia_semana">
+                                            <option value="">Sin día específico</option>
+                                            {% for value, label in dias_semana %}
+                                            <option value="{{ value }}">{{ label }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="edit_dia_semana" class="fw-semibold">
+                                            <i class="fas fa-calendar-day me-2"></i>Día de la Semana
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="date" class="form-control form-control-lg" id="edit_fecha_inicio" name="fecha_inicio" required>
+                                        <label for="edit_fecha_inicio" class="fw-semibold">
+                                            <i class="fas fa-calendar-plus me-2"></i>Fecha de Inicio *
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="date" class="form-control form-control-lg" id="edit_fecha_fin" name="fecha_fin">
+                                        <label for="edit_fecha_fin" class="fw-semibold">
+                                            <i class="fas fa-calendar-minus me-2"></i>Fecha de Fin
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="time" class="form-control form-control-lg" id="edit_hora_inicio" name="hora_inicio">
+                                        <label for="edit_hora_inicio" class="fw-semibold">
+                                            <i class="fas fa-clock me-2"></i>Hora de Inicio
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="time" class="form-control form-control-lg" id="edit_hora_fin" name="hora_fin">
+                                        <label for="edit_hora_fin" class="fw-semibold">
+                                            <i class="fas fa-clock me-2"></i>Hora de Fin
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pestaña: Configuración -->
+                        <div class="tab-pane fade" id="edit-detalles" role="tabpanel">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="edit_notas" name="notas" rows="3" placeholder="Notas adicionales sobre la programación..."></textarea>
+                                        <label for="edit_notas" class="fw-semibold">
+                                            <i class="fas fa-sticky-note me-2"></i>Notas
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <div class="card border-0 bg-light-success">
+                                        <div class="card-body p-3">
+                                            <div class="form-check d-flex align-items-center">
+                                                <input class="form-check-input me-3" type="checkbox" id="edit_activo" name="activo" checked style="width: 20px; height: 20px;">
+                                                <label class="form-check-label fw-semibold text-success" for="edit_activo">
+                                                    <i class="fas fa-toggle-on me-2"></i>Programación Activa
+                                                </label>
+                                            </div>
+                                            <small class="text-muted mt-2 d-block">
+                                                <i class="fas fa-info-circle me-1"></i>
+                                                Las programaciones inactivas no aparecerán en el calendario principal
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer moderno -->
+                <div class="modal-footer border-0 bg-light p-4">
+                    <div class="d-flex justify-content-between w-100">
+                        <button type="button" class="btn btn-outline-secondary btn-lg px-4" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-2"></i>Cancelar
+                        </button>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-warning btn-lg px-4" onclick="resetEditForm()">
+                                <i class="fas fa-undo me-2"></i>Restaurar
+                            </button>
+                            <button type="submit" class="btn btn-success btn-lg px-4 shadow-sm">
+                                <i class="fas fa-save me-2"></i>Actualizar Programación
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Eliminar Programación -->
+<div class="modal fade" id="modalEliminarProgramacion" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <!-- Header moderno con gradiente -->
+            <div class="modal-header border-0 bg-gradient text-white" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);">
+                <h5 class="modal-title fw-bold fs-4">
+                    <i class="fas fa-exclamation-triangle me-3"></i>Confirmar Eliminación
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            
+            <div class="modal-body p-4">
+                <!-- Alerta de advertencia -->
+                <div class="alert alert-warning border-0 bg-light-warning text-warning mb-4 rounded-3">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-exclamation-triangle fs-4 me-3"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1">Acción Irreversible</h6>
+                            <p class="mb-0 small">Esta acción eliminará permanentemente la programación del sistema.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Información de la programación -->
+                <div class="card border-0 bg-light-danger mb-4">
+                    <div class="card-body p-3">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-danger text-white rounded-circle p-3 me-3">
+                                <i class="fas fa-calendar-times fs-4"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold text-danger mb-1">Programación Seleccionada</h6>
+                                <p class="mb-0 small text-muted">Se eliminará la programación y toda su información asociada</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mensaje de confirmación -->
+                <div class="text-center">
+                    <p class="fw-semibold text-dark mb-3">
+                        ¿Está seguro de que desea eliminar esta programación?
+                    </p>
+                    <p class="text-muted small mb-0">
+                        <i class="fas fa-info-circle me-1"></i>
+                        Esta acción no se puede deshacer y afectará el calendario del sistema.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Footer moderno -->
+            <div class="modal-footer border-0 bg-light p-4">
+                <div class="d-flex justify-content-between w-100">
+                    <button type="button" class="btn btn-outline-secondary btn-lg px-4" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Cancelar
+                    </button>
+                    <button type="button" class="btn btn-danger btn-lg px-4 shadow-sm" id="btnConfirmarEliminarProgramacion">
+                        <i class="fas fa-trash me-2"></i>Eliminar Programación
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,378 @@
+{% extends 'aplicacion_llaves/llaves/vistas/v2/base_v2.html' %}
+
+{% block title %}Prueba Botón Huella - Sistema V2{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header con gradiente -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="card-body text-white p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1 class="h2 mb-1 fw-bold">
+                                <i class="fas fa-bug me-3"></i>Prueba del Botón de Captura de Huella
+                            </h1>
+                            <p class="mb-0 opacity-75">Página de prueba para diagnosticar el funcionamiento del botón</p>
+                        </div>
+                        <div>
+                            <a href="{% url 'consultar_personal' %}" class="btn btn-light btn-lg shadow-sm">
+                                <i class="fas fa-arrow-left me-2"></i>Volver al Sistema
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido de prueba -->
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card border-0 shadow">
+                <div class="card-header bg-white py-3 border-0">
+                    <h5 class="modal-title fw-bold">
+                        <i class="fas fa-fingerprint me-2"></i>Prueba del Botón de Captura de Huella
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <p>Esta es una página de prueba para verificar que el botón de captura de huella funciona correctamente.</p>
+                    
+                    <div class="mb-3">
+                        <label for="nombres" class="form-label">Nombres *</label>
+                        <input type="text" class="form-control" id="nombres" value="Juan">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="apellidos" class="form-label">Apellidos *</label>
+                        <input type="text" class="form-control" id="apellidos" value="Pérez">
+                    </div>
+                    
+                    <div class="card border-warning bg-warning bg-opacity-10 mb-3">
+                        <div class="card-header bg-warning bg-opacity-20 border-warning">
+                            <h6 class="mb-0 fw-bold text-warning">
+                                <i class="fas fa-fingerprint me-2"></i>Registro de Huella Digital
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <p class="text-muted mb-2">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Capture la huella digital del personal para el control de acceso biométrico.
+                                    </p>
+                                    <div class="d-flex align-items-center">
+                                        <span class="badge bg-warning bg-opacity-20 text-warning me-2">
+                                            <i class="fas fa-usb me-1"></i>COM3
+                                        </span>
+                                        <small class="text-muted">Sensor de huella conectado al puerto COM3</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <button type="button" class="btn btn-warning btn-lg" id="btnCapturarHuellaNuevo">
+                                        <i class="fas fa-fingerprint me-2"></i>Capturar Huella
+                                    </button>
+                                    <button type="button" class="btn btn-info btn-sm ms-2" id="btnPrueba" title="Probar botón">
+                                        <i class="fas fa-bug"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Estado de la huella -->
+                            <div id="estadoHuellaNuevo" class="mt-3" style="display: none;">
+                                <div class="alert alert-info border-0">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        <div>
+                                            <strong>Estado:</strong> <span id="textoEstadoHuella">Esperando captura...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Progreso de captura -->
+                            <div id="progresoHuellaNuevo" class="mt-3" style="display: none;">
+                                <div class="progress mb-2" style="height: 25px;">
+                                    <div class="progress-bar progress-bar-striped progress-bar-animated bg-warning" 
+                                         role="progressbar" style="width: 0%" id="barraProgresoHuella">
+                                        <span class="fw-semibold" id="textoProgresoHuella">0%</span>
+                                    </div>
+                                </div>
+                                <small class="text-muted">
+                                    <i class="fas fa-clock me-1"></i>
+                                    <span id="tiempoRestante">Tiempo estimado: 30 segundos</span>
+                                </small>
+                            </div>
+                            
+                            <!-- Huella capturada exitosamente -->
+                            <div id="huellaCapturadaNuevo" class="mt-3" style="display: none;">
+                                <div class="alert alert-success border-0">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-check-circle me-2"></i>
+                                        <div>
+                                            <strong>¡Huella capturada exitosamente!</strong>
+                                            <br>
+                                            <small class="text-muted">La huella digital ha sido registrada y está lista para ser guardada.</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <a href="{% url 'consultar_personal' %}" class="btn btn-primary">
+                            <i class="fas fa-arrow-left me-2"></i>Volver al Sistema
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Variables globales
+let huellaCapturadaNuevo = null;
+
+// Función de prueba simple para verificar que el botón funciona
+function pruebaBotonHuella() {
+    console.log('🧪 Prueba del botón de huella iniciada');
+    Swal.fire({
+        icon: 'info',
+        title: 'Prueba Exitosa',
+        text: '¡El botón de huella funciona!',
+        confirmButtonText: 'Aceptar'
+    });
+}
+
+// Función para capturar huella en el modal de nuevo personal
+async function capturarHuellaNuevoPersonal() {
+    console.log('🔍 Función capturarHuellaNuevoPersonal iniciada');
+    
+    try {
+        const $btn = $('#btnCapturarHuellaNuevo');
+        const $estado = $('#estadoHuellaNuevo');
+        const $progreso = $('#progresoHuellaNuevo');
+        const $huellaCapturada = $('#huellaCapturadaNuevo');
+        const $textoEstado = $('#textoEstadoHuella');
+        const $barraProgreso = $('#barraProgresoHuella');
+        const $textoProgreso = $('#textoProgresoHuella');
+        const $tiempoRestante = $('#tiempoRestante');
+        
+        console.log('✅ Elementos del DOM encontrados:', {
+            btn: $btn.length,
+            estado: $estado.length,
+            progreso: $progreso.length,
+            huellaCapturada: $huellaCapturada.length
+        });
+        
+        // Validar que se haya ingresado el nombre
+        const nombres = $('#nombres').val().trim();
+        const apellidos = $('#apellidos').val().trim();
+        
+        console.log('📝 Datos del formulario:', { nombres, apellidos });
+        
+        if (!nombres || !apellidos) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Datos requeridos',
+                text: 'Por favor ingrese el nombre y apellidos antes de capturar la huella',
+                confirmButtonText: 'Aceptar'
+            });
+            return;
+        }
+        
+        // Deshabilitar botón y mostrar estado
+        $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i>Capturando...');
+        $estado.show();
+        $progreso.show();
+        $huellaCapturada.hide();
+        
+        console.log('🔄 Iniciando proceso de captura...');
+        
+        // Estados de captura
+        const estados = [
+            'Iniciando sensor en puerto COM3...',
+            'Conectando con el dispositivo de huella...',
+            'Coloque el dedo índice en el sensor...',
+            'Capturando imagen de la huella...',
+            'Procesando datos biométricos...',
+            'Verificando calidad de la huella...',
+            'Comprimiendo datos...',
+            '¡Huella capturada exitosamente!'
+        ];
+        
+        let progreso = 0;
+        let estadoIndex = 0;
+        
+        // Simular progreso mientras se hace la llamada AJAX
+        const intervalo = setInterval(() => {
+            progreso += Math.random() * 12 + 3;
+            if (progreso > 100) progreso = 100;
+            
+            // Actualizar barra de progreso
+            $barraProgreso.css('width', progreso + '%');
+            $textoProgreso.text(Math.round(progreso) + '%');
+            
+            // Actualizar estado
+            const nuevoEstadoIndex = Math.floor((progreso / 100) * (estados.length - 1));
+            if (nuevoEstadoIndex !== estadoIndex) {
+                estadoIndex = nuevoEstadoIndex;
+                $textoEstado.text(estados[estadoIndex]);
+                console.log('📊 Estado actualizado:', estados[estadoIndex]);
+            }
+            
+            // Actualizar tiempo restante
+            const tiempoRestante = Math.max(0, Math.ceil((100 - progreso) / 3));
+            $tiempoRestante.text(`Tiempo estimado: ${tiempoRestante} segundos`);
+        }, 300);
+        
+        // Hacer la llamada AJAX real al endpoint de captura de huella
+        try {
+            console.log('🌐 Iniciando llamada AJAX a /v2/capturar-huella-personal/ajax/');
+            
+            const resp = await fetch("/v2/capturar-huella-personal/ajax/", {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": (function getCookie(name){
+                        const value = `; ${document.cookie}`;
+                        const parts = value.split(`; ${name}=`);
+                        if (parts.length === 2) return parts.pop().split(';').shift();
+                    })('csrftoken'),
+                    "Accept": "application/json",
+                    "X-Requested-With": "XMLHttpRequest"
+                },
+                credentials: "same-origin"
+            });
+
+            console.log('📡 Respuesta recibida:', resp.status, resp.statusText);
+
+            const ct = resp.headers.get("content-type") || "";
+            if (!ct.includes("application/json")) {
+                const html = await resp.text();
+                console.error('❌ Respuesta no JSON:', html.slice(0,200));
+                throw new Error(`Respuesta no JSON (${resp.status}). ${html.slice(0,200)}...`);
+            }
+
+            const data = await resp.json();
+            console.log('📊 Datos recibidos:', data);
+            
+            if (!resp.ok || !data.ok) {
+                throw new Error(data.error || `Error HTTP ${resp.status}`);
+            }
+
+            // Completar progreso
+            clearInterval(intervalo);
+            progreso = 100;
+            $barraProgreso.css('width', '100%');
+            $textoProgreso.text('100%');
+            $textoEstado.text('¡Huella capturada exitosamente!');
+            
+            console.log('✅ Proceso de captura completado');
+            
+            // Guardar datos de huella capturada
+            huellaCapturadaNuevo = {
+                datos: data.huella_b64 || '',
+                template_json: data.template_json || [],
+                timestamp: new Date().toISOString(),
+                calidad: data.calidad || 85,
+                puerto: 'COM3'
+            };
+            
+            console.log('💾 Datos de huella generados:', {
+                tamaño: huellaCapturadaNuevo.datos.length,
+                calidad: huellaCapturadaNuevo.calidad,
+                puerto: huellaCapturadaNuevo.puerto
+            });
+            
+            // Mostrar éxito
+            $estado.hide();
+            $progreso.hide();
+            $huellaCapturada.show();
+            $btn.prop('disabled', false).html('<i class="fas fa-check me-2"></i>Huella Capturada');
+            $btn.removeClass('btn-warning').addClass('btn-success');
+            
+            Swal.fire({
+                icon: 'success',
+                title: 'Captura Completada',
+                text: 'Huella digital capturada exitosamente desde el puerto COM3',
+                confirmButtonText: 'Aceptar'
+            });
+            
+            console.log('🎉 Captura de huella finalizada exitosamente');
+            
+        } catch (error) {
+            clearInterval(intervalo);
+            console.error('❌ Error durante la captura de huella:', error);
+            $btn.prop('disabled', false).html('<i class="fas fa-fingerprint me-2"></i>Capturar Huella');
+            Swal.fire({
+                icon: 'error',
+                title: 'Error de Captura',
+                text: 'Error durante la captura de huella: ' + error.message,
+                confirmButtonText: 'Aceptar'
+            });
+        }
+        
+    } catch (error) {
+        console.error('❌ Error en capturarHuellaNuevoPersonal:', error);
+        Swal.fire({
+            icon: 'error',
+            title: 'Error Inicial',
+            text: 'Error al iniciar captura de huella: ' + error.message,
+            confirmButtonText: 'Aceptar'
+        });
+    }
+}
+
+// Inicialización
+$(document).ready(function() {
+    console.log('🚀 Página de prueba cargada');
+    
+    // Manejo de eventos para el botón de captura de huella
+    $('#btnCapturarHuellaNuevo').on('click', function(e) {
+        console.log('🖱️ Botón de captura de huella clickeado');
+        e.preventDefault();
+        capturarHuellaNuevoPersonal();
+    });
+    
+    // Manejo de eventos para el botón de prueba
+    $('#btnPrueba').on('click', function(e) {
+        console.log('🖱️ Botón de prueba clickeado');
+        e.preventDefault();
+        pruebaBotonHuella();
+    });
+    
+    // Verificar que el botón existe
+    if ($('#btnCapturarHuellaNuevo').length > 0) {
+        console.log('✅ Botón de captura de huella encontrado');
+    } else {
+        console.error('❌ Botón de captura de huella NO encontrado');
+    }
+    
+    // Verificar que jQuery está disponible
+    if (typeof $ !== 'undefined') {
+        console.log('✅ jQuery está disponible');
+    } else {
+        console.error('❌ jQuery NO está disponible');
+    }
+    
+    // Verificar que la función existe
+    if (typeof capturarHuellaNuevoPersonal === 'function') {
+        console.log('✅ Función capturarHuellaNuevoPersonal está disponible');
+    } else {
+        console.error('❌ Función capturarHuellaNuevoPersonal NO está disponible');
+    }
+    
+    // Verificar que SweetAlert2 está disponible
+    if (typeof Swal !== 'undefined') {
+        console.log('✅ SweetAlert2 está disponible');
+    } else {
+        console.error('❌ SweetAlert2 NO está disponible');
+    }
+});
+</script>
+{% endblock %}

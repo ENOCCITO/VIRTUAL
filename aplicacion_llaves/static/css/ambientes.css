@@ -1,0 +1,843 @@
+/* Estilos profesionales para la interfaz de ambientes */
+
+/* Gradientes personalizados */
+.bg-gradient-warning {
+    background: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%);
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+}
+
+.bg-gradient-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+/* Tarjetas de ambientes sin llaves */
+.ambiente-card-sin-llave {
+    background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+    border: 2px solid #ffc107;
+    border-radius: 16px;
+    padding: 20px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(255, 193, 7, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.ambiente-card-sin-llave::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ffc107, #ff8f00, #ffc107);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+.ambiente-card-sin-llave:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(255, 193, 7, 0.25);
+    border-color: #ff8f00;
+}
+
+/* Tarjetas de ambientes con llaves */
+.ambiente-card-con-llave {
+    background: linear-gradient(135deg, #e8f5e8 0%, #d4edda 100%);
+    border: 2px solid #28a745;
+    border-radius: 16px;
+    padding: 20px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(40, 167, 69, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.ambiente-card-con-llave::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #28a745, #20c997, #28a745);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+.ambiente-card-con-llave:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(40, 167, 69, 0.25);
+    border-color: #20c997;
+}
+
+/* Header de la tarjeta */
+.ambiente-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+/* Icono del ambiente */
+.ambiente-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+    flex-shrink: 0;
+}
+
+.ambiente-icon.success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+/* Información del ambiente */
+.ambiente-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ambiente-nombre {
+    color: #2c3e50;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.ambiente-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #6c757d;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.detail-item i {
+    width: 16px;
+    color: #ffc107;
+    font-size: 0.8rem;
+}
+
+.ambiente-card-con-llave .detail-item i {
+    color: #28a745;
+}
+
+/* Llaves asignadas */
+.llaves-asignadas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.llave-badge {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+}
+
+/* Acciones del ambiente */
+.ambiente-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* Botón de asignar llave profesional */
+.btn-asignar-llave-profesional {
+    background: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-asignar-llave-profesional::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-asignar-llave-profesional:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 193, 7, 0.4);
+    color: white;
+}
+
+.btn-asignar-llave-profesional:hover::before {
+    left: 100%;
+}
+
+.btn-asignar-llave-profesional:active {
+    transform: translateY(0);
+}
+
+.btn-asignar-llave-profesional i {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.btn-asignar-llave-profesional:hover i {
+    transform: scale(1.1);
+}
+
+/* Botón de quitar llave */
+.btn-quitar-llave {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 3px 12px rgba(220, 53, 69, 0.3);
+}
+
+.btn-quitar-llave:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(220, 53, 69, 0.4);
+    color: white;
+}
+
+.btn-quitar-llave:active {
+    transform: translateY(0);
+}
+
+/* Estados vacíos */
+.empty-state {
+    padding: 40px 20px;
+}
+
+.empty-state i {
+    opacity: 0.8;
+    margin-bottom: 20px;
+}
+
+.empty-state h5 {
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    font-size: 1rem;
+    opacity: 0.7;
+}
+
+/* ===== ESTILOS PARA EL MODAL DE ASIGNACIÓN ===== */
+
+/* Header de módulo */
+.modulo-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    border-left: 4px solid #007bff;
+    margin-bottom: 20px;
+}
+
+.modulo-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+.modulo-info {
+    flex: 1;
+}
+
+.modulo-titulo {
+    color: #2c3e50;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+}
+
+/* Tarjetas de llaves profesionales */
+.llave-card-profesional {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 2px solid #e9ecef;
+    border-radius: 16px;
+    padding: 20px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.llave-card-profesional::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #007bff, #0056b3, #007bff);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+.llave-card-profesional:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.15);
+    border-color: #007bff;
+}
+
+.llave-card-profesional.seleccionada {
+    border-color: #28a745;
+    background: linear-gradient(135deg, #e8f5e8 0%, #d4edda 100%);
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.2);
+}
+
+.llave-card-profesional.seleccionada::before {
+    background: linear-gradient(90deg, #28a745, #20c997, #28a745);
+}
+
+/* Header de la llave */
+.llave-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.llave-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.llave-card-profesional.seleccionada .llave-icon {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.llave-info {
+    flex: 1;
+}
+
+.llave-codigo {
+    color: #2c3e50;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+}
+
+.llave-tipo {
+    color: #6c757d;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Detalles de la llave */
+.llave-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.llave-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+    border: none;
+}
+
+.llave-badge.modulo {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+}
+
+.llave-badge.posicion {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+}
+
+.llave-badge.angulo {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+}
+
+/* Botón de selección */
+.llave-action {
+    text-align: center;
+}
+
+.btn-seleccionar-llave {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 3px 12px rgba(0, 123, 255, 0.3);
+    width: 100%;
+}
+
+.btn-seleccionar-llave:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(0, 123, 255, 0.4);
+    color: white;
+}
+
+.llave-card-profesional.seleccionada .btn-seleccionar-llave {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    box-shadow: 0 3px 12px rgba(40, 167, 69, 0.3);
+}
+
+/* Instrucciones profesionales */
+.instrucciones-profesionales {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border: 2px solid #2196f3;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.instruccion-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.instruccion-header i {
+    font-size: 24px;
+}
+
+.instruccion-header h6 {
+    color: #1976d2;
+    font-weight: 700;
+}
+
+.instruccion-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.instruccion-list li {
+    color: #1565c0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(33, 150, 243, 0.2);
+    position: relative;
+    padding-left: 24px;
+}
+
+.instruccion-list li:last-child {
+    border-bottom: none;
+}
+
+.instruccion-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #2196f3;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/* Botón de confirmar asignación */
+.confirmar-asignacion {
+    animation: slideInUp 0.5s ease-out;
+}
+
+.confirmar-asignacion .alert {
+    border-radius: 16px;
+    border: 2px solid #28a745;
+    box-shadow: 0 4px 20px rgba(40, 167, 69, 0.15);
+}
+
+.confirmar-asignacion .btn-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+    border-radius: 25px;
+    padding: 12px 24px;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.confirmar-asignacion .btn-success::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.confirmar-asignacion .btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+    color: white;
+}
+
+.confirmar-asignacion .btn-success:hover::before {
+    left: 100%;
+}
+
+.confirmar-asignacion .btn-success:active {
+    transform: translateY(0);
+}
+
+/* Animaciones */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Efectos de hover mejorados para las tarjetas de llaves */
+.llave-card-profesional {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.llave-card-profesional:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.2);
+}
+
+.llave-card-profesional.seleccionada {
+    animation: pulse 0.6s ease-in-out;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Mejoras en el modal */
+.modal-content {
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    border-radius: 20px 20px 0 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-bottom: 2px solid #dee2e6;
+}
+
+.modal-title {
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+/* Mejoras en los badges de estado */
+.badge.bg-white {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Efectos de transición suaves */
+.ambiente-card-sin-llave,
+.ambiente-card-con-llave,
+.llave-card-profesional {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover effects para iconos */
+.ambiente-icon:hover,
+.llave-icon:hover,
+.modulo-icon:hover {
+    transform: scale(1.1) rotate(5deg);
+    transition: all 0.3s ease;
+}
+
+/* Mejoras en el responsive */
+@media (max-width: 576px) {
+    .confirmar-asignacion .alert {
+        text-align: center;
+    }
+    
+    .confirmar-asignacion .d-flex {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .confirmar-asignacion .btn-success {
+        width: 100%;
+    }
+    
+    .llave-card-profesional {
+        margin-bottom: 20px;
+    }
+    
+    .modulo-header {
+        padding: 12px 16px;
+    }
+    
+    .llave-card-profesional {
+        padding: 16px;
+    }
+}
+
+/* Efectos de profundidad */
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Mejoras en los botones de acción */
+.btn {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+/* Efectos de focus mejorados */
+.btn:focus,
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Mejoras en las notificaciones toast */
+.swal2-toast {
+    border-radius: 12px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Efectos de carga */
+.swal2-popup {
+    border-radius: 20px !important;
+}
+
+.swal2-title {
+    color: #2c3e50 !important;
+    font-weight: 700 !important;
+}
+
+.swal2-content {
+    color: #6c757d !important;
+}
+
+/* Mejoras en los iconos de Font Awesome */
+.fas {
+    transition: all 0.3s ease;
+}
+
+.btn:hover .fas {
+    transform: scale(1.1);
+}
+
+/* Efectos de sombra dinámicos */
+.ambiente-card-sin-llave:hover,
+.ambiente-card-con-llave:hover {
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* Mejoras en el estado de selección */
+.llave-card-profesional.seleccionada {
+    position: relative;
+    z-index: 10;
+}
+
+.llave-card-profesional.seleccionada::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #28a745, #20c997, #28a745);
+    border-radius: 18px;
+    z-index: -1;
+    animation: borderGlow 2s ease-in-out infinite;
+}
+
+@keyframes borderGlow {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Animación shimmer */
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .ambiente-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+    }
+    
+    .ambiente-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    .ambiente-actions {
+        justify-content: center;
+        margin-top: 16px;
+    }
+    
+    .btn-asignar-llave-profesional,
+    .btn-quitar-llave {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .modulo-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+    
+    .llave-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+    
+    .llave-details {
+        justify-content: center;
+    }
+}
+
+/* Efectos de hover adicionales */
+.ambiente-card-sin-llave:hover .ambiente-icon {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+.ambiente-card-con-llave:hover .ambiente-icon {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+.llave-card-profesional:hover .llave-icon {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+/* Mejoras en los badges de conteo */
+.badge {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Transiciones suaves para todos los elementos */
+* {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mejoras en las tarjetas principales */
+.card {
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.card-header {
+    border-radius: 20px 20px 0 0;
+}

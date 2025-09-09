@@ -1,0 +1,6 @@
+Django==4.2.7
+mysqlclient==2.2.0
+pyserial==3.5
+pyfingerprint==1.5
+Pillow==10.1.0
+python-dateutil==2.8.2

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Mejoras Sistema de Llaves</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #007bff 0%, #6610f2 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: none;
+            overflow: hidden;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+        }
+        
+        .demo-section {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .llave-demo-card {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .llave-demo-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        
+        .llave-demo-card.maestra {
+            background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+        }
+        
+        .llave-demo-card.maestra .text-primary {
+            color: #ff8f00 !important;
+        }
+        
+        .modulo-badge {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+        
+        .hover-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,123,255,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 15px;
+        }
+        
+        .llave-demo-card:hover .hover-overlay {
+            opacity: 1;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">
+                        <i class="fas fa-key me-3"></i>Sistema de Llaves Mejorado
+                    </h1>
+                    <p class="lead mb-4">
+                        Nueva interfaz profesional con organización por módulos, distribución circular y diseño moderno
+                    </p>
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-light btn-lg px-4">
+                            <i class="fas fa-play me-2"></i>Ver Demo
+                        </button>
+                        <button class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-info-circle me-2"></i>Más Info
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <div class="bg-white bg-opacity-20 rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 200px; height: 200px;">
+                        <i class="fas fa-cube fa-5x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">104</div>
+                <div class="stat-label">Total de Llaves</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Módulos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">26</div>
+                <div class="stat-label">Posiciones por Módulo</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">360°</div>
+                <div class="stat-label">Distribución Circular</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Características Principales -->
+    <div class="container">
+        <div class="row g-4 mb-5">
+            <div class="col-lg-4">
+                <div class="feature-card h-100 p-4">
+                    <div class="feature-icon bg-primary bg-opacity-10 text-primary">
+                        <i class="fas fa-th-large"></i>
+                    </div>
+                    <h4 class="text-center mb-3">Organización por Módulos</h4>
+                    <p class="text-muted text-center">
+                        Las llaves están perfectamente organizadas por módulos, cada uno con 26 posiciones (25 llaves + 1 punto cero)
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="feature-card h-100 p-4">
+                    <div class="feature-icon bg-success bg-opacity-10 text-success">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                    <h4 class="text-center mb-3">Distribución Circular</h4>
+                    <p class="text-muted text-center">
+                        Sistema de 360 grados dividido en 25 posiciones de llaves, con 14.4° de separación entre cada una
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="feature-card h-100 p-4">
+                    <div class="feature-icon bg-warning bg-opacity-10 text-warning">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h4 class="text-center mb-3">Punto Cero</h4>
+                    <p class="text-muted text-center">
+                        Posición especial (0°) designada como llave maestra, con diseño distintivo y funcionalidad especial
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo de Módulo -->
+    <div class="container">
+        <div class="demo-section">
+            <div class="text-center mb-4">
+                <h3 class="fw-bold text-primary mb-2">
+                    <i class="fas fa-cube me-2"></i>Demo: Módulo 1
+                </h3>
+                <p class="text-muted">Visualización de las 26 posiciones del módulo con distribución circular</p>
+            </div>
+            
+            <!-- Header del módulo -->
+            <div class="d-flex align-items-center mb-4 p-3" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 15px;">
+                <div class="modulo-badge me-3">
+                    M1
+                </div>
+                <div class="flex-grow-1">
+                    <h5 class="fw-bold text-primary mb-1">Módulo 1</h5>
+                    <p class="text-muted mb-0">
+                        <i class="fas fa-circle me-2"></i>26 llaves disponibles
+                        <span class="ms-3">
+                            <i class="fas fa-angle-double-right me-1"></i>Distribución: 0° a 360°
+                        </span>
+                    </p>
+                </div>
+                <div class="text-end">
+                    <span class="badge bg-success fs-6 px-3 py-2">
+                        <i class="fas fa-check-circle me-1"></i>26/26
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Grid de llaves demo -->
+            <div class="row g-3">
+                <!-- Punto Cero -->
+                <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                    <div class="llave-demo-card maestra">
+                        <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-warning text-dark rounded-pill px-2 py-1">
+                                <i class="fas fa-star me-1"></i>0
+                            </span>
+                        </div>
+                        <div class="position-absolute top-0 end-0 m-2">
+                            <span class="badge bg-info text-white rounded-pill px-2 py-1">
+                                <i class="fas fa-compass me-1"></i>0°
+                            </span>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-key fa-2x text-warning"></i>
+                        </div>
+                        <h6 class="fw-bold text-warning mb-2 fs-6">LLAVE-M1-P0</h6>
+                        <span class="badge bg-warning text-dark rounded-pill px-3 py-1">
+                            <i class="fas fa-crown me-1"></i>MAESTRA
+                        </span>
+                        <div class="mt-2">
+                            <small class="text-muted d-block">
+                                <i class="fas fa-cube me-1"></i>Módulo 1
+                            </small>
+                            <small class="text-muted d-block">
+                                <i class="fas fa-map-marker-alt me-1"></i>Slot 1
+                            </small>
+                        </div>
+                        <div class="hover-overlay">
+                            <div class="text-white text-center">
+                                <i class="fas fa-mouse-pointer fa-2x mb-2"></i>
+                                <p class="mb-0 fw-bold">Click para seleccionar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Llaves normales -->
+                <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                    <div class="llave-demo-card">
+                        <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-primary rounded-pill px-2 py-1">
+                                <i class="fas fa-circle me-1"></i>1
+                            </span>
+                        </div>
+                        <div class="position-absolute top-0 end-0 m-2">
+                            <span class="badge bg-info text-white rounded-pill px-2 py-1">
+                                <i class="fas fa-compass me-1"></i>14.4°
+                            </span>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-key fa-2x text-primary"></i>
+                        </div>
+                        <h6 class="fw-bold text-primary mb-2 fs-6">LLAVE-M1-L01</h6>
+                        <span class="badge bg-success rounded-pill px-3 py-1">
+                            <i class="fas fa-key me-1"></i>NORMAL
+                        </span>
+                        <div class="mt-2">
+                            <small class="text-muted d-block">
+                                <i class="fas fa-cube me-1"></i>Módulo 1
+                            </small>
+                            <small class="text-muted d-block">
+                                <i class="fas fa-map-marker-alt me-1"></i>Slot 2
+                            </small>
+                        </div>
+                        <div class="hover-overlay">
+                            <div class="text-white text-center">
+                                <i class="fas fa-mouse-pointer fa-2x mb-2"></i>
+                                <p class="mb-0 fw-bold">Click para seleccionar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                    <div class="llave-demo-card">
+                        <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-primary rounded-pill px-2 py-1">
+                                <i class="fas fa-circle me-1"></i>2
+                            </span>
+                        </div>
+                        <div class="position-absolute top-0 end-0 m-2">
+                            <span class="badge bg-info text-white rounded-pill px-2 py-1">
+                                <i class="fas fa-compass me-1"></i>28.8°
+                            </span>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-key fa-2x text-primary"></i>
+                        </div>
+                        <h6 class="fw-bold text-primary mb-2 fs-6">LLAVE-M1-L02</h6>
+                        <span class="badge bg-success rounded-pill px-3 py-1">
+                            <i class="fas fa-key me-1"></i>NORMAL
+                        </span>
+                        <div class="mt-2">
+                            <small class="text-muted d-block">
+                                <i class="fas fa-cube me-1"></i>Módulo 1
+                            </small>
+                            <small class="text-muted d-block">
+                                <i class="fas fa-map-marker-alt me-1"></i>Slot 3
+                            </small>
+                        </div>
+                        <div class="hover-overlay">
+                            <div class="text-white text-center">
+                                <i class="fas fa-mouse-pointer fa-2x mb-2"></i>
+                                <p class="mb-0 fw-bold">Click para seleccionar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Más llaves demo -->
+                <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                    <div class="llave-demo-card">
+                        <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-primary rounded-pill px-2 py-1">
+                                <i class="fas fa-circle me-1"></i>3
+                            </span>
+                        </div>
+                        <div class="position-absolute top-0 end-0 m-2">
+                            <span class="badge bg-info text-white rounded-pill px-2 py-1">
+                                <i class="fas fa-compass me-1"></i>43.2°
+                            </span>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-key fa-2x text-primary"></i>
+                        </div>
+                        <h6 class="fw-bold text-primary mb-2 fs-6">LLAVE-M1-L03</h6>
+                        <span class="badge bg-success rounded-pill px-3 py-1">
+                            <i class="fas fa-key me-1"></i>NORMAL
+                        </span>
+                        <div class="mt-2">
+                            <small class="text-muted d-block">
+                                <i class="fas fa-cube me-1"></i>Módulo 1
+                            </small>
+                            <small class="text-muted d-block">
+                                <i class="fas fa-map-marker-alt me-1"></i>Slot 4
+                            </small>
+                        </div>
+                        <div class="hover-overlay">
+                            <div class="text-white text-center">
+                                <i class="fas fa-mouse-pointer fa-2x mb-2"></i>
+                                <p class="mb-0 fw-bold">Click para seleccionar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                    <div class="llave-demo-card">
+                        <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-primary rounded-pill px-2 py-1">
+                                <i class="fas fa-circle me-1"></i>4
+                            </span>
+                        </div>
+                        <div class="position-absolute top-0 end-0 m-2">
+                            <span class="badge bg-info text-white rounded-pill px-2 py-1">
+                                <i class="fas fa-compass me-1"></i>57.6°
+                            </span>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-key fa-2x text-primary"></i>
+                        </div>
+                        <h6 class="fw-bold text-primary mb-2 fs-6">LLAVE-M1-L04</h6>
+                        <span class="badge bg-success rounded-pill px-3 py-1">
+                            <i class="fas fa-key me-1"></i>NORMAL
+                        </span>
+                        <div class="mt-2">
+                            <small class="text-muted d-block">
+                                <i class="fas fa-cube me-1"></i>Módulo 1
+                            </small>
+                            <small class="text-muted d-block">
+                                <i class="fas fa-map-marker-alt me-1"></i>Slot 5
+                            </small>
+                        </div>
+                        <div class="hover-overlay">
+                            <div class="text-white text-center">
+                                <i class="fas fa-mouse-pointer fa-2x mb-2"></i>
+                                <p class="mb-0 fw-bold">Click para seleccionar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                    <div class="llave-demo-card">
+                        <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-primary rounded-pill px-2 py-1">
+                                <i class="fas fa-circle me-1"></i>5
+                            </span>
+                        </div>
+                        <div class="position-absolute top-0 end-0 m-2">
+                            <span class="badge bg-info text-white rounded-pill px-2 py-1">
+                                <i class="fas fa-compass me-1"></i>72.0°
+                            </span>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-key fa-2x text-primary"></i>
+                        </div>
+                        <h6 class="fw-bold text-primary mb-2 fs-6">LLAVE-M1-L05</h6>
+                        <span class="badge bg-success rounded-pill px-3 py-1">
+                            <i class="fas fa-key me-1"></i>NORMAL
+                        </span>
+                        <div class="mt-2">
+                            <small class="text-muted d-block">
+                                <i class="fas fa-cube me-1"></i>Módulo 1
+                            </small>
+                            <small class="text-muted d-block">
+                                <i class="fas fa-map-marker-alt me-1"></i>Slot 6
+                            </small>
+                        </div>
+                        <div class="hover-overlay">
+                            <div class="text-white text-center">
+                                <i class="fas fa-mouse-pointer fa-2x mb-2"></i>
+                                <p class="mb-0 fw-bold">Click para seleccionar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Indicador de más llaves -->
+                <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                    <div class="llave-demo-card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                        <div class="mb-3">
+                            <i class="fas fa-ellipsis-h fa-2x text-muted"></i>
+                        </div>
+                        <h6 class="fw-bold text-muted mb-2 fs-6">+21 llaves más</h6>
+                        <span class="badge bg-secondary rounded-pill px-3 py-1">
+                            <i class="fas fa-arrow-right me-1"></i>Ver todas
+                        </span>
+                        <div class="mt-2">
+                            <small class="text-muted d-block">
+                                <i class="fas fa-info-circle me-1"></i>Hasta posición 25
+                            </small>
+                            <small class="text-muted d-block">
+                                <i class="fas fa-compass me-1"></i>Hasta 360°
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Separador -->
+            <hr class="my-4" style="border: 2px dashed #e9ecef; opacity: 0.5;">
+            
+            <!-- Información adicional -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="alert alert-info border-0 bg-info bg-opacity-10">
+                        <h6 class="fw-bold text-info mb-2">
+                            <i class="fas fa-lightbulb me-2"></i>Características del Sistema
+                        </h6>
+                        <ul class="mb-0">
+                            <li><strong>Punto Cero:</strong> Posición 0, ángulo 0°, tipo MAESTRA</li>
+                            <li><strong>Llaves Normales:</strong> Posiciones 1-25, ángulos 14.4° a 360°</li>
+                            <li><strong>Distribución:</strong> 14.4° de separación entre llaves</li>
+                            <li><strong>Módulos:</strong> 4 módulos con 26 posiciones cada uno</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="alert alert-success border-0 bg-success bg-opacity-10">
+                        <h6 class="fw-bold text-success mb-2">
+                            <i class="fas fa-check-circle me-2"></i>Beneficios de la Nueva Interfaz
+                        </h6>
+                        <ul class="mb-0">
+                            <li><strong>Organización:</strong> Llaves agrupadas por módulos</li>
+                            <li><strong>Visualización:</strong> Información clara de posición y ángulo</li>
+                            <li><strong>Interactividad:</strong> Efectos hover y selección intuitiva</li>
+                            <li><strong>Responsive:</strong> Adaptable a diferentes dispositivos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">
+                <i class="fas fa-key me-2"></i>
+                Sistema de Llaves V2 - Interfaz Mejorada
+            </p>
+            <small class="text-muted">
+                Organización por módulos • Distribución circular • Diseño profesional
+            </small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Efectos interactivos
+        document.querySelectorAll('.llave-demo-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Simular selección
+                this.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+                
+                // Mostrar información
+                const codigo = this.querySelector('h6').textContent;
+                const tipo = this.querySelector('.badge').textContent;
+                alert(`Llave seleccionada: ${codigo}\nTipo: ${tipo}`);
+            });
+        });
+        
+        // Animación de entrada
+        window.addEventListener('load', function() {
+            document.querySelectorAll('.feature-card, .llave-demo-card').forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    el.style.transition = 'all 0.6s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

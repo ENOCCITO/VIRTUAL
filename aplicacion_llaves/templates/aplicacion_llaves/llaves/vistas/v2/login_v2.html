@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistema de Llaves V2</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #34495e;
+            border-color: #34495e;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+        
+        /* Estilos mejorados para los campos de formulario */
+        .form-control {
+            min-height: 50px;
+            font-size: 1rem;
+            padding: 0.75rem 1rem;
+        }
+        
+        .input-group-text {
+            min-height: 50px;
+            font-size: 1rem;
+            padding: 0.75rem 1rem;
+            background-color: #f8f9fa;
+            border-color: #dee2e6;
+        }
+        
+        .input-group-lg .form-control,
+        .input-group-lg .input-group-text {
+            min-height: 56px;
+            font-size: 1.1rem;
+            padding: 0.875rem 1.25rem;
+        }
+        
+        /* Mejorar el ancho de los campos en diferentes tamaños de pantalla */
+        @media (min-width: 768px) {
+            .form-control {
+                min-width: 300px;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .form-control {
+                min-width: 350px;
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            .form-control {
+                min-width: 400px;
+            }
+        }
+        
+        /* Mejorar la apariencia del formulario */
+        .card-body {
+            padding: 3rem !important;
+        }
+        
+        @media (max-width: 768px) {
+            .card-body {
+                padding: 2rem !important;
+            }
+        }
+        
+        /* Estilos para el botón de toggle password */
+        #togglePassword {
+            border-left: none;
+            background-color: #f8f9fa;
+            border-color: #dee2e6;
+            color: #6c757d;
+            transition: all 0.3s ease;
+        }
+        
+        #togglePassword:hover {
+            background-color: #e9ecef;
+            color: #495057;
+            border-color: #adb5bd;
+        }
+        
+        /* Mejorar la apariencia de los labels */
+        .form-label {
+            font-size: 0.95rem;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Estilos para el botón de login */
+        .btn-primary {
+            padding: 0.875rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+        }
+        
+        .alert {
+            border-radius: 10px;
+            border: none;
+        }
+        
+        /* Animaciones personalizadas */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Estilos adicionales */
+        .card {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .input-group:focus-within {
+            animation: pulse 0.3s ease-in-out;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        /* Efectos de hover para iconos decorativos */
+        .position-absolute i {
+            transition: all 0.3s ease;
+        }
+        
+        .position-absolute i:hover {
+            transform: scale(1.2);
+            opacity: 0.5 !important;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 991.98px) {
+            .card-body {
+                padding: 2rem !important;
+            }
+        }
+        
+        @media (max-width: 575.98px) {
+            .card-body {
+                padding: 1.5rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="min-vh-100 d-flex align-items-center justify-content-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-6 col-lg-8 col-md-10">
+                    <!-- Card principal -->
+                    <div class="card border-0 shadow-lg overflow-hidden">
+                        <div class="row g-0">
+                            <!-- Lado izquierdo - Imagen/Logo -->
+                            <div class="col-lg-6 d-none d-lg-block">
+                                <div class="bg-primary bg-opacity-10 h-100 d-flex align-items-center justify-content-center position-relative">
+                                    <div class="text-center p-4">
+                                        <div class="mb-4">
+                                            <div class="bg-primary bg-opacity-20 rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 120px; height: 120px;">
+                                                <i class="fas fa-key fa-4x text-primary"></i>
+                                            </div>
+                                        </div>
+                                        <h3 class="fw-bold text-primary mb-3">Sistema de Gestión de Llaves</h3>
+                                        <p class="text-muted mb-0">Control total de acceso y seguridad</p>
+                                        
+                                        <!-- Elementos decorativos animados -->
+                                        <div class="position-absolute top-0 start-0 w-100 h-100 overflow-hidden" style="pointer-events: none;">
+                                            <div class="position-absolute" style="top: 20%; left: 10%; animation: float 6s ease-in-out infinite;">
+                                                <i class="fas fa-shield-alt fa-2x text-primary opacity-25"></i>
+                                            </div>
+                                            <div class="position-absolute" style="top: 60%; right: 15%; animation: float 8s ease-in-out infinite reverse;">
+                                                <i class="fas fa-user-lock fa-2x text-primary opacity-25"></i>
+                                            </div>
+                                            <div class="position-absolute" style="bottom: 30%; left: 20%; animation: float 7s ease-in-out infinite;">
+                                                <i class="fas fa-fingerprint fa-2x text-primary opacity-25"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Lado derecho - Formulario -->
+                            <div class="col-lg-6">
+                                <div class="card-body p-5">
+                                    <!-- Header del formulario -->
+                                    <div class="text-center mb-4">
+                                        <div class="d-lg-none mb-3">
+                                            <div class="bg-primary bg-opacity-20 rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                                <i class="fas fa-key fa-2x text-primary"></i>
+                                            </div>
+                                        </div>
+                                        <h2 class="fw-bold text-gray-800 mb-2">Bienvenido</h2>
+                                        <p class="text-muted">Ingrese sus credenciales para acceder al sistema</p>
+                                    </div>
+
+                                    <!-- Mensajes de error -->
+                                    {% if messages %}
+                                    <div class="mb-4">
+                                        {% for message in messages %}
+                                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show border-0" role="alert">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-{% if message.tags == 'error' %}exclamation-circle{% elif message.tags == 'success' %}check-circle{% else %}info-circle{% endif %} me-2"></i>
+                                                <span>{{ message }}</span>
+                                            </div>
+                                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+
+                                    <!-- Formulario de login -->
+                                    <form method="post" id="loginForm" class="needs-validation" novalidate>
+                                        {% csrf_token %}
+                                        
+                                        <!-- Campo Usuario -->
+                                        <div class="mb-4">
+                                            <label for="username" class="form-label fw-semibold text-gray-700 mb-2">
+                                                <i class="fas fa-user me-2"></i>Usuario
+                                            </label>
+                                            <div class="input-group input-group-lg shadow-sm">
+                                                <span class="input-group-text bg-light border-end-0">
+                                                    <i class="fas fa-user text-muted"></i>
+                                                </span>
+                                                <input type="text" 
+                                                       class="form-control border-start-0 ps-0" 
+                                                       id="username" 
+                                                       name="username" 
+                                                       placeholder="Ingrese su nombre de usuario"
+                                                       required
+                                                       autocomplete="username">
+                                            </div>
+                                            <div class="invalid-feedback">
+                                                Por favor ingrese su nombre de usuario.
+                                            </div>
+                                        </div>
+
+                                        <!-- Campo Contraseña -->
+                                        <div class="mb-4">
+                                            <label for="password" class="form-label fw-semibold text-gray-700 mb-2">
+                                                <i class="fas fa-lock me-2"></i>Contraseña
+                                            </label>
+                                            <div class="input-group input-group-lg shadow-sm">
+                                                <span class="input-group-text bg-light border-end-0">
+                                                    <i class="fas fa-lock text-muted"></i>
+                                                </span>
+                                                <input type="password" 
+                                                       class="form-control border-start-0 ps-0" 
+                                                       id="password" 
+                                                       name="password" 
+                                                       placeholder="Ingrese su contraseña"
+                                                       required
+                                                       autocomplete="current-password">
+                                                <button class="btn btn-outline-secondary border-start-0" 
+                                                        type="button" 
+                                                        id="togglePassword">
+                                                    <i class="fas fa-eye" id="eyeIcon"></i>
+                                                </button>
+                                            </div>
+                                            <div class="invalid-feedback">
+                                                Por favor ingrese su contraseña.
+                                            </div>
+                                        </div>
+
+                                        <!-- Opciones adicionales -->
+                                        <div class="d-flex justify-content-between align-items-center mb-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="rememberMe">
+                                                <label class="form-check-label text-muted" for="rememberMe">
+                                                    Recordarme
+                                                </label>
+                                            </div>
+                                            <a href="#" class="text-primary text-decoration-none fw-semibold">
+                                                ¿Olvidó su contraseña?
+                                            </a>
+                                        </div>
+
+                                        <!-- Botón de login -->
+                                        <div class="d-grid mb-4">
+                                            <button type="submit" class="btn btn-primary btn-lg fw-semibold shadow-sm" id="loginBtn">
+                                                <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+                                            </button>
+                                        </div>
+
+                                        <!-- Información adicional -->
+                                        <div class="text-center">
+                                            <p class="text-muted small mb-0">
+                                                <i class="fas fa-shield-alt me-1"></i>
+                                                Sistema seguro con autenticación biométrica
+                                            </p>
+                                        </div>
+                                    </form>
+
+                                    <!-- Footer -->
+                                    <div class="text-center mt-4 pt-3 border-top">
+                                        <p class="text-muted small mb-0">
+                                            &copy; 2024 Sistema de Gestión de Llaves. Todos los derechos reservados.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Información adicional -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="text-center text-white">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fas fa-shield-alt fa-2x me-3 opacity-75"></i>
+                                            <div class="text-start">
+                                                <h6 class="mb-1 fw-bold">Seguridad</h6>
+                                                <small class="opacity-75">Acceso controlado y seguro</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fas fa-fingerprint fa-2x me-3 opacity-75"></i>
+                                            <div class="text-start">
+                                                <h6 class="mb-1 fw-bold">Biometría</h6>
+                                                <small class="opacity-75">Autenticación por huella</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fas fa-chart-line fa-2x me-3 opacity-75"></i>
+                                            <div class="text-start">
+                                                <h6 class="mb-1 fw-bold">Reportes</h6>
+                                                <small class="opacity-75">Análisis en tiempo real</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loadingOverlay" class="position-fixed top-0 start-0 w-100 h-100 bg-white bg-opacity-75 d-none" style="z-index: 9999;">
+        <div class="d-flex align-items-center justify-content-center h-100">
+            <div class="text-center">
+                <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="visually-hidden">Cargando...</span>
+                </div>
+                <h5 class="text-primary fw-bold">Iniciando sesión...</h5>
+                <p class="text-muted">Por favor espere</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+    $(document).ready(function() {
+        // Toggle password visibility
+        $('#togglePassword').on('click', function() {
+            const passwordField = $('#password');
+            const eyeIcon = $('#eyeIcon');
+            
+            if (passwordField.attr('type') === 'password') {
+                passwordField.attr('type', 'text');
+                eyeIcon.removeClass('fa-eye').addClass('fa-eye-slash');
+            } else {
+                passwordField.attr('type', 'password');
+                eyeIcon.removeClass('fa-eye-slash').addClass('fa-eye');
+            }
+        });
+
+        // Form submission with loading
+        $('#loginForm').on('submit', function(e) {
+            e.preventDefault();
+            
+            const $form = $(this);
+            const $btn = $('#loginBtn');
+            const $loading = $('#loadingOverlay');
+            
+            // Validación mejorada
+            const username = $('#username').val().trim();
+            const password = $('#password').val().trim();
+            let isValid = true;
+            
+            // Reset validation states
+            $('.form-control').removeClass('is-invalid');
+            $('.invalid-feedback').hide();
+            
+            // Validate username
+            if (!username) {
+                $('#username').addClass('is-invalid');
+                $('#username').next('.invalid-feedback').show();
+                isValid = false;
+            }
+            
+            // Validate password
+            if (!password) {
+                $('#password').addClass('is-invalid');
+                $('#password').next('.invalid-feedback').show();
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Campos requeridos',
+                    text: 'Por favor complete todos los campos obligatorios.',
+                    confirmButtonColor: '#3085d6'
+                });
+                return;
+            }
+            
+            // Mostrar loading
+            $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i>Iniciando sesión...');
+            $loading.removeClass('d-none');
+            
+            // Simular delay para mejor UX
+            setTimeout(() => {
+                $form[0].submit();
+            }, 1000);
+        });
+
+        // Efectos de entrada para elementos
+        $('.card').css('opacity', '0').animate({
+            opacity: 1
+        }, 800);
+
+        // Animación para iconos decorativos
+        $('.position-absolute i').each(function(index) {
+            $(this).css('opacity', '0').animate({
+                opacity: 0.25
+            }, 1000 + (index * 200));
+        });
+
+        // Efecto de focus en campos
+        $('.form-control').on('focus', function() {
+            $(this).parent().addClass('shadow-lg');
+            $(this).removeClass('is-invalid');
+            $(this).next('.invalid-feedback').hide();
+        }).on('blur', function() {
+            $(this).parent().removeClass('shadow-lg');
+        });
+        
+        // Validación en tiempo real
+        $('.form-control').on('input', function() {
+            if ($(this).val().trim()) {
+                $(this).removeClass('is-invalid');
+                $(this).next('.invalid-feedback').hide();
+            }
+        });
+
+        // Auto-focus en el primer campo
+        $('#username').focus();
+
+        // Validación en tiempo real
+        $('#username, #password').on('input', function() {
+            const $field = $(this);
+            const value = $field.val().trim();
+            
+            if (value.length > 0) {
+                $field.removeClass('is-invalid').addClass('is-valid');
+            } else {
+                $field.removeClass('is-valid is-invalid');
+            }
+        });
+    });
+
+    // Función para mostrar notificaciones
+    function mostrarNotificacion(tipo, mensaje, titulo = '') {
+        const iconos = {
+            'success': 'fas fa-check-circle',
+            'error': 'fas fa-exclamation-circle',
+            'warning': 'fas fa-exclamation-triangle',
+            'info': 'fas fa-info-circle'
+        };
+        
+        const colores = {
+            'success': 'success',
+            'error': 'danger',
+            'warning': 'warning',
+            'info': 'info'
+        };
+        
+        const toast = `
+            <div class="toast align-items-center text-white bg-${colores[tipo]} border-0" role="alert" style="position: fixed; top: 20px; right: 20px; z-index: 10000;">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="${iconos[tipo]} me-2"></i>
+                        <strong>${titulo}</strong><br>
+                        ${mensaje}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            </div>
+        `;
+        
+        $('body').append(toast);
+        $('.toast').toast('show');
+        
+        // Auto-remove after 5 seconds
+        setTimeout(() => {
+            $('.toast').toast('hide');
+        }, 5000);
+    }
+
+    // Prevenir múltiples envíos
+    let isSubmitting = false;
+
+    $(document).on('submit', 'form', function() {
+        if (isSubmitting) {
+            return false;
+        }
+        isSubmitting = true;
+        
+        setTimeout(() => {
+            isSubmitting = false;
+        }, 3000);
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+{% extends 'aplicacion_llaves/llaves/vistas/v2/base_v2.html' %}
+
+{% block title %}Asignar Llaves - Sistema de Llaves V2{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="fw-bold text-primary mb-2">
+                                <i class="fas fa-key me-3"></i>Asignación de Llaves
+                            </h2>
+                            <p class="text-muted mb-0">Gestiona la asignación de llaves a los ambientes del sistema</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="mt-3">
+                                <button class="btn btn-primary" onclick="crearLlaves()">
+                                    <i class="fas fa-plus me-2"></i>Crear Llaves
+                                </button>
+                                <button class="btn btn-warning ms-2" onclick="testModal()">
+                                    <i class="fas fa-bug me-2"></i>Test Modal
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para crear llaves -->
+<div class="modal fade" id="modalCrearLlaves" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <!-- Header moderno con gradiente -->
+            <div class="modal-header border-0 bg-gradient text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <h5 class="modal-title fw-bold fs-4">
+                    <i class="fas fa-plus me-3"></i>Crear Llaves
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            
+            <div class="modal-body p-4">
+                <!-- Información del sistema -->
+                <div class="alert alert-success border-0 bg-light-success text-success mb-4 rounded-3">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-check-circle fs-4 me-3"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1">Modal Funcionando</h6>
+                            <p class="mb-0 small">¡El sistema de modales está funcionando correctamente!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contenido del modal -->
+                <div class="text-center">
+                    <div class="bg-gradient rounded-circle d-inline-flex align-items-center justify-content-center mb-4" 
+                         style="width: 100px; height: 100px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-key fa-3x text-white"></i>
+                    </div>
+                    <h5 class="fw-bold text-primary mb-3">Sistema de Llaves</h5>
+                    <p class="text-muted">El modal está funcionando correctamente y listo para implementar la funcionalidad de creación de llaves.</p>
+                </div>
+            </div>
+            
+            <!-- Footer moderno -->
+            <div class="modal-footer border-0 bg-light p-4">
+                <div class="d-flex justify-content-end w-100">
+                    <button type="button" class="btn btn-primary btn-lg px-4 shadow-sm" data-bs-dismiss="modal">
+                        <i class="fas fa-check me-2"></i>Entendido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+console.log('=== TEMPLATE SIMPLIFICADO ===');
+
+function crearLlaves() {
+    console.log('Función crearLlaves ejecutada');
+    
+    const modalElement = document.getElementById('modalCrearLlaves');
+    console.log('Modal element:', modalElement);
+    
+    if (modalElement) {
+        try {
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+            console.log('✅ Modal mostrado correctamente');
+        } catch (error) {
+            console.error('❌ Error al mostrar modal:', error);
+            alert('Error: ' + error.message);
+        }
+    } else {
+        console.error('❌ No se encontró el modal');
+        alert('No se encontró el modal');
+    }
+}
+
+function testModal() {
+    console.log('Función testModal ejecutada');
+    crearLlaves();
+}
+
+// Verificar cuando el DOM esté listo
+$(document).ready(function() {
+    console.log('Document ready en template simplificado');
+    console.log('jQuery disponible:', typeof $ !== 'undefined');
+    console.log('Bootstrap disponible:', typeof bootstrap !== 'undefined');
+});
+</script>
+{% endblock %}

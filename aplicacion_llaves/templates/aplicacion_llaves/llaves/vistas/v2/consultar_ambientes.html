@@ -1,0 +1,2024 @@
+{% extends 'aplicacion_llaves/llaves/vistas/v2/base_v2.html' %}
+
+{% block title %}Gestión de Ambientes - Sistema V2{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header con gradiente -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg" style="background: linear-gradient(135deg, #1cc88a 0%, #36e9e6 100%);">
+                <div class="card-body text-white p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1 class="h2 mb-1 fw-bold">
+                                <i class="fas fa-building me-3"></i>Gestión de Ambientes
+                            </h1>
+                            <p class="mb-0 opacity-75">Administre los ambientes y configure las llaves del sistema</p>
+                        </div>
+                        <div>
+                            <button class="btn btn-light btn-lg shadow-sm" data-bs-toggle="modal" data-bs-target="#modalAgregarAmbiente">
+                                <i class="fas fa-plus me-2"></i>Agregar Ambiente
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas mejoradas -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #1cc88a;">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <div class="text-xs fw-bold text-uppercase text-success mb-1">
+                                Total Ambientes
+                            </div>
+                            <div class="h2 mb-0 fw-bold text-gray-800">{{ total_ambientes }}</div>
+                            <div class="text-success small">
+                                <i class="fas fa-arrow-up"></i> 8% este mes
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="bg-success bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-building fa-2x text-success"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #4e73df;">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <div class="text-xs fw-bold text-uppercase text-primary mb-1">
+                                Ambientes Activos
+                            </div>
+                            <div class="h2 mb-0 fw-bold text-gray-800">{{ ambientes_activos }}</div>
+                            <div class="text-primary small">
+                                <i class="fas fa-check-circle"></i> {{ porcentaje_activos|floatformat:1 }}% del total
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-check-circle fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #f6c23e;">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <div class="text-xs fw-bold text-uppercase text-warning mb-1">
+                                Con Llave Asignada
+                            </div>
+                            <div class="h2 mb-0 fw-bold text-gray-800">{{ con_llave }}</div>
+                            <div class="text-warning small">
+                                <i class="fas fa-key"></i> {{ porcentaje_con_llave|floatformat:1 }}% del total
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="bg-warning bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-key fa-2x text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #e74a3b;">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <div class="text-xs fw-bold text-uppercase text-danger mb-1">
+                                Sin Llave
+                            </div>
+                            <div class="h2 mb-0 fw-bold text-gray-800">{{ sin_llave }}</div>
+                            <div class="text-danger small">
+                                <i class="fas fa-exclamation-triangle"></i> Requiere atención
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="bg-danger bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-exclamation-triangle fa-2x text-danger"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtros mejorados -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3 border-0">
+                    <h6 class="m-0 fw-bold text-primary">
+                        <i class="fas fa-filter me-2"></i>Filtros Avanzados
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <form method="get" class="row g-3">
+                        <div class="col-md-3">
+                            <label for="search" class="form-label fw-semibold">
+                                <i class="fas fa-search me-1"></i>Buscar
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="search" name="search" 
+                                   value="{{ search_query }}" placeholder="Nombre, ubicación, descripción...">
+                        </div>
+                        <div class="col-md-2">
+                            <label for="estado" class="form-label fw-semibold">
+                                <i class="fas fa-toggle-on me-1"></i>Estado
+                            </label>
+                            <select class="form-select form-select-lg" id="estado" name="estado">
+                                <option value="">Todos</option>
+                                <option value="ACTIVO" {% if filter_estado == 'ACTIVO' %}selected{% endif %}>Activo</option>
+                                <option value="INACTIVO" {% if filter_estado == 'INACTIVO' %}selected{% endif %}>Inactivo</option>
+                                <option value="MANTENIMIENTO" {% if filter_estado == 'MANTENIMIENTO' %}selected{% endif %}>Mantenimiento</option>
+                                <option value="OCUPADO" {% if filter_estado == 'OCUPADO' %}selected{% endif %}>Ocupado</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="tipo" class="form-label fw-semibold">
+                                <i class="fas fa-tag me-1"></i>Tipo
+                            </label>
+                            <select class="form-select form-select-lg" id="tipo" name="tipo">
+                                <option value="">Todos</option>
+                                <option value="AULA" {% if filter_tipo == 'AULA' %}selected{% endif %}>Aula</option>
+                                <option value="LABORATORIO" {% if filter_tipo == 'LABORATORIO' %}selected{% endif %}>Laboratorio</option>
+                                <option value="OFICINA" {% if filter_tipo == 'OFICINA' %}selected{% endif %}>Oficina</option>
+                                <option value="SALON" {% if filter_tipo == 'SALON' %}selected{% endif %}>Salón</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="llave" class="form-label fw-semibold">
+                                <i class="fas fa-key me-1"></i>Estado Llave
+                            </label>
+                            <select class="form-select form-select-lg" id="llave" name="llave">
+                                <option value="">Todos</option>
+                                <option value="con_llave" {% if filter_llave == 'con_llave' %}selected{% endif %}>Con Llave</option>
+                                <option value="sin_llave" {% if filter_llave == 'sin_llave' %}selected{% endif %}>Sin Llave</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="page_size" class="form-label fw-semibold">
+                                <i class="fas fa-list me-1"></i>Por página
+                            </label>
+                            <select class="form-select form-select-lg" id="page_size" name="page_size">
+                                <option value="10" {% if page_size == 10 %}selected{% endif %}>10</option>
+                                <option value="20" {% if page_size == 20 %}selected{% endif %}>20</option>
+                                <option value="50" {% if page_size == 50 %}selected{% endif %}>50</option>
+                            </select>
+                        </div>
+                        <div class="col-md-1 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista de tarjetas de ambientes -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3 border-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 fw-bold text-primary">
+                            <i class="fas fa-th-large me-2"></i>Vista de Ambientes
+                        </h6>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-primary btn-sm" onclick="cambiarVista('grid')">
+                                <i class="fas fa-th-large me-1"></i>Grid
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" onclick="cambiarVista('list')">
+                                <i class="fas fa-list me-1"></i>Lista
+                            </button>
+                            <button class="btn btn-outline-success btn-sm" onclick="exportarExcel()">
+                                <i class="fas fa-file-excel me-1"></i>Exportar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if ambientes %}
+                    <!-- Vista Grid -->
+                    <div id="vista-grid" class="row g-4">
+                        {% for ambiente in ambientes %}
+                        <div class="col-xl-4 col-lg-6 col-md-6">
+                            <div class="card border-0 shadow-sm h-100 ambiente-card">
+                                <div class="card-body p-4">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+                                                <i class="fas fa-building fa-2x text-success"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="fw-bold text-primary mb-1">{{ ambiente.nombre }}</h5>
+                                                <span class="badge bg-info bg-opacity-10 text-info border border-info">
+                                                    <i class="fas fa-tag me-1"></i>{{ ambiente.tipo }}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="dropdown">
+                                            <button class="btn btn-link text-muted p-0" type="button" data-bs-toggle="dropdown">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item" href="#" onclick="verDetalles({{ ambiente.id }})">
+                                                    <i class="fas fa-eye me-2"></i>Ver Detalles
+                                                </a></li>
+                                                <li><a class="dropdown-item" href="#" onclick="editarAmbiente({{ ambiente.id }})">
+                                                    <i class="fas fa-edit me-2"></i>Editar
+                                                </a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item text-danger" href="#" onclick="eliminarAmbiente({{ ambiente.id }})">
+                                                    <i class="fas fa-trash me-2"></i>Eliminar
+                                                </a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <p class="text-muted mb-2">{{ ambiente.descripcion|default:"Sin descripción" }}</p>
+                                        <div class="d-flex align-items-center text-muted small">
+                                            <i class="fas fa-map-marker-alt me-2"></i>
+                                            <span>{{ ambiente.ubicacion|default:"Ubicación no especificada" }}</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-6">
+                                            <div class="text-center p-2 bg-light rounded">
+                                                <div class="fw-bold text-primary">{{ ambiente.capacidad|default:"0" }}</div>
+                                                <small class="text-muted">Capacidad</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="text-center p-2 bg-light rounded">
+                                                <div class="fw-bold text-success">{{ ambiente.area|default:"0" }} m²</div>
+                                                <small class="text-muted">Área</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            {% if ambiente.estado == 'ACTIVO' %}
+                                            <span class="badge bg-success bg-opacity-10 text-success border border-success">
+                                                <i class="fas fa-check-circle me-1"></i>Activo
+                                            </span>
+                                            {% elif ambiente.estado == 'INACTIVO' %}
+                                            <span class="badge bg-danger bg-opacity-10 text-danger border border-danger">
+                                                <i class="fas fa-times-circle me-1"></i>Inactivo
+                                            </span>
+                                            {% else %}
+                                            <span class="badge bg-warning bg-opacity-10 text-warning border border-warning">
+                                                <i class="fas fa-tools me-1"></i>Mantenimiento
+                                            </span>
+                                            {% endif %}
+                                        </div>
+                                        <div>
+                                            {% if ambiente.llave %}
+                                            <span class="badge bg-success bg-opacity-10 text-success border border-success">
+                                                <i class="fas fa-key me-1"></i>Llave {{ ambiente.llave.numero }}
+                                            </span>
+                                            {% else %}
+                                            <span class="badge bg-warning bg-opacity-10 text-warning border border-warning">
+                                                <i class="fas fa-exclamation-triangle me-1"></i>Sin Llave
+                                            </span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Vista Lista (oculta por defecto) -->
+                    <div id="vista-lista" class="d-none">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="border-0 fw-semibold text-primary">Ambiente</th>
+                                        <th class="border-0 fw-semibold text-primary">Tipo</th>
+                                        <th class="border-0 fw-semibold text-primary">Ubicación</th>
+                                        <th class="border-0 fw-semibold text-primary">Capacidad</th>
+                                        <th class="border-0 fw-semibold text-primary">Estado</th>
+                                        <th class="border-0 fw-semibold text-primary">Llave</th>
+                                        <th class="border-0 fw-semibold text-primary text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for ambiente in ambientes %}
+                                    <tr class="align-middle">
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                                    <i class="fas fa-building text-success"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="fw-semibold">{{ ambiente.nombre }}</div>
+                                                    <small class="text-muted">{{ ambiente.descripcion|default:"Sin descripción"|truncatechars:50 }}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info bg-opacity-10 text-info border border-info">
+                                                <i class="fas fa-tag me-1"></i>{{ ambiente.tipo }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="fw-semibold">{{ ambiente.ubicacion|default:"-" }}</div>
+                                        </td>
+                                        <td>
+                                            <div class="fw-semibold">{{ ambiente.capacidad|default:"0" }} personas</div>
+                                            <small class="text-muted">{{ ambiente.area|default:"0" }} m²</small>
+                                        </td>
+                                        <td>
+                                            {% if ambiente.estado == 'ACTIVO' %}
+                                            <span class="badge bg-success bg-opacity-10 text-success border border-success">
+                                                <i class="fas fa-check-circle me-1"></i>Activo
+                                            </span>
+                                            {% elif ambiente.estado == 'INACTIVO' %}
+                                            <span class="badge bg-danger bg-opacity-10 text-danger border border-danger">
+                                                <i class="fas fa-times-circle me-1"></i>Inactivo
+                                            </span>
+                                            {% else %}
+                                            <span class="badge bg-warning bg-opacity-10 text-warning border border-warning">
+                                                <i class="fas fa-tools me-1"></i>Mantenimiento
+                                            </span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if ambiente.llave %}
+                                            <span class="badge bg-success bg-opacity-10 text-success border border-success">
+                                                <i class="fas fa-key me-1"></i>Llave {{ ambiente.llave.numero }}
+                                            </span>
+                                            {% else %}
+                                            <span class="badge bg-warning bg-opacity-10 text-warning border border-warning">
+                                                <i class="fas fa-exclamation-triangle me-1"></i>Sin Llave
+                                            </span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <div class="d-flex justify-content-center gap-1">
+                                                <button class="btn btn-info btn-sm" onclick="verDetalles({{ ambiente.id }})" title="Ver Detalles">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn btn-primary btn-sm" onclick="editarAmbiente({{ ambiente.id }})" title="Editar">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="btn btn-danger btn-sm" onclick="eliminarAmbiente({{ ambiente.id }})" title="Eliminar">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Paginación mejorada -->
+                    {% if page_obj.has_other_pages %}
+                    <div class="card-footer bg-white border-0 mt-4">
+                        <nav aria-label="Paginación">
+                            <ul class="pagination justify-content-center mb-0">
+                                {% if page_obj.has_previous %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}&search={{ search_query }}&estado={{ filter_estado }}&tipo={{ filter_tipo }}&llave={{ filter_llave }}&page_size={{ page_size }}">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </a>
+                                </li>
+                                {% endif %}
+
+                                {% for num in page_obj.paginator.page_range %}
+                                {% if page_obj.number == num %}
+                                <li class="page-item active">
+                                    <span class="page-link">{{ num }}</span>
+                                </li>
+                                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ num }}&search={{ search_query }}&estado={{ filter_estado }}&tipo={{ filter_tipo }}&llave={{ filter_llave }}&page_size={{ page_size }}">{{ num }}</a>
+                                </li>
+                                {% endif %}
+                                {% endfor %}
+
+                                {% if page_obj.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ page_obj.next_page_number }}&search={{ search_query }}&estado={{ filter_estado }}&tipo={{ filter_tipo }}&llave={{ filter_llave }}&page_size={{ page_size }}">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </a>
+                                </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                    </div>
+                    {% endif %}
+
+                    {% else %}
+                    <div class="text-center py-5">
+                        <div class="mb-4">
+                            <i class="fas fa-building fa-4x text-muted opacity-50"></i>
+                        </div>
+                        <h5 class="text-muted mb-2">No se encontraron ambientes</h5>
+                        <p class="text-muted mb-4">No hay registros que coincidan con los filtros aplicados</p>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAgregarAmbiente">
+                            <i class="fas fa-plus me-2"></i>Agregar Primer Ambiente
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Agregar Ambiente Rediseñado -->
+<div class="modal fade" id="modalAgregarAmbiente" tabindex="-1">
+    <div class="modal-dialog modal-fullscreen-lg-down modal-xl">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+            <!-- Header con gradiente moderno -->
+            <div class="modal-header border-0 text-white" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); border-radius: 20px 20px 0 0;">
+                <div class="d-flex align-items-center">
+                    <div class="bg-white bg-opacity-20 rounded-circle p-3 me-3">
+                        <i class="fas fa-building fa-2x"></i>
+                    </div>
+                    <div>
+                        <h4 class="modal-title fw-bold mb-1">
+                            Agregar Nuevo Ambiente
+                        </h4>
+                        <p class="mb-0 opacity-75">Configure un nuevo espacio para el sistema de control de acceso</p>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            
+            <form id="formAgregarAmbiente">
+                <div class="modal-body p-4">
+                    <!-- Pestañas de navegación -->
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="mb-0 text-primary">
+                            <i class="fas fa-layer-group me-2"></i>Configuración del Ambiente
+                        </h6>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-success btn-sm" onclick="cambiarPestanaAgregar('#info-ambiente')" id="btn-info">
+                                <i class="fas fa-info-circle me-1"></i>Básica
+                            </button>
+                            <button class="btn btn-outline-info btn-sm" onclick="cambiarPestanaAgregar('#detalles-ambiente')" id="btn-detalles">
+                                <i class="fas fa-cogs me-1"></i>Detalles
+                            </button>
+                            <button class="btn btn-outline-warning btn-sm" onclick="cambiarPestanaAgregar('#adicional-ambiente')" id="btn-adicional">
+                                <i class="fas fa-plus-circle me-1"></i>Adicional
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <ul class="nav nav-pills nav-fill mb-4" id="ambienteTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="info-ambiente-tab" type="button" role="tab" onclick="cambiarPestanaAgregar('#info-ambiente')">
+                                <i class="fas fa-info-circle me-2"></i>Información Básica
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="detalles-ambiente-tab" type="button" role="tab" onclick="cambiarPestanaAgregar('#detalles-ambiente')">
+                                <i class="fas fa-cogs me-2"></i>Detalles y Configuración
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="adicional-ambiente-tab" type="button" role="tab" onclick="cambiarPestanaAgregar('#adicional-ambiente')">
+                                <i class="fas fa-plus-circle me-2"></i>Información Adicional
+                            </button>
+                        </li>
+                    </ul>
+                    
+                    <!-- Contenido de las pestañas -->
+                    <div class="tab-content" id="ambienteTabsContent">
+                        <!-- Pestaña 1: Información Básica -->
+                        <div class="tab-pane fade show active" id="info-ambiente" role="tabpanel">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="nombre" name="nombre" required>
+                                        <label for="nombre">
+                                            <i class="fas fa-building me-2"></i>Nombre del Ambiente *
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select" id="tipo" name="tipo" required>
+                                            <option value="">Seleccionar tipo</option>
+                                            <option value="AULA">Aula</option>
+                                            <option value="LABORATORIO">Laboratorio</option>
+                                            <option value="OFICINA">Oficina</option>
+                                            <option value="SALON">Salón</option>
+                                            <option value="AUDITORIO">Auditorio</option>
+                                            <option value="GIMNASIO">Gimnasio</option>
+                                            <option value="CAFETERIA">Cafetería</option>
+                                            <option value="OTRO">Otro</option>
+                                        </select>
+                                        <label for="tipo">
+                                            <i class="fas fa-tag me-2"></i>Tipo de Ambiente *
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="ubicacion" name="ubicacion">
+                                        <label for="ubicacion">
+                                            <i class="fas fa-map-marker-alt me-2"></i>Ubicación
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select" id="estado" name="estado" required>
+                                            <option value="DISPONIBLE" selected>Disponible</option>
+                                            <option value="INACTIVO">Inactivo</option>
+                                            <option value="MANTENIMIENTO">En Mantenimiento</option>
+                                            <option value="OCUPADO">Ocupado</option>
+                                        </select>
+                                        <label for="estado">
+                                            <i class="fas fa-toggle-on me-2"></i>Estado *
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="card bg-light border-0">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-lightbulb fa-2x text-success mb-3"></i>
+                                            <h6 class="text-success">Información Básica</h6>
+                                            <p class="text-muted mb-0">Configure los datos principales del ambiente para el control de acceso</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pestaña 2: Detalles y Configuración -->
+                        <div class="tab-pane fade" id="detalles-ambiente" role="tabpanel">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control" id="capacidad" name="capacidad" min="0">
+                                        <label for="capacidad">
+                                            <i class="fas fa-users me-2"></i>Capacidad
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control" id="area" name="area" min="0" step="0.01">
+                                        <label for="area">
+                                            <i class="fas fa-ruler-combined me-2"></i>Área (m²)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="descripcion" name="descripcion" style="height: 100px"></textarea>
+                                        <label for="descripcion">
+                                            <i class="fas fa-align-left me-2"></i>Descripción
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="alert alert-info border-0 bg-info bg-opacity-10">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        <strong>Consejo:</strong> Proporcione una descripción clara del ambiente para facilitar su identificación
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pestaña 3: Información Adicional -->
+                        <div class="tab-pane fade" id="adicional-ambiente" role="tabpanel">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="equipamiento" name="equipamiento" style="height: 100px"></textarea>
+                                        <label for="equipamiento">
+                                            <i class="fas fa-tools me-2"></i>Equipamiento
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="observaciones" name="observaciones" style="height: 100px"></textarea>
+                                        <label for="observaciones">
+                                            <i class="fas fa-sticky-note me-2"></i>Observaciones
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                                        <div class="card-body p-4">
+                                            <div class="row align-items-center">
+                                                <div class="col-lg-8">
+                                                    <div class="d-flex align-items-center mb-3">
+                                                        <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+                                                            <i class="fas fa-clipboard-list fa-2x text-success"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h6 class="fw-bold text-success mb-1">Información Adicional</h6>
+                                                            <p class="text-muted mb-0">Complete los campos adicionales para una mejor gestión del ambiente</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="alert alert-success border-0 bg-success bg-opacity-10">
+                                                        <i class="fas fa-check-circle me-2"></i>
+                                                        <strong>Opcional:</strong> Estos campos no son obligatorios pero mejoran la información del ambiente
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 text-center">
+                                                    <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                                        <i class="fas fa-building fa-2x text-success"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer mejorado -->
+                <div class="modal-footer border-0 bg-light" style="border-radius: 0 0 20px 20px;">
+                    <div class="d-flex justify-content-between w-100">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-success bg-opacity-10 rounded-circle p-2 me-2">
+                                <i class="fas fa-shield-alt text-success"></i>
+                            </div>
+                            <small class="text-muted">Los campos marcados con * son obligatorios</small>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-secondary px-4 py-2" data-bs-dismiss="modal" style="border-radius: 10px;">
+                                <i class="fas fa-times me-2"></i>Cancelar
+                            </button>
+                            <button type="submit" class="btn btn-success px-4 py-2" style="border-radius: 10px; background: linear-gradient(135deg, #28a745 0%, #20c997 100%); border: none;">
+                                <i class="fas fa-save me-2"></i>Guardar Ambiente
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Editar Ambiente Rediseñado -->
+<div class="modal fade" id="modalEditarAmbiente" tabindex="-1">
+    <div class="modal-dialog modal-fullscreen-lg-down modal-xl">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+            <!-- Header con gradiente moderno -->
+            <div class="modal-header border-0 text-white" style="background: linear-gradient(135deg, #007bff 0%, #6610f2 100%); border-radius: 20px 20px 0 0;">
+                <div class="d-flex align-items-center">
+                    <div class="bg-white bg-opacity-20 rounded-circle p-3 me-3">
+                        <i class="fas fa-edit fa-2x"></i>
+                    </div>
+                    <div>
+                        <h4 class="modal-title fw-bold mb-1">
+                            Editar Ambiente
+                        </h4>
+                        <p class="mb-0 opacity-75">Modifique la información del ambiente seleccionado</p>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            
+            <form id="formEditarAmbiente">
+                <input type="hidden" id="edit_ambiente_id" name="ambiente_id">
+                <div class="modal-body p-4">
+                    <!-- Pestañas de navegación -->
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="mb-0 text-primary">
+                            <i class="fas fa-edit me-2"></i>Modificación del Ambiente
+                        </h6>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-primary btn-sm" onclick="cambiarPestanaEditar('#edit-info-ambiente')" id="edit-btn-info">
+                                <i class="fas fa-info-circle me-1"></i>Básica
+                            </button>
+                            <button class="btn btn-outline-info btn-sm" onclick="cambiarPestanaEditar('#edit-detalles-ambiente')" id="edit-btn-detalles">
+                                <i class="fas fa-cogs me-1"></i>Detalles
+                            </button>
+                            <button class="btn btn-outline-warning btn-sm" onclick="cambiarPestanaEditar('#edit-adicional-ambiente')" id="edit-btn-adicional">
+                                <i class="fas fa-plus-circle me-1"></i>Adicional
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <ul class="nav nav-pills nav-fill mb-4" id="editAmbienteTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="edit-info-ambiente-tab" type="button" role="tab" onclick="cambiarPestanaEditar('#edit-info-ambiente')">
+                                <i class="fas fa-info-circle me-2"></i>Información Básica
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="edit-detalles-ambiente-tab" type="button" role="tab" onclick="cambiarPestanaEditar('#edit-detalles-ambiente')">
+                                <i class="fas fa-cogs me-2"></i>Detalles y Configuración
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="edit-adicional-ambiente-tab" type="button" role="tab" onclick="cambiarPestanaEditar('#edit-adicional-ambiente')">
+                                <i class="fas fa-plus-circle me-2"></i>Información Adicional
+                            </button>
+                        </li>
+                    </ul>
+                    
+                    <!-- Contenido de las pestañas -->
+                    <div class="tab-content" id="editAmbienteTabsContent">
+                        <!-- Pestaña 1: Información Básica -->
+                        <div class="tab-pane fade show active" id="edit-info-ambiente" role="tabpanel">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="edit_nombre" name="nombre" required>
+                                        <label for="edit_nombre">
+                                            <i class="fas fa-building me-2"></i>Nombre del Ambiente *
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select" id="edit_tipo" name="tipo" required>
+                                            <option value="">Seleccionar tipo</option>
+                                            <option value="AULA">Aula</option>
+                                            <option value="LABORATORIO">Laboratorio</option>
+                                            <option value="OFICINA">Oficina</option>
+                                            <option value="SALON">Salón</option>
+                                            <option value="AUDITORIO">Auditorio</option>
+                                            <option value="GIMNASIO">Gimnasio</option>
+                                            <option value="CAFETERIA">Cafetería</option>
+                                            <option value="OTRO">Otro</option>
+                                        </select>
+                                        <label for="edit_tipo">
+                                            <i class="fas fa-tag me-2"></i>Tipo de Ambiente *
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="edit_ubicacion" name="ubicacion">
+                                        <label for="edit_ubicacion">
+                                            <i class="fas fa-map-marker-alt me-2"></i>Ubicación
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select" id="edit_estado" name="estado" required>
+                                            <option value="DISPONIBLE">Disponible</option>
+                                            <option value="INACTIVO">Inactivo</option>
+                                            <option value="MANTENIMIENTO">En Mantenimiento</option>
+                                            <option value="OCUPADO">Ocupado</option>
+                                        </select>
+                                        <label for="edit_estado">
+                                            <i class="fas fa-toggle-on me-2"></i>Estado *
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="card bg-light border-0">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-edit fa-2x text-primary mb-3"></i>
+                                            <h6 class="text-primary">Modificación de Ambiente</h6>
+                                            <p class="text-muted mb-0">Actualice los datos principales del ambiente según sea necesario</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pestaña 2: Detalles y Configuración -->
+                        <div class="tab-pane fade" id="edit-detalles-ambiente" role="tabpanel">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control" id="edit_capacidad" name="capacidad" min="0">
+                                        <label for="edit_capacidad">
+                                            <i class="fas fa-users me-2"></i>Capacidad
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control" id="edit_area" name="area" min="0" step="0.01">
+                                        <label for="edit_area">
+                                            <i class="fas fa-ruler-combined me-2"></i>Área (m²)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="edit_descripcion" name="descripcion" style="height: 100px"></textarea>
+                                        <label for="edit_descripcion">
+                                            <i class="fas fa-align-left me-2"></i>Descripción
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="alert alert-info border-0 bg-info bg-opacity-10">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        <strong>Consejo:</strong> Mantenga la información actualizada para una mejor gestión del ambiente
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pestaña 3: Información Adicional -->
+                        <div class="tab-pane fade" id="edit-adicional-ambiente" role="tabpanel">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="edit_equipamiento" name="equipamiento" style="height: 100px"></textarea>
+                                        <label for="edit_equipamiento">
+                                            <i class="fas fa-tools me-2"></i>Equipamiento
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="edit_observaciones" name="observaciones" style="height: 100px"></textarea>
+                                        <label for="edit_observaciones">
+                                            <i class="fas fa-sticky-note me-2"></i>Observaciones
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                                        <div class="card-body p-4">
+                                            <div class="row align-items-center">
+                                                <div class="col-lg-8">
+                                                    <div class="d-flex align-items-center mb-3">
+                                                        <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                                            <i class="fas fa-clipboard-check fa-2x text-primary"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h6 class="fw-bold text-primary mb-1">Información Adicional</h6>
+                                                            <p class="text-muted mb-0">Actualice los campos adicionales según sea necesario</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="alert alert-primary border-0 bg-primary bg-opacity-10">
+                                                        <i class="fas fa-check-circle me-2"></i>
+                                                        <strong>Actualización:</strong> Estos campos se pueden modificar para mantener la información actualizada
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 text-center">
+                                                    <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                                        <i class="fas fa-edit fa-2x text-primary"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer mejorado -->
+                <div class="modal-footer border-0 bg-light" style="border-radius: 0 0 20px 20px;">
+                    <div class="d-flex justify-content-between w-100">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-2">
+                                <i class="fas fa-shield-alt text-primary"></i>
+                            </div>
+                            <small class="text-muted">Los campos marcados con * son obligatorios</small>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-secondary px-4 py-2" data-bs-dismiss="modal" style="border-radius: 10px;">
+                                <i class="fas fa-times me-2"></i>Cancelar
+                            </button>
+                            <button type="submit" class="btn btn-primary px-4 py-2" style="border-radius: 10px; background: linear-gradient(135deg, #007bff 0%, #6610f2 100%); border: none;">
+                                <i class="fas fa-save me-2"></i>Actualizar Ambiente
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Variables globales
+let vistaActual = 'grid';
+
+// Función para cambiar vista
+function cambiarVista(tipo) {
+    vistaActual = tipo;
+    
+    if (tipo === 'grid') {
+        $('#vista-grid').removeClass('d-none');
+        $('#vista-lista').addClass('d-none');
+        $('button[onclick="cambiarVista(\'grid\')"]').addClass('active');
+        $('button[onclick="cambiarVista(\'list\')"]').removeClass('active');
+    } else {
+        $('#vista-grid').addClass('d-none');
+        $('#vista-lista').removeClass('d-none');
+        $('button[onclick="cambiarVista(\'grid\')"]').removeClass('active');
+        $('button[onclick="cambiarVista(\'list\')"]').addClass('active');
+    }
+}
+
+// Función para agregar ambiente
+$('#formAgregarAmbiente').on('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    
+    // Debug: Log de los datos del formulario
+    console.log('🔍 Datos del formulario:');
+    for (let [key, value] of formData.entries()) {
+        console.log(`  ${key}: ${value}`);
+    }
+    
+    // Agregar el token CSRF
+    formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+    
+    // Agregar las llaves asignadas al formData
+    if (llavesAsignadas.length > 0) {
+        formData.append('llaves_seleccionadas', JSON.stringify(llavesAsignadas));
+    }
+    
+    const $btn = $(this).find('button[type="submit"]');
+    const originalText = $btn.html();
+    
+    $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i>Guardando...');
+    
+    $.ajax({
+        url: '{% url "agregar_ambiente_ajax" %}',
+        type: 'POST',
+        data: formData,
+        processData: false,
+        contentType: false,
+        success: function(response) {
+            if (response.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Ambiente agregado exitosamente!',
+                    text: response.message,
+                    confirmButtonText: 'Aceptar'
+                });
+                $('#modalAgregarAmbiente').modal('hide');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error al agregar ambiente',
+                    text: response.message,
+                    confirmButtonText: 'Aceptar'
+                });
+            }
+        },
+        error: function() {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error de conexión',
+                text: 'No se pudo conectar con el servidor',
+                confirmButtonText: 'Aceptar'
+            });
+        },
+        complete: function() {
+            $btn.prop('disabled', false).html(originalText);
+        }
+    });
+});
+
+// Función para ver detalles
+function verDetalles(ambienteId) {
+    $.ajax({
+        url: `{% url 'obtener_ambiente_ajax' 0 %}`.replace('0', ambienteId),
+        type: 'GET',
+        success: function(response) {
+            if (response.success) {
+                const ambiente = response.ambiente;
+                let llavesHtml = '';
+                
+                if (ambiente.llaves && ambiente.llaves.length > 0) {
+                    llavesHtml = '<div class="row g-2">';
+                    ambiente.llaves.forEach(llave => {
+                        llavesHtml += `
+                            <div class="col-md-6">
+                                <div class="p-2 bg-light rounded border">
+                                    <small class="fw-semibold d-block">${llave.codigo_llave}</small>
+                                    <small class="text-muted">Estado: ${llave.estado}</small>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    llavesHtml += '</div>';
+                } else {
+                    llavesHtml = '<p class="text-muted mb-0">No hay llaves asignadas</p>';
+                }
+                
+                Swal.fire({
+                    title: `Detalles del Ambiente: ${ambiente.nombre}`,
+                    html: `
+                        <div class="text-start">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <strong>Tipo:</strong> ${ambiente.tipo_ambiente || 'No especificado'}<br>
+                                    <strong>Ubicación:</strong> ${ambiente.ubicacion || 'No especificada'}<br>
+                                    <strong>Capacidad:</strong> ${ambiente.capacidad || '0'} personas<br>
+                                    <strong>Área:</strong> ${ambiente.area || '0'} m²
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Estado:</strong> ${ambiente.estado}<br>
+                                    <strong>Creado:</strong> ${ambiente.created_at}<br>
+                                    <strong>Descripción:</strong> ${ambiente.descripcion || 'Sin descripción'}
+                                </div>
+                            </div>
+                            <hr>
+                            <strong>Llaves Asignadas:</strong>
+                            <div class="mt-2">
+                                ${llavesHtml}
+                            </div>
+                        </div>
+                    `,
+                    width: '600px',
+                    confirmButtonText: 'Cerrar'
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: response.message,
+                    confirmButtonText: 'Aceptar'
+                });
+            }
+        },
+        error: function() {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error de conexión',
+                text: 'No se pudo conectar con el servidor',
+                confirmButtonText: 'Aceptar'
+            });
+        }
+    });
+}
+
+// Función para editar ambiente
+function editarAmbiente(ambienteId) {
+    $.ajax({
+        url: `{% url 'obtener_ambiente_ajax' 0 %}`.replace('0', ambienteId),
+        type: 'GET',
+        success: function(response) {
+            if (response.success) {
+                const ambiente = response.ambiente;
+                
+                // Llenar el formulario de edición
+                $('#edit_ambiente_id').val(ambiente.id);
+                $('#edit_nombre').val(ambiente.nombre);
+                $('#edit_tipo').val(ambiente.tipo_ambiente);
+                $('#edit_ubicacion').val(ambiente.ubicacion);
+                $('#edit_estado').val(ambiente.estado);
+                $('#edit_capacidad').val(ambiente.capacidad);
+                $('#edit_area').val(ambiente.area);
+                $('#edit_descripcion').val(ambiente.descripcion);
+                $('#edit_equipamiento').val(ambiente.equipamiento);
+                $('#edit_observaciones').val(ambiente.observaciones);
+                
+                // Cargar llaves existentes
+                if (ambiente.llaves && ambiente.llaves.length > 0) {
+                    llavesAsignadasEdit = ambiente.llaves.map(llave => llave.codigo_llave);
+                    actualizarListaLLavesAsignadasEdit();
+                } else {
+                    llavesAsignadasEdit = [];
+                    $('#edit_llaves_asignadas_lista').html('<p class="text-muted mb-0 text-center">No hay llaves asignadas aún</p>');
+                }
+                
+                // Generar llaves para el ambiente
+                generarLlavesAutomaticamenteEdit(ambiente.nombre);
+                
+                // Abrir modal
+                $('#modalEditarAmbiente').modal('show');
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: response.message,
+                    confirmButtonText: 'Aceptar'
+                });
+            }
+        },
+        error: function() {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error de conexión',
+                text: 'No se pudo conectar con el servidor',
+                confirmButtonText: 'Aceptar'
+            });
+        }
+    });
+}
+
+// Función para eliminar ambiente
+function eliminarAmbiente(ambienteId) {
+    Swal.fire({
+        title: '¿Eliminar ambiente?',
+        text: '¿Está seguro de que desea eliminar este ambiente? Esta acción no se puede deshacer.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Sí, eliminar',
+        cancelButtonText: 'Cancelar'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            // Obtener el token CSRF
+            const csrftoken = $('[name=csrfmiddlewaretoken]').val();
+            
+            $.ajax({
+                url: `{% url 'eliminar_ambiente_ajax' 0 %}`.replace('0', ambienteId),
+                type: 'POST',
+                headers: {
+                    'X-CSRFToken': csrftoken
+                },
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: '¡Ambiente eliminado!',
+                            text: response.message,
+                            confirmButtonText: 'Aceptar'
+                        }).then(() => {
+                            location.reload();
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: response.message,
+                            confirmButtonText: 'Aceptar'
+                        });
+                    }
+                },
+                error: function(xhr, status, error) {
+                    let errorMessage = 'No se pudo conectar con el servidor';
+                    let errorTitle = 'Error de conexión';
+                    
+                    if (xhr.status === 403) {
+                        errorTitle = 'Error de autenticación';
+                        errorMessage = 'Error de autenticación CSRF. Por favor, recarga la página e intenta de nuevo.';
+                    } else if (xhr.status === 500) {
+                        errorTitle = 'Error del servidor';
+                        errorMessage = 'Ha ocurrido un error interno en el servidor.';
+                    } else if (xhr.responseText) {
+                        try {
+                            const response = JSON.parse(xhr.responseText);
+                            if (response.message) {
+                                errorMessage = response.message;
+                            }
+                        } catch (e) {
+                            errorMessage = 'Error del servidor: ' + xhr.responseText.substring(0, 100);
+                        }
+                    }
+                    
+                    Swal.fire({
+                        icon: 'error',
+                        title: errorTitle,
+                        text: errorMessage,
+                        confirmButtonText: 'Aceptar'
+                    });
+                }
+            });
+        }
+    });
+}
+
+// Variables globales para llaves
+let llavesSeleccionadas = new Set();
+let llavesGeneradas = [];
+let llavesAsignadas = [];
+
+// Función para generar llaves automáticamente
+function generarLlavesAutomaticamente() {
+    const nombreAmbiente = $('#nombre').val().trim();
+    if (!nombreAmbiente) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Nombre requerido',
+            text: 'Por favor ingrese el nombre del ambiente antes de generar las llaves',
+            confirmButtonText: 'Aceptar'
+        });
+        return;
+    }
+    
+    // Verificar llaves en uso primero
+    $.ajax({
+        url: '{% url "verificar_llaves_en_uso_ajax" %}',
+        type: 'GET',
+        success: function(response) {
+            if (response.success) {
+                const llavesEnUso = new Set(response.llaves_en_uso);
+                
+                llavesGeneradas = [];
+                llavesSeleccionadas.clear();
+                llavesAsignadas = [];
+                
+                // Generar 100 llaves (4 módulos x 25 llaves)
+                for (let modulo = 1; modulo <= 4; modulo++) {
+                    for (let llave = 1; llave <= 25; llave++) {
+                        const codigoLlave = `${nombreAmbiente.toUpperCase()}-M${modulo}-L${llave.toString().padStart(2, '0')}`;
+                        const disponible = !llavesEnUso.has(codigoLlave);
+                        
+                        llavesGeneradas.push({
+                            codigo: codigoLlave,
+                            modulo: modulo,
+                            numero: llave,
+                            disponible: disponible,
+                            estado: disponible ? 'DISPONIBLE' : 'EN_USO'
+                        });
+                    }
+                }
+                
+                actualizarResumenLlaves();
+                
+                const llavesDisponibles = llavesGeneradas.filter(llave => llave.disponible).length;
+                const llavesEnUsoCount = llavesGeneradas.filter(llave => !llave.disponible).length;
+                
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Llaves generadas',
+                    text: `Se han generado 100 llaves para el ambiente "${nombreAmbiente}". ${llavesDisponibles} disponibles, ${llavesEnUsoCount} en uso.`,
+                    confirmButtonText: 'Aceptar'
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'No se pudo verificar las llaves en uso',
+                    confirmButtonText: 'Aceptar'
+                });
+            }
+        },
+        error: function() {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error de conexión',
+                text: 'No se pudo conectar con el servidor',
+                confirmButtonText: 'Aceptar'
+            });
+        }
+    });
+}
+
+// Función para cargar llaves de un módulo específico
+function cargarLlavesModulo(modulo) {
+    const $llaveSelect = $('#llave_seleccionada');
+    $llaveSelect.empty().append('<option value="">Seleccionar llave</option>');
+    
+    if (!modulo) {
+        $llaveSelect.prop('disabled', true);
+        return;
+    }
+    
+    // Filtrar llaves del módulo que estén disponibles y no estén ya asignadas
+    const llavesModulo = llavesGeneradas.filter(llave => 
+        llave.modulo == modulo && 
+        llave.disponible && 
+        !llavesAsignadas.includes(llave.codigo)
+    );
+    
+    if (llavesModulo.length === 0) {
+        $llaveSelect.append('<option value="" disabled>No hay llaves disponibles en este módulo</option>');
+    } else {
+        llavesModulo.forEach(llave => {
+            $llaveSelect.append(`<option value="${llave.codigo}">${llave.codigo} - Slot ${llave.numero}</option>`);
+        });
+    }
+    
+    $llaveSelect.prop('disabled', false);
+}
+
+// Función para agregar llave al ambiente
+function agregarLlaveAlAmbiente() {
+    const codigoLlave = $('#llave_seleccionada').val();
+    if (!codigoLlave) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Llave requerida',
+            text: 'Por favor seleccione una llave para agregar',
+            confirmButtonText: 'Aceptar'
+        });
+        return;
+    }
+    
+    // Verificar que la llave no esté ya asignada
+    if (llavesAsignadas.includes(codigoLlave)) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Llave ya asignada',
+            text: 'Esta llave ya está asignada a este ambiente',
+            confirmButtonText: 'Aceptar'
+        });
+        return;
+    }
+    
+    // Agregar la llave a la lista de asignadas
+    llavesAsignadas.push(codigoLlave);
+    llavesSeleccionadas.add(codigoLlave);
+    
+    // Actualizar la interfaz
+    actualizarListaLLavesAsignadas();
+    actualizarResumenLlaves();
+    
+    // Limpiar selección
+    $('#llave_seleccionada').val('');
+    
+    Swal.fire({
+        icon: 'success',
+        title: 'Llave agregada',
+        text: `La llave ${codigoLlave} ha sido asignada al ambiente`,
+        confirmButtonText: 'Aceptar'
+    });
+}
+
+// Función para actualizar la lista de llaves asignadas
+function actualizarListaLLavesAsignadas() {
+    const $lista = $('#llaves_asignadas_lista');
+    
+    if (llavesAsignadas.length === 0) {
+        $lista.html('<p class="text-muted mb-0 text-center">No hay llaves asignadas aún</p>');
+        return;
+    }
+    
+    let html = '<div class="row g-2">';
+    llavesAsignadas.forEach((codigoLlave, index) => {
+        html += `
+            <div class="col-md-6 col-lg-4">
+                <div class="d-flex justify-content-between align-items-center p-2 bg-white rounded border">
+                    <div>
+                        <small class="fw-semibold d-block">${codigoLlave}</small>
+                        <small class="text-muted">Llave asignada</small>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="removerLlave(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+    html += '</div>';
+    
+    $lista.html(html);
+}
+
+// Función para remover llave
+function removerLlave(index) {
+    const codigoLlave = llavesAsignadas[index];
+    
+    Swal.fire({
+        title: '¿Remover llave?',
+        text: `¿Está seguro de que desea remover la llave ${codigoLlave}?`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Sí, remover',
+        cancelButtonText: 'Cancelar'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            llavesAsignadas.splice(index, 1);
+            llavesSeleccionadas.delete(codigoLlave);
+            
+            actualizarListaLLavesAsignadas();
+            actualizarResumenLlaves();
+            
+            Swal.fire({
+                icon: 'success',
+                title: 'Llave removida',
+                text: 'La llave ha sido removida del ambiente',
+                confirmButtonText: 'Aceptar'
+            });
+        }
+    });
+}
+
+// Función para actualizar el resumen de llaves
+function actualizarResumenLlaves() {
+    const total = llavesGeneradas.length;
+    const asignadas = llavesAsignadas.length;
+    const enUso = llavesGeneradas.filter(llave => !llave.disponible).length;
+    const disponibles = total - enUso - asignadas;
+    
+    $('#totalLlaves').text(total);
+    $('#llavesDisponibles').text(disponibles);
+    $('#llavesAsignadas').text(asignadas);
+    $('#llavesEnUso').text(enUso);
+}
+
+// Event listeners
+$(document).on('change', '#modulo_seleccionado', function() {
+    const modulo = $(this).val();
+    cargarLlavesModulo(modulo);
+});
+
+$(document).on('change', '#llave_seleccionada', function() {
+    const codigoLlave = $(this).val();
+    if (codigoLlave) {
+        agregarLlaveAlAmbiente();
+    }
+});
+
+// Event listener para el botón de generar llaves
+$(document).on('click', '#btnGenerarLlaves', function() {
+    generarLlavesAutomaticamente();
+});
+
+// Configurar modal al abrirse
+$('#modalAgregarAmbiente').on('show.bs.modal', function () {
+    // Limpiar formulario
+    $('#formAgregarAmbiente')[0].reset();
+    
+    // Limpiar llaves
+    llavesGeneradas = [];
+    llavesSeleccionadas.clear();
+    llavesAsignadas = [];
+    
+    // Limpiar dropdowns
+    $('#modulo_seleccionado').val('');
+    $('#llave_seleccionada').val('').prop('disabled', true);
+    
+    // Limpiar lista de llaves asignadas
+    $('#llaves_asignadas_lista').html('<p class="text-muted mb-0 text-center">No hay llaves asignadas aún</p>');
+    
+    // Resetear resumen
+    $('#totalLlaves').text('0');
+    $('#llavesDisponibles').text('0');
+    $('#llavesAsignadas').text('0');
+    $('#llavesEnUso').text('0');
+});
+
+// Generar llaves automáticamente cuando se ingresa el nombre
+$('#nombre').on('input', function() {
+    const nombreAmbiente = $(this).val().trim();
+    if (nombreAmbiente.length > 2) { // Generar cuando hay al menos 3 caracteres
+        generarLlavesAutomaticamente();
+    }
+});
+
+// Función para exportar a Excel
+function exportarExcel() {
+    Swal.fire({
+        icon: 'info',
+        title: 'Función en desarrollo',
+        text: 'Próximamente: Exportación a Excel',
+        confirmButtonText: 'Aceptar'
+    });
+}
+
+// Animaciones al cargar la página
+$(document).ready(function() {
+    // Animar las tarjetas de estadísticas
+    $('.card').each(function(index) {
+        $(this).css('opacity', '0').animate({
+            opacity: 1
+        }, 500 + (index * 100));
+    });
+    
+    // Animar las tarjetas de ambientes
+    $('.ambiente-card').each(function(index) {
+        $(this).css('opacity', '0').animate({
+            opacity: 1
+        }, 300 + (index * 50));
+    });
+    
+    // Tooltips
+    $('[title]').tooltip();
+    
+    // Marcar vista grid como activa por defecto
+    $('button[onclick="cambiarVista(\'grid\')"]').addClass('active');
+});
+
+// Variables globales para el modal de edición
+let llavesGeneradasEdit = [];
+let llavesAsignadasEdit = [];
+
+// Función para generar llaves automáticamente en el modal de edición
+function generarLlavesAutomaticamenteEdit(nombreAmbiente) {
+    $.ajax({
+        url: '{% url "verificar_llaves_en_uso_ajax" %}',
+        type: 'GET',
+        success: function(response) {
+            if (response.success) {
+                const llavesEnUso = new Set(response.llaves_en_uso);
+                
+                llavesGeneradasEdit = [];
+                
+                // Generar 100 llaves (4 módulos x 25 llaves)
+                for (let modulo = 1; modulo <= 4; modulo++) {
+                    for (let llave = 1; llave <= 25; llave++) {
+                        const codigoLlave = `${nombreAmbiente.toUpperCase()}-M${modulo}-L${llave.toString().padStart(2, '0')}`;
+                        const disponible = !llavesEnUso.has(codigoLlave);
+                        
+                        llavesGeneradasEdit.push({
+                            codigo: codigoLlave,
+                            modulo: modulo,
+                            numero: llave,
+                            disponible: disponible,
+                            estado: disponible ? 'DISPONIBLE' : 'EN_USO'
+                        });
+                    }
+                }
+                
+                actualizarResumenLlavesEdit();
+            }
+        }
+    });
+}
+
+// Función para cargar llaves de un módulo específico en edición
+function cargarLlavesModuloEdit(modulo) {
+    const $llaveSelect = $('#edit_llave_seleccionada');
+    $llaveSelect.empty().append('<option value="">Seleccionar llave</option>');
+    
+    if (!modulo) {
+        $llaveSelect.prop('disabled', true);
+        return;
+    }
+    
+    // Filtrar llaves del módulo que estén disponibles y no estén ya asignadas
+    const llavesModulo = llavesGeneradasEdit.filter(llave => 
+        llave.modulo == modulo && 
+        llave.disponible && 
+        !llavesAsignadasEdit.includes(llave.codigo)
+    );
+    
+    if (llavesModulo.length === 0) {
+        $llaveSelect.append('<option value="" disabled>No hay llaves disponibles en este módulo</option>');
+    } else {
+        llavesModulo.forEach(llave => {
+            $llaveSelect.append(`<option value="${llave.codigo}">${llave.codigo} - Slot ${llave.numero}</option>`);
+        });
+    }
+    
+    $llaveSelect.prop('disabled', false);
+}
+
+// Función para agregar llave al ambiente en edición
+function agregarLlaveAlAmbienteEdit() {
+    const codigoLlave = $('#edit_llave_seleccionada').val();
+    if (!codigoLlave) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Llave requerida',
+            text: 'Por favor seleccione una llave para agregar',
+            confirmButtonText: 'Aceptar'
+        });
+        return;
+    }
+    
+    // Verificar que la llave no esté ya asignada
+    if (llavesAsignadasEdit.includes(codigoLlave)) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Llave ya asignada',
+            text: 'Esta llave ya está asignada a este ambiente',
+            confirmButtonText: 'Aceptar'
+        });
+        return;
+    }
+    
+    // Agregar la llave a la lista de asignadas
+    llavesAsignadasEdit.push(codigoLlave);
+    
+    // Actualizar la interfaz
+    actualizarListaLLavesAsignadasEdit();
+    actualizarResumenLlavesEdit();
+    
+    // Limpiar selección
+    $('#edit_llave_seleccionada').val('');
+    
+    Swal.fire({
+        icon: 'success',
+        title: 'Llave agregada',
+        text: `La llave ${codigoLlave} ha sido asignada al ambiente`,
+        confirmButtonText: 'Aceptar'
+    });
+}
+
+// Función para actualizar la lista de llaves asignadas en edición
+function actualizarListaLLavesAsignadasEdit() {
+    const $lista = $('#edit_llaves_asignadas_lista');
+    
+    if (llavesAsignadasEdit.length === 0) {
+        $lista.html('<p class="text-muted mb-0 text-center">No hay llaves asignadas aún</p>');
+        return;
+    }
+    
+    let html = '<div class="row g-2">';
+    llavesAsignadasEdit.forEach((codigoLlave, index) => {
+        html += `
+            <div class="col-md-6 col-lg-4">
+                <div class="d-flex justify-content-between align-items-center p-2 bg-white rounded border">
+                    <div>
+                        <small class="fw-semibold d-block">${codigoLlave}</small>
+                        <small class="text-muted">Llave asignada</small>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="removerLlaveEdit(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+    html += '</div>';
+    
+    $lista.html(html);
+}
+
+// Función para remover llave en edición
+function removerLlaveEdit(index) {
+    const codigoLlave = llavesAsignadasEdit[index];
+    
+    Swal.fire({
+        title: '¿Remover llave?',
+        text: `¿Está seguro de que desea remover la llave ${codigoLlave}?`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Sí, remover',
+        cancelButtonText: 'Cancelar'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            llavesAsignadasEdit.splice(index, 1);
+            
+            actualizarListaLLavesAsignadasEdit();
+            actualizarResumenLlavesEdit();
+            
+            Swal.fire({
+                icon: 'success',
+                title: 'Llave removida',
+                text: 'La llave ha sido removida del ambiente',
+                confirmButtonText: 'Aceptar'
+            });
+        }
+    });
+}
+
+// Función para actualizar el resumen de llaves en edición
+function actualizarResumenLlavesEdit() {
+    const total = llavesGeneradasEdit.length;
+    const asignadas = llavesAsignadasEdit.length;
+    const enUso = llavesGeneradasEdit.filter(llave => !llave.disponible).length;
+    const disponibles = total - enUso - asignadas;
+    
+    $('#edit_totalLlaves').text(total);
+    $('#edit_llavesDisponibles').text(disponibles);
+    $('#edit_llavesAsignadas').text(asignadas);
+    $('#edit_llavesEnUso').text(enUso);
+}
+
+// Event listeners para el modal de edición
+$(document).on('change', '#edit_modulo_seleccionado', function() {
+    const modulo = $(this).val();
+    cargarLlavesModuloEdit(modulo);
+});
+
+$(document).on('change', '#edit_llave_seleccionada', function() {
+    const codigoLlave = $(this).val();
+    if (codigoLlave) {
+        agregarLlaveAlAmbienteEdit();
+    }
+});
+
+// Event listener para el botón de generar llaves en edición
+$(document).on('click', '#btnGenerarLlavesEdit', function() {
+    const nombreAmbiente = $('#edit_nombre').val().trim();
+    if (!nombreAmbiente) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Nombre requerido',
+            text: 'Por favor ingrese el nombre del ambiente antes de generar las llaves',
+            confirmButtonText: 'Aceptar'
+        });
+        return;
+    }
+    generarLlavesAutomaticamenteEdit(nombreAmbiente);
+});
+
+// Generar llaves automáticamente cuando se ingresa el nombre en edición
+$('#edit_nombre').on('input', function() {
+    const nombreAmbiente = $(this).val().trim();
+    if (nombreAmbiente.length > 2) { // Generar cuando hay al menos 3 caracteres
+        generarLlavesAutomaticamenteEdit(nombreAmbiente);
+    }
+});
+
+// Configurar modal de edición al abrirse
+$('#modalEditarAmbiente').on('show.bs.modal', function () {
+    // Limpiar variables
+    llavesGeneradasEdit = [];
+    llavesAsignadasEdit = [];
+    
+    // Limpiar dropdowns
+    $('#edit_modulo_seleccionado').val('');
+    $('#edit_llave_seleccionada').val('').prop('disabled', true);
+    
+    // Limpiar lista de llaves asignadas
+    $('#edit_llaves_asignadas_lista').html('<p class="text-muted mb-0 text-center">No hay llaves asignadas aún</p>');
+    
+    // Resetear resumen
+    $('#edit_totalLlaves').text('0');
+    $('#edit_llavesDisponibles').text('0');
+    $('#edit_llavesAsignadas').text('0');
+    $('#edit_llavesEnUso').text('0');
+});
+
+// Función para cambiar pestañas en el modal de agregar ambiente
+function cambiarPestanaAgregar(target) {
+    // Ocultar todas las pestañas
+    $('.tab-pane').removeClass('show active');
+    
+    // Mostrar la pestaña seleccionada
+    $(target).addClass('show active');
+    
+    // Actualizar estado de los botones de pestaña
+    $('.nav-link').removeClass('active');
+    $(`[data-bs-target="${target}"]`).addClass('active');
+    
+    // Actualizar estado de los botones de navegación rápida
+    $('#btn-info, #btn-detalles, #btn-adicional').removeClass('btn-success btn-info btn-warning').addClass('btn-outline-success btn-outline-info btn-outline-warning');
+    
+    if (target === '#info-ambiente') {
+        $('#btn-info').removeClass('btn-outline-success').addClass('btn-success');
+    } else if (target === '#detalles-ambiente') {
+        $('#btn-detalles').removeClass('btn-outline-info').addClass('btn-info');
+    } else if (target === '#adicional-ambiente') {
+        $('#btn-adicional').removeClass('btn-outline-warning').addClass('btn-warning');
+    }
+    
+    console.log('🔄 Pestaña cambiada a:', target);
+}
+
+// Función para cambiar pestañas en el modal de editar ambiente
+function cambiarPestanaEditar(target) {
+    // Ocultar todas las pestañas
+    $('.tab-pane').removeClass('show active');
+    
+    // Mostrar la pestaña seleccionada
+    $(target).addClass('show active');
+    
+    // Actualizar estado de los botones de pestaña
+    $('.nav-link').removeClass('active');
+    $(`[data-bs-target="${target}"]`).addClass('active');
+    
+    // Actualizar estado de los botones de navegación rápida
+    $('#edit-btn-info, #edit-btn-detalles, #edit-btn-adicional').removeClass('btn-primary btn-info btn-warning').addClass('btn-outline-primary btn-outline-info btn-outline-warning');
+    
+    if (target === '#edit-info-ambiente') {
+        $('#edit-btn-info').removeClass('btn-outline-primary').addClass('btn-primary');
+    } else if (target === '#edit-detalles-ambiente') {
+        $('#edit-btn-detalles').removeClass('btn-outline-info').addClass('btn-info');
+    } else if (target === '#edit-adicional-ambiente') {
+        $('#edit-btn-adicional').removeClass('btn-outline-warning').addClass('btn-warning');
+    }
+    
+    console.log('🔄 Pestaña cambiada a:', target);
+}
+
+// Inicializar pestañas cuando se abren los modales
+$('#modalAgregarAmbiente').on('shown.bs.modal', function () {
+    // Asegurar que la primera pestaña esté activa
+    cambiarPestanaAgregar('#info-ambiente');
+});
+
+$('#modalEditarAmbiente').on('shown.bs.modal', function () {
+    // Asegurar que la primera pestaña esté activa
+    cambiarPestanaEditar('#edit-info-ambiente');
+});
+
+// Envío del formulario de edición
+$('#formEditarAmbiente').on('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    
+    // Debug: Log de los datos del formulario de edición
+    console.log('✏️ Datos del formulario de edición:');
+    for (let [key, value] of formData.entries()) {
+        console.log(`  ${key}: ${value}`);
+    }
+    
+    // Agregar el token CSRF
+    formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+    
+    // Agregar las llaves asignadas al formData
+    if (llavesAsignadasEdit.length > 0) {
+        formData.append('llaves_seleccionadas', JSON.stringify(llavesAsignadasEdit));
+    }
+    
+    const ambienteId = $('#edit_ambiente_id').val();
+    const $btn = $(this).find('button[type="submit"]');
+    const originalText = $btn.html();
+    
+    $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i>Actualizando...');
+    
+    $.ajax({
+        url: `{% url 'editar_ambiente_ajax' 0 %}`.replace('0', ambienteId),
+        type: 'POST',
+        data: formData,
+        processData: false,
+        contentType: false,
+        success: function(response) {
+            if (response.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Ambiente actualizado exitosamente!',
+                    text: response.message,
+                    confirmButtonText: 'Aceptar'
+                });
+                $('#modalEditarAmbiente').modal('hide');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error al actualizar ambiente',
+                    text: response.message,
+                    confirmButtonText: 'Aceptar'
+                });
+            }
+        },
+        error: function() {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error de conexión',
+                text: 'No se pudo conectar con el servidor',
+                confirmButtonText: 'Aceptar'
+            });
+        },
+        complete: function() {
+            $btn.prop('disabled', false).html(originalText);
+        }
+    });
+});
+</script>
+
+<style>
+    /* Estilos para las pestañas de ambiente */
+    .nav-pills .nav-link {
+        border: none;
+        border-radius: 10px;
+        margin-right: 5px;
+        padding: 12px 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        background: rgba(40, 167, 69, 0.1);
+        color: #28a745;
+        border: 2px solid transparent;
+    }
+    
+    .nav-pills .nav-link:hover {
+        background: rgba(40, 167, 69, 0.2);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.2);
+        border-color: rgba(40, 167, 69, 0.3);
+    }
+    
+    .nav-pills .nav-link.active {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+        border-color: #28a745;
+    }
+    
+    /* Estilos para las pestañas de edición */
+    #editAmbienteTabs .nav-link {
+        background: rgba(0, 123, 255, 0.1);
+        color: #007bff;
+    }
+    
+    #editAmbienteTabs .nav-link:hover {
+        background: rgba(0, 123, 255, 0.2);
+        box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+        border-color: rgba(0, 123, 255, 0.3);
+    }
+    
+    #editAmbienteTabs .nav-link.active {
+        background: linear-gradient(135deg, #007bff, #6610f2);
+        color: white;
+        box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+        border-color: #007bff;
+    }
+    
+    /* Contenido de las pestañas */
+    .tab-pane {
+        display: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .tab-pane.show {
+        display: block;
+        opacity: 1;
+    }
+    
+    .tab-pane.active {
+        display: block;
+        opacity: 1;
+    }
+    
+    /* Animaciones para las pestañas */
+    .tab-pane.fade {
+        transition: opacity 0.3s ease;
+    }
+    
+    /* Mejorar la apariencia de los modales */
+    .modal-xl {
+        max-width: 95%;
+    }
+    
+    /* Estilos para los botones de pestaña */
+    .nav-pills .nav-item {
+        margin-bottom: 5px;
+    }
+    
+    /* Responsive para pestañas en móviles */
+    @media (max-width: 768px) {
+        .nav-pills .nav-link {
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .nav-pills {
+            flex-direction: column;
+        }
+        
+        .nav-pills .nav-item {
+            width: 100%;
+            margin-right: 0;
+        }
+    }
+    
+    /* Estilos para los botones de navegación rápida */
+    .btn-outline-success:hover,
+    .btn-outline-info:hover,
+    .btn-outline-warning:hover,
+    .btn-outline-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    .btn-success,
+    .btn-info,
+    .btn-warning,
+    .btn-primary {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Animaciones para los botones */
+    .btn {
+        transition: all 0.3s ease;
+    }
+    
+    /* Indicador visual de pestaña activa */
+    .nav-pills .nav-link.active::before {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        height: 3px;
+        background: currentColor;
+        border-radius: 2px;
+    }
+</style>
+
+{% endblock %}

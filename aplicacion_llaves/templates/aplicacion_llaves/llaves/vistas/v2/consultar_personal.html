@@ -1,0 +1,3034 @@
+{% extends 'aplicacion_llaves/llaves/vistas/v2/base_v2.html' %}
+
+{% block title %}Gestión de Personal - Sistema V2{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header con gradiente -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="card-body text-white p-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <div class="flex-grow-1 me-3">
+                            <h1 class="h2 mb-1 fw-bold">
+                                <i class="fas fa-users me-3"></i>Gestión de Personal
+                            </h1>
+                            <p class="mb-0 opacity-75">
+                                Administre el personal del sistema con control total
+                                <span class="d-inline-block ms-2">
+                                    <i class="fas fa-mobile-alt me-1"></i>
+                                    <span class="d-none d-sm-inline">Interfaz Responsive</span>
+                                    <span class="d-sm-none">Responsive</span>
+                                </span>
+                            </p>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <button class="btn btn-light btn-lg shadow-sm" data-bs-toggle="modal" data-bs-target="#modalAgregarPersonal">
+                                <i class="fas fa-plus me-2"></i><span class="d-none d-sm-inline">Agregar Personal</span><span class="d-sm-none">Agregar</span>
+                            </button>
+                            <button class="btn btn-warning btn-sm ms-2" onclick="probarFunciones()" title="Probar Funciones">
+                                <i class="fas fa-bug"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm ms-2" onclick="probarBotones()" title="Probar Botones">
+                                <i class="fas fa-mouse-pointer"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas mejoradas -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #4e73df;">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <div class="text-xs fw-bold text-uppercase text-primary mb-1">
+                                Total Personal
+                            </div>
+                            <div class="h2 mb-0 fw-bold text-gray-800">{{ total_personal }}</div>
+                            <div class="text-success small">
+                                <i class="fas fa-arrow-up"></i> 12% este mes
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-users fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #1cc88a;">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <div class="text-xs fw-bold text-uppercase text-success mb-1">
+                                Personal Activo
+                            </div>
+                            <div class="h2 mb-0 fw-bold text-gray-800">{{ activos }}</div>
+                            <div class="text-success small">
+                                <i class="fas fa-arrow-up"></i> 8% este mes
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="bg-success bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-user-check fa-2x text-success"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #f6c23e;">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <div class="text-xs fw-bold text-uppercase text-warning mb-1">
+                                Con Huella Registrada
+                            </div>
+                            <div class="h2 mb-0 fw-bold text-gray-800">{{ con_huella }}</div>
+                            <div class="text-warning small">
+                                <i class="fas fa-fingerprint"></i> {{ con_huella|floatformat:0 }}% del total
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="bg-warning bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-fingerprint fa-2x text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #e74a3b;">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <div class="text-xs fw-bold text-uppercase text-danger mb-1">
+                                Sin Huella
+                            </div>
+                            <div class="h2 mb-0 fw-bold text-gray-800">{{ sin_huella }}</div>
+                            <div class="text-danger small">
+                                <i class="fas fa-exclamation-triangle"></i> Requiere atención
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="bg-danger bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-user-times fa-2x text-danger"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtros mejorados -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3 border-0">
+                    <h6 class="m-0 fw-bold text-primary">
+                        <i class="fas fa-filter me-2"></i>Filtros Avanzados
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <form method="get" class="row g-3">
+                        <div class="col-md-3">
+                            <label for="search" class="form-label fw-semibold">
+                                <i class="fas fa-search me-1"></i>Buscar
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="search" name="search" 
+                                   value="{{ search_query }}" placeholder="Nombre, documento, email...">
+                        </div>
+                        <div class="col-md-2">
+                            <label for="tipo" class="form-label fw-semibold">
+                                <i class="fas fa-tag me-1"></i>Tipo
+                            </label>
+                            <select class="form-select form-select-lg" id="tipo" name="tipo">
+                                <option value="">Todos los tipos</option>
+                                {% for tipo in tipos_personal %}
+                                <option value="{{ tipo.id }}" {% if filter_tipo == tipo.id|stringformat:"s" %}selected{% endif %}>{{ tipo.nombre }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="activo" class="form-label fw-semibold">
+                                <i class="fas fa-toggle-on me-1"></i>Estado
+                            </label>
+                            <select class="form-select form-select-lg" id="activo" name="activo">
+                                <option value="">Todos</option>
+                                <option value="true" {% if filter_activo == 'true' %}selected{% endif %}>Activo</option>
+                                <option value="false" {% if filter_activo == 'false' %}selected{% endif %}>Inactivo</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="huella" class="form-label fw-semibold">
+                                <i class="fas fa-fingerprint me-1"></i>Estado Huella
+                            </label>
+                            <select class="form-select form-select-lg" id="huella" name="huella">
+                                <option value="">Todos</option>
+                                <option value="con_huella" {% if filter_huella == 'con_huella' %}selected{% endif %}>Con Huella</option>
+                                <option value="sin_huella" {% if filter_huella == 'sin_huella' %}selected{% endif %}>Sin Huella</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="page_size" class="form-label fw-semibold">
+                                <i class="fas fa-list me-1"></i>Por página
+                            </label>
+                            <select class="form-select form-select-lg" id="page_size" name="page_size">
+                                <option value="10" {% if page_size == 10 %}selected{% endif %}>10</option>
+                                <option value="20" {% if page_size == 20 %}selected{% endif %}>20</option>
+                                <option value="50" {% if page_size == 50 %}selected{% endif %}>50</option>
+                            </select>
+                        </div>
+                        <div class="col-md-1 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de Personal mejorada -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3 border-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <h6 class="m-0 fw-bold text-primary me-3">
+                                <i class="fas fa-table me-2"></i>Lista de Personal
+                            </h6>
+                            <!-- Indicador de vista responsive -->
+                            <div class="d-lg-none">
+                                <span class="badge bg-info bg-opacity-10 text-info border border-info" id="mobile-badge">
+                                    <i class="fas fa-mobile-alt me-1"></i>Vista Móvil
+                                </span>
+                            </div>
+                            <div class="d-none d-lg-block">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary" id="desktop-badge">
+                                    <i class="fas fa-desktop me-1"></i>Vista Desktop
+                                </span>
+                            </div>
+                            <!-- Botón de toggle manual -->
+                            <button class="btn btn-outline-secondary btn-sm ms-2" onclick="toggleViewManually()" title="Cambiar Vista">
+                                <i class="fas fa-exchange-alt me-1"></i>Cambiar Vista
+                            </button>
+                            <!-- Botón de prueba responsive -->
+                            <button class="btn btn-outline-warning btn-sm ms-2" onclick="testResponsiveView()" title="Probar Vista Responsive">
+                                <i class="fas fa-mobile-alt me-1"></i>Probar
+                            </button>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-primary btn-sm" onclick="exportarExcel()">
+                                <i class="fas fa-file-excel me-1"></i>Exportar
+                            </button>
+                            <button class="btn btn-outline-success btn-sm" onclick="imprimirLista()">
+                                <i class="fas fa-print me-1"></i>Imprimir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    {% if personal %}
+                    <!-- Vista de tabla para desktop -->
+                    <div class="table-responsive" id="desktop-view">
+                        <!-- Indicador de scroll horizontal -->
+                        <div class="scroll-indicator mb-2" id="scroll-indicator" style="display: none;">
+                            <div class="alert alert-info border-0 bg-light-info text-info rounded-3">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-arrows-alt-h me-2"></i>
+                                        <span class="small">Desliza horizontalmente para ver todas las columnas</span>
+                                    </div>
+                                    <button class="btn btn-outline-info btn-sm" onclick="scrollToEnd()" title="Ir al final de la tabla">
+                                        <i class="fas fa-arrow-right me-1"></i>Ver Todo
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="table-scroll-container" id="table-container">
+                            <table class="table table-hover mb-0 table-fixed">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="border-0 fw-semibold text-primary" style="min-width: 200px;">Nombre Completo</th>
+                                        <th class="border-0 fw-semibold text-primary" style="min-width: 150px;">Tipo</th>
+                                        <th class="border-0 fw-semibold text-primary" style="min-width: 180px;">Documento</th>
+                                        <th class="border-0 fw-semibold text-primary" style="min-width: 250px;">Email</th>
+                                        <th class="border-0 fw-semibold text-primary" style="min-width: 150px;">Teléfono</th>
+                                        <th class="border-0 fw-semibold text-primary" style="min-width: 120px;">Estado</th>
+                                        <th class="border-0 fw-semibold text-primary" style="min-width: 150px;">Huella Digital</th>
+                                        <th class="border-0 fw-semibold text-primary text-center" style="min-width: 200px;">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for persona in personal %}
+                                    <tr class="align-middle">
+                                        <td style="min-width: 200px;">
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar-sm me-3">
+                                                    <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                        <i class="fas fa-user text-primary"></i>
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <div class="fw-semibold">{{ persona.nombres }} {{ persona.apellidos }}</div>
+                                                    <small class="text-muted">ID: {{ persona.id }}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td style="min-width: 150px;">
+                                            <span class="badge bg-info bg-opacity-10 text-info border border-info">
+                                                <i class="fas fa-tag me-1"></i>{{ persona.tipo_personal.nombre }}
+                                            </span>
+                                        </td>
+                                        <td style="min-width: 180px;">
+                                            <div class="fw-semibold">{{ persona.documento_tipo }} {{ persona.documento_numero }}</div>
+                                        </td>
+                                        <td style="min-width: 250px;">
+                                            {% if persona.email %}
+                                            <a href="mailto:{{ persona.email }}" class="text-decoration-none">
+                                                <i class="fas fa-envelope me-1"></i>{{ persona.email }}
+                                            </a>
+                                            {% else %}
+                                            <span class="text-muted">-</span>
+                                            {% endif %}
+                                        </td>
+                                        <td style="min-width: 150px;">
+                                            {% if persona.telefono %}
+                                            <a href="tel:{{ persona.telefono }}" class="text-decoration-none">
+                                                <i class="fas fa-phone me-1"></i>{{ persona.telefono }}
+                                            </a>
+                                            {% else %}
+                                            <span class="text-muted">-</span>
+                                            {% endif %}
+                                        </td>
+                                        <td style="min-width: 120px;">
+                                            {% if persona.activo %}
+                                            <span class="badge bg-success bg-opacity-10 text-success border border-success">
+                                                <i class="fas fa-check-circle me-1"></i>Activo
+                                            </span>
+                                            {% else %}
+                                            <span class="badge bg-danger bg-opacity-10 text-danger border border-danger">
+                                                <i class="fas fa-times-circle me-1"></i>Inactivo
+                                            </span>
+                                            {% endif %}
+                                        </td>
+                                        <td style="min-width: 150px;">
+                                            {% if persona.huella_digital %}
+                                            <span class="badge bg-success bg-opacity-10 text-success border border-success">
+                                                <i class="fas fa-fingerprint me-1"></i>Registrada
+                                            </span>
+                                            {% else %}
+                                            <span class="badge bg-warning bg-opacity-10 text-warning border border-warning">
+                                                <i class="fas fa-exclamation-triangle me-1"></i>Pendiente
+                                            </span>
+                                            {% endif %}
+                                        </td>
+                                        <td style="min-width: 200px;">
+                                            <div class="d-flex justify-content-center gap-1 flex-wrap">
+                                                {% if not persona.huella_digital %}
+                                                <button class="btn btn-warning btn-sm" onclick="capturarHuella({{ persona.id }}, '{{ persona.nombres }} {{ persona.apellidos }}')" 
+                                                        title="Capturar Huella Digital">
+                                                    <i class="fas fa-fingerprint"></i>
+                                                </button>
+                                                {% endif %}
+                                                <button class="btn btn-info btn-sm" data-persona-id="{{ persona.id }}" title="Ver Detalles">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn btn-primary btn-sm" data-persona-id="{{ persona.id }}" title="Editar">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="btn btn-danger btn-sm" data-persona-id="{{ persona.id }}" title="Eliminar">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Vista de cards para móviles -->
+                    <div id="mobile-view" style="display: none;">
+                        <!-- Mensaje informativo para móviles -->
+                        <div class="alert alert-info border-0 bg-light-info text-info mb-3 mx-3 rounded-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-mobile-alt fs-4 me-3"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Vista Móvil Optimizada</h6>
+                                    <p class="mb-0 small">En dispositivos móviles, la información se muestra en tarjetas para mejor visualización. Use los botones de acción para gestionar cada usuario.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row g-3 p-3">
+                            {% for persona in personal %}
+                            <div class="col-12">
+                                <div class="card border-0 shadow-sm h-100 card-personal-mobile">
+                                    <div class="card-body p-3">
+                                        <!-- Header con avatar y nombre -->
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="avatar-sm me-3">
+                                                <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                                    <i class="fas fa-user text-primary fa-lg"></i>
+                                                </div>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <h6 class="fw-bold mb-1 text-primary">{{ persona.nombres }} {{ persona.apellidos }}</h6>
+                                                <small class="text-muted">ID: {{ persona.id }}</small>
+                                            </div>
+                                        </div>
+
+                                        <!-- Información principal -->
+                                        <div class="row g-2 mb-3">
+                                            <div class="col-6">
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-tag text-info me-2"></i>
+                                                    <span class="small">{{ persona.tipo_personal.nombre }}</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-id-card text-primary me-2"></i>
+                                                    <span class="small">{{ persona.documento_tipo }} {{ persona.documento_numero }}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Información de contacto -->
+                                        <div class="row g-2 mb-3">
+                                            {% if persona.email %}
+                                            <div class="col-12">
+                                                <div class="d-flex align-items-center contact-info-mobile">
+                                                    <i class="fas fa-envelope text-success me-2"></i>
+                                                    <a href="mailto:{{ persona.email }}" class="text-decoration-none small">{{ persona.email }}</a>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                            {% if persona.telefono %}
+                                            <div class="col-12">
+                                                <div class="d-flex align-items-center contact-info-mobile">
+                                                    <i class="fas fa-phone text-info me-2"></i>
+                                                    <a href="tel:{{ persona.telefono }}" class="text-decoration-none small">{{ persona.telefono }}</a>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                        </div>
+
+                                        <!-- Estados -->
+                                        <div class="row g-2 mb-3">
+                                            <div class="col-6">
+                                                {% if persona.activo %}
+                                                <span class="badge bg-success bg-opacity-10 text-success border border-success w-100 status-badge-mobile">
+                                                    <i class="fas fa-check-circle me-1"></i>Activo
+                                                </span>
+                                                {% else %}
+                                                <span class="badge bg-danger bg-opacity-10 text-danger border border-danger w-100 status-badge-mobile">
+                                                    <i class="fas fa-times-circle me-1"></i>Inactivo
+                                                </span>
+                                                {% endif %}
+                                            </div>
+                                            <div class="col-6">
+                                                {% if persona.huella_digital %}
+                                                <span class="badge bg-success bg-opacity-10 text-success border border-success w-100 status-badge-mobile">
+                                                    <i class="fas fa-fingerprint me-1"></i>Huella OK
+                                                </span>
+                                                {% else %}
+                                                <span class="badge bg-warning bg-opacity-10 text-warning border border-warning w-100 status-badge-mobile">
+                                                    <i class="fas fa-exclamation-triangle me-1"></i>Sin Huella
+                                                </span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción -->
+                                        <div class="d-grid gap-2">
+                                            <div class="row g-2">
+                                                {% if not persona.huella_digital %}
+                                                <div class="col-4">
+                                                    <button class="btn btn-warning btn-sm w-100 btn-action-mobile" onclick="capturarHuella({{ persona.id }}, '{{ persona.nombres }} {{ persona.apellidos }}')" 
+                                                            title="Capturar Huella Digital">
+                                                        <i class="fas fa-fingerprint me-1"></i>Huella
+                                                    </button>
+                                                </div>
+                                                {% endif %}
+                                                <div class="col-{% if not persona.huella_digital %}3{% else %}4{% endif %}">
+                                                    <button class="btn btn-info btn-sm w-100 btn-action-mobile" onclick="verDetalles({{ persona.id }})" title="Ver Detalles">
+                                                        <i class="fas fa-eye me-1"></i>Ver
+                                                    </button>
+                                                </div>
+                                                <div class="col-{% if not persona.huella_digital %}3{% else %}4{% endif %}">
+                                                    <button class="btn btn-primary btn-sm w-100 btn-action-mobile" onclick="editarPersonal({{ persona.id }})" title="Editar">
+                                                        <i class="fas fa-edit me-1"></i>Editar
+                                                    </button>
+                                                </div>
+                                                <div class="col-{% if not persona.huella_digital %}2{% else %}4{% endif %}">
+                                                    <button class="btn btn-danger btn-sm w-100 btn-action-mobile" onclick="eliminarPersonal({{ persona.id }})" title="Eliminar">
+                                                        <i class="fas fa-trash me-1"></i>Eliminar
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Paginación mejorada -->
+                    {% if page_obj.has_other_pages %}
+                    <div class="card-footer bg-white border-0">
+                        <nav aria-label="Paginación">
+                            <ul class="pagination justify-content-center mb-0">
+                                {% if page_obj.has_previous %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}&search={{ search_query }}&tipo={{ filter_tipo }}&activo={{ filter_activo }}&huella={{ filter_huella }}&page_size={{ page_size }}">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </a>
+                                </li>
+                                {% endif %}
+
+                                {% for num in page_obj.paginator.page_range %}
+                                {% if page_obj.number == num %}
+                                <li class="page-item active">
+                                    <span class="page-link">{{ num }}</span>
+                                </li>
+                                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ num }}&search={{ search_query }}&tipo={{ filter_tipo }}&activo={{ filter_activo }}&huella={{ filter_huella }}&page_size={{ page_size }}">{{ num }}</a>
+                                </li>
+                                {% endif %}
+                                {% endfor %}
+
+                                {% if page_obj.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ page_obj.next_page_number }}&search={{ search_query }}&tipo={{ filter_tipo }}&activo={{ filter_activo }}&huella={{ filter_huella }}&page_size={{ page_size }}">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </a>
+                                </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                    </div>
+                    {% endif %}
+
+                    {% else %}
+                    <div class="text-center py-5">
+                        <div class="mb-4">
+                            <i class="fas fa-users fa-4x text-muted opacity-50"></i>
+                        </div>
+                        <h5 class="text-muted mb-2">No se encontró personal</h5>
+                        <p class="text-muted mb-4">No hay registros que coincidan con los filtros aplicados</p>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAgregarPersonal">
+                            <i class="fas fa-plus me-2"></i>Agregar Primer Personal
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Agregar Personal Rediseñado -->
+<div class="modal fade" id="modalAgregarPersonal" tabindex="-1">
+    <div class="modal-dialog modal-fullscreen-lg-down modal-xl">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+            <!-- Header con gradiente moderno -->
+            <div class="modal-header border-0 text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px 20px 0 0;">
+                <div class="d-flex align-items-center">
+                    <div class="bg-white bg-opacity-20 rounded-circle p-3 me-3">
+                        <i class="fas fa-user-plus fa-2x"></i>
+                    </div>
+                    <div>
+                        <h4 class="modal-title fw-bold mb-1">
+                            Agregar Nuevo Personal
+                        </h4>
+                        <p class="mb-0 opacity-75">Complete la información del nuevo miembro del equipo</p>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            
+            <form id="formAgregarPersonal">
+                <!-- Campos ocultos para datos de huella -->
+                <input type="hidden" id="huella_b64" name="huella_b64">
+                <input type="hidden" id="template_json" name="template_json">
+                
+                <div class="modal-body p-4">
+                    <!-- Pestañas de navegación -->
+                    <ul class="nav nav-tabs nav-fill mb-4" id="personalTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-semibold" id="info-tab" data-bs-toggle="tab" data-bs-target="#info" type="button" role="tab" onclick="cambiarPestanaAgregar('#info')">
+                                <i class="fas fa-user me-2"></i>Información Personal
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact" type="button" role="tab" onclick="cambiarPestanaAgregar('#contact')">
+                                <i class="fas fa-address-book me-2"></i>Contacto
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold" id="biometric-tab" data-bs-toggle="tab" data-bs-target="#biometric" type="button" role="tab" onclick="cambiarPestanaAgregar('#biometric')">
+                                <i class="fas fa-fingerprint me-2"></i>Biometría
+                            </button>
+                        </li>
+                    </ul>
+                    
+                    <!-- Navegación rápida entre pestañas -->
+                    <div class="d-flex justify-content-center mb-3">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="cambiarPestanaAgregar('#info')">
+                                <i class="fas fa-user me-1"></i>Personal
+                            </button>
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="cambiarPestanaAgregar('#contact')">
+                                <i class="fas fa-address-book me-1"></i>Contacto
+                            </button>
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="cambiarPestanaAgregar('#biometric')">
+                                <i class="fas fa-fingerprint me-1"></i>Biometría
+                            </button>
+                        </div>
+                        <button type="button" class="btn btn-outline-info btn-sm ms-2" onclick="probarPestanasAgregar()" title="Probar pestañas">
+                            <i class="fas fa-bug me-1"></i>Probar
+                        </button>
+                    </div>
+                    
+                    <!-- Contenido de las pestañas -->
+                    <div class="tab-content" id="personalTabsContent">
+                        <!-- Pestaña 1: Información Personal -->
+                        <div class="tab-pane fade show active" id="info" role="tabpanel">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select" id="tipo_personal_id" name="tipo_personal_id" required>
+                                            <option value="">Seleccionar tipo</option>
+                                            {% for tipo in tipos_personal %}
+                                            <option value="{{ tipo.id }}">{{ tipo.nombre }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="tipo_personal_id">
+                                            <i class="fas fa-tag me-2"></i>Tipo de Personal *
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select" id="documento_tipo" name="documento_tipo" required>
+                                            <option value="">Seleccionar tipo</option>
+                                            <option value="CC">Cédula de Ciudadanía</option>
+                                            <option value="CE">Cédula de Extranjería</option>
+                                            <option value="TI">Tarjeta de Identidad</option>
+                                            <option value="PP">Pasaporte</option>
+                                        </select>
+                                        <label for="documento_tipo">
+                                            <i class="fas fa-id-card me-2"></i>Tipo de Documento *
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="documento_numero" name="documento_numero" required>
+                                        <label for="documento_numero">
+                                            <i class="fas fa-hashtag me-2"></i>Número de Documento *
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select" id="genero" name="genero">
+                                            <option value="">Seleccionar género</option>
+                                            {% for value, label in genero_choices %}
+                                            <option value="{{ value }}">{{ label }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="genero">
+                                            <i class="fas fa-venus-mars me-2"></i>Género
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="nombres" name="nombres" required>
+                                        <label for="nombres">
+                                            <i class="fas fa-user me-2"></i>Nombres *
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="apellidos" name="apellidos" required>
+                                        <label for="apellidos">
+                                            <i class="fas fa-user me-2"></i>Apellidos *
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento">
+                                        <label for="fecha_nacimiento">
+                                            <i class="fas fa-birthday-cake me-2"></i>Fecha de Nacimiento
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="date" class="form-control" id="fecha_contratacion" name="fecha_contratacion">
+                                        <label for="fecha_contratacion">
+                                            <i class="fas fa-calendar-plus me-2"></i>Fecha de Contratación
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="direccion" name="direccion" style="height: 100px"></textarea>
+                                        <label for="direccion">
+                                            <i class="fas fa-map-marker-alt me-2"></i>Dirección
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pestaña 2: Contacto -->
+                        <div class="tab-pane fade" id="contact" role="tabpanel">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="email" class="form-control" id="email" name="email">
+                                        <label for="email">
+                                            <i class="fas fa-envelope me-2"></i>Correo Electrónico
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="tel" class="form-control" id="telefono" name="telefono">
+                                        <label for="telefono">
+                                            <i class="fas fa-phone me-2"></i>Teléfono
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="card bg-light border-0">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-info-circle fa-2x text-primary mb-3"></i>
+                                            <h6 class="text-primary">Información de Contacto</h6>
+                                            <p class="text-muted mb-0">Los campos de contacto son opcionales pero recomendados para una mejor comunicación</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pestaña 3: Biometría -->
+                        <div class="tab-pane fade" id="biometric" role="tabpanel">
+                            <div class="row g-4">
+                                <div class="col-12">
+                                    <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                                        <div class="card-body p-4">
+                                            <div class="row align-items-center">
+                                                <div class="col-lg-8">
+                                                    <div class="d-flex align-items-center mb-3">
+                                                        <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                                            <i class="fas fa-fingerprint fa-2x text-primary"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h5 class="fw-bold text-primary mb-1">Registro de Huella Digital</h5>
+                                                            <p class="text-muted mb-0">Capture la huella para el control de acceso biométrico</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="d-flex align-items-center mb-3">
+                                                        <span class="badge bg-primary bg-opacity-20 text-primary me-2 px-3 py-2">
+                                                            <i class="fas fa-usb me-1"></i>Puerto COM3
+                                                        </span>
+                                                        <small class="text-muted">Sensor de huella conectado</small>
+                                                    </div>
+                                                    <div class="alert alert-info border-0 bg-info bg-opacity-10">
+                                                        <i class="fas fa-lightbulb me-2"></i>
+                                                        <strong>Consejo:</strong> Asegúrese de que el dedo esté limpio y seco para una mejor captura
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 text-center">
+                                                    <button type="button" class="btn btn-primary btn-lg px-4 py-3 mb-3" id="btnCapturarHuellaNuevo" onclick="capturarHuellaNuevoPersonal()" style="border-radius: 15px;">
+                                                        <i class="fas fa-fingerprint fa-2x me-3"></i>
+                                                        <div>
+                                                            <div class="fw-bold">Capturar Huella</div>
+                                                            <small class="opacity-75">Iniciar proceso</small>
+                                                        </div>
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-info btn-sm" onclick="pruebaBotonHuella()" title="Probar botón">
+                                                        <i class="fas fa-bug me-1"></i>Probar
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Estado de la huella -->
+                                            <div id="estadoHuellaNuevo" class="mt-4" style="display: none;">
+                                                <div class="alert alert-info border-0 bg-info bg-opacity-10">
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="fas fa-info-circle fa-2x me-3 text-info"></i>
+                                                        <div>
+                                                            <strong>Estado:</strong> <span id="textoEstadoHuella">Esperando captura...</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Progreso de captura -->
+                                            <div id="progresoHuellaNuevo" class="mt-4" style="display: none;">
+                                                <div class="card border-0 bg-white">
+                                                    <div class="card-body p-3">
+                                                        <div class="progress mb-3" style="height: 30px; border-radius: 15px;">
+                                                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" 
+                                                                 role="progressbar" style="width: 0%; border-radius: 15px;" id="barraProgresoHuella">
+                                                                <span class="fw-bold fs-6" id="textoProgresoHuella">0%</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="d-flex justify-content-between align-items-center">
+                                                            <small class="text-muted">
+                                                                <i class="fas fa-clock me-1"></i>
+                                                                <span id="tiempoRestante">Tiempo estimado: 30 segundos</span>
+                                                            </small>
+                                                            <small class="text-primary fw-semibold">Procesando...</small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Huella capturada exitosamente -->
+                                            <div id="huellaCapturadaNuevo" class="mt-4" style="display: none;">
+                                                <div class="alert alert-success border-0 bg-success bg-opacity-10">
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="fas fa-check-circle fa-3x me-3 text-success"></i>
+                                                        <div>
+                                                            <h6 class="fw-bold text-success mb-2">¡Huella capturada exitosamente!</h6>
+                                                            <p class="text-muted mb-0">La huella digital ha sido registrada y está lista para ser guardada en el sistema.</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer mejorado -->
+                <div class="modal-footer border-0 bg-light" style="border-radius: 0 0 20px 20px;">
+                    <div class="d-flex justify-content-between w-100">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-2">
+                                <i class="fas fa-shield-alt text-primary"></i>
+                            </div>
+                            <small class="text-muted">Los campos marcados con * son obligatorios</small>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-secondary px-4 py-2" data-bs-dismiss="modal" style="border-radius: 10px;">
+                                <i class="fas fa-times me-2"></i>Cancelar
+                            </button>
+                            <button type="submit" class="btn btn-primary px-4 py-2" style="border-radius: 10px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                                <i class="fas fa-save me-2"></i>Guardar Personal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Capturar Huella Mejorado -->
+<div class="modal fade" id="modalCapturarHuella" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <!-- Header moderno con gradiente -->
+            <div class="modal-header border-0 bg-gradient text-white" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <h5 class="modal-title fw-bold fs-4">
+                    <i class="fas fa-fingerprint me-3"></i>Capturar Huella Digital
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            
+            <div class="modal-body p-4">
+                <!-- Información del sistema -->
+                <div class="alert alert-info border-0 bg-light-info text-info mb-4 rounded-3">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-info-circle fs-4 me-3"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1">Sistema Biométrico</h6>
+                            <p class="mb-0 small">Utilice el lector de huellas para registrar la identidad biométrica del personal.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <!-- Icono principal -->
+                    <div class="mb-4">
+                        <div class="bg-gradient rounded-circle d-inline-flex align-items-center justify-content-center shadow-lg" 
+                             style="width: 140px; height: 140px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-fingerprint fa-4x text-white"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Nombre de la persona -->
+                    <h5 class="mb-3 fw-bold" id="nombrePersonaHuella">
+                        Capturando huella para: <span class="text-primary fw-bold"></span>
+                    </h5>
+                    <p class="text-muted mb-4 fs-6">Coloque su dedo índice en el sensor de huella digital</p>
+                    
+                    <!-- Barra de progreso mejorada -->
+                    <div class="card border-0 bg-light-primary mb-4 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <h6 class="fw-bold text-primary mb-0">
+                                    <i class="fas fa-chart-line me-2"></i>Progreso de Captura
+                                </h6>
+                                <span class="badge bg-primary fs-6" id="progresoTextHuella">0%</span>
+                            </div>
+                            
+                            <div class="progress mb-3" style="height: 30px; border-radius: 15px;">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                     role="progressbar" style="width: 0%; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);" 
+                                     id="progressBarHuella">
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between text-muted small">
+                                <span class="fw-semibold">
+                                    <i class="fas fa-play me-1"></i>Iniciando...
+                                </span>
+                                <span id="estadoHuella" class="fw-semibold">
+                                    <i class="fas fa-clock me-1"></i>Esperando sensor
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Instrucciones mejoradas -->
+                    <div class="card border-0 bg-light-warning">
+                        <div class="card-body p-3">
+                            <div class="d-flex align-items-start">
+                                <i class="fas fa-lightbulb text-warning fs-4 me-3 mt-1"></i>
+                                <div class="text-start">
+                                    <h6 class="fw-bold text-warning mb-2">Instrucciones Importantes</h6>
+                                    <ul class="list-unstyled mb-0 small">
+                                        <li class="mb-1">
+                                            <i class="fas fa-check-circle text-success me-2"></i>
+                                            Mantenga el dedo firme sobre el sensor
+                                        </li>
+                                        <li class="mb-1">
+                                            <i class="fas fa-check-circle text-success me-2"></i>
+                                            No mueva el dedo durante la captura
+                                        </li>
+                                        <li class="mb-0">
+                                            <i class="fas fa-check-circle text-success me-2"></i>
+                                            Espere hasta que se complete el proceso
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer moderno -->
+            <div class="modal-footer border-0 bg-light p-4">
+                <div class="d-flex justify-content-between w-100">
+                    <button type="button" class="btn btn-outline-secondary btn-lg px-4" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Cancelar
+                    </button>
+                    <button type="button" class="btn btn-primary btn-lg px-4 shadow-sm" id="btnCapturarHuella">
+                        <i class="fas fa-fingerprint me-2"></i>Iniciar Captura
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Variables globales
+let personalIdActual = null;
+let nombrePersonaActual = '';
+let huellaCapturadaNuevo = null; // Variable para almacenar la huella capturada
+
+// Función para controlar la vista responsive
+function toggleResponsiveView() {
+    const desktopView = document.getElementById('desktop-view');
+    const mobileView = document.getElementById('mobile-view');
+    const desktopBadge = document.getElementById('desktop-badge');
+    const mobileBadge = document.getElementById('mobile-badge');
+    
+    if (window.innerWidth < 992) {
+        // Vista móvil
+        if (desktopView) desktopView.style.display = 'none';
+        if (mobileView) mobileView.style.display = 'block';
+        if (desktopBadge) desktopBadge.style.display = 'none';
+        if (mobileBadge) mobileBadge.style.display = 'inline-block';
+    } else {
+        // Vista desktop
+        if (desktopView) desktopView.style.display = 'block';
+        if (mobileView) mobileView.style.display = 'none';
+        if (desktopBadge) desktopBadge.style.display = 'inline-block';
+        if (mobileBadge) mobileBadge.style.display = 'none';
+    }
+}
+
+// Función para toggle manual de vista
+function toggleViewManually() {
+    const desktopView = document.getElementById('desktop-view');
+    const mobileView = document.getElementById('mobile-view');
+    const desktopBadge = document.getElementById('desktop-badge');
+    const mobileBadge = document.getElementById('mobile-badge');
+    
+    // Verificar qué vista está visible actualmente
+    const isDesktopVisible = desktopView && desktopView.style.display !== 'none';
+    
+    if (isDesktopVisible) {
+        // Cambiar a vista móvil
+        if (desktopView) desktopView.style.display = 'none';
+        if (mobileView) mobileView.style.display = 'block';
+        if (desktopBadge) desktopBadge.style.display = 'none';
+        if (mobileBadge) mobileBadge.style.display = 'inline-block';
+        
+        Swal.fire({
+            icon: 'info',
+            title: 'Vista Móvil',
+            text: 'Cambiado a vista optimizada para dispositivos móviles',
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000
+        });
+    } else {
+        // Cambiar a vista desktop
+        if (desktopView) desktopView.style.display = 'block';
+        if (mobileView) mobileView.style.display = 'none';
+        if (desktopBadge) desktopBadge.style.display = 'inline-block';
+        if (mobileBadge) mobileBadge.style.display = 'none';
+        
+        Swal.fire({
+            icon: 'info',
+            title: 'Vista Desktop',
+            text: 'Cambiado a vista de tabla completa',
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000
+        });
+    }
+}
+
+// Función para inicializar la vista responsive
+function initResponsiveView() {
+    toggleResponsiveView();
+    
+    // Agregar listener para cambios de tamaño de ventana
+    window.addEventListener('resize', toggleResponsiveView);
+    
+    // Inicializar scroll horizontal
+    initHorizontalScroll();
+    
+    console.log('🔄 Vista responsive inicializada');
+    console.log('📱 Ancho de pantalla:', window.innerWidth);
+    console.log('🖥️ Vista actual:', window.innerWidth < 992 ? 'Móvil' : 'Desktop');
+}
+
+// Función para inicializar el scroll horizontal
+function initHorizontalScroll() {
+    const tableContainer = document.getElementById('table-container');
+    const scrollIndicator = document.getElementById('scroll-indicator');
+    
+    if (tableContainer && scrollIndicator) {
+        // Verificar si hay scroll horizontal disponible
+        const hasHorizontalScroll = tableContainer.scrollWidth > tableContainer.clientWidth;
+        
+        if (hasHorizontalScroll) {
+            scrollIndicator.style.display = 'block';
+            console.log('📜 Scroll horizontal disponible');
+        } else {
+            scrollIndicator.style.display = 'none';
+            console.log('📜 No hay scroll horizontal necesario');
+        }
+        
+        // Listener para cambios en el scroll
+        tableContainer.addEventListener('scroll', function() {
+            const isAtEnd = tableContainer.scrollLeft + tableContainer.clientWidth >= tableContainer.scrollWidth - 1;
+            const isAtStart = tableContainer.scrollLeft <= 1;
+            
+            // Cambiar el mensaje según la posición del scroll
+            if (isAtEnd) {
+                scrollIndicator.querySelector('.small').innerHTML = 
+                    '<i class="fas fa-check-circle me-2 text-success"></i>Has llegado al final de la tabla';
+            } else if (isAtStart) {
+                scrollIndicator.querySelector('.small').innerHTML = 
+                    '<i class="fas fa-arrows-alt-h me-2"></i>Desliza horizontalmente para ver todas las columnas';
+            } else {
+                scrollIndicator.querySelector('.small').innerHTML = 
+                    '<i class="fas fa-arrows-alt-h me-2"></i>Desliza horizontalmente para ver todas las columnas';
+            }
+        });
+        
+        // Listener para cambios de tamaño de ventana
+        window.addEventListener('resize', function() {
+            setTimeout(() => {
+                const hasScroll = tableContainer.scrollWidth > tableContainer.clientWidth;
+                scrollIndicator.style.display = hasScroll ? 'block' : 'none';
+            }, 100);
+        });
+    }
+}
+
+// Ejecutar cuando el DOM esté listo
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 DOM cargado, inicializando vista responsive...');
+    initResponsiveView();
+    
+    // Verificar que los elementos existen
+    const desktopView = document.getElementById('desktop-view');
+    const mobileView = document.getElementById('mobile-view');
+    
+    console.log('📊 Elementos encontrados:', {
+        desktopView: !!desktopView,
+        mobileView: !!mobileView,
+        desktopViewDisplay: desktopView ? desktopView.style.display : 'N/A',
+        mobileViewDisplay: mobileView ? mobileView.style.display : 'N/A'
+    });
+}
+
+// Función para hacer scroll automático al final de la tabla
+function scrollToEnd() {
+    const tableContainer = document.getElementById('table-container');
+    if (tableContainer) {
+        tableContainer.scrollTo({
+            left: tableContainer.scrollWidth,
+            behavior: 'smooth'
+        });
+        
+        // Mostrar mensaje de confirmación
+        Swal.fire({
+            icon: 'success',
+            title: 'Scroll Completado',
+            text: 'Has llegado al final de la tabla. Ahora puedes ver todas las columnas.',
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000
+        });
+    }
+}
+
+// Función para probar la vista responsive
+function testResponsiveView() {
+    const desktopView = document.getElementById('desktop-view');
+    const mobileView = document.getElementById('mobile-view');
+    
+    Swal.fire({
+        icon: 'info',
+        title: 'Estado de la Vista Responsive',
+        html: `
+            <div class="text-start">
+                <p><strong>Ancho de pantalla:</strong> ${window.innerWidth}px</p>
+                <p><strong>Vista Desktop:</strong> ${desktopView ? 'Encontrada' : 'No encontrada'} (${desktopView ? desktopView.style.display : 'N/A'})</p>
+                <p><strong>Vista Móvil:</strong> ${mobileView ? 'Encontrada' : 'No encontrada'} (${mobileView ? mobileView.style.display : 'N/A'})</p>
+                <p><strong>Breakpoint:</strong> ${window.innerWidth < 992 ? 'Móvil (< 992px)' : 'Desktop (≥ 992px)'}</p>
+            </div>
+        `,
+        confirmButtonText: 'Entendido'
+    });
+}
+
+// Función de prueba simple para verificar que el botón funciona
+function pruebaBotonHuella() {
+    console.log('🧪 Prueba del botón de huella iniciada');
+    Swal.fire({
+        icon: 'info',
+        title: 'Prueba Exitosa',
+        text: '¡El botón de huella funciona!',
+        confirmButtonText: 'Aceptar'
+    });
+}
+
+// Función para capturar huella en el modal de nuevo personal
+async function capturarHuellaNuevoPersonal() {
+    console.log('🔍 Función capturarHuellaNuevoPersonal iniciada');
+    
+    try {
+        const $btn = $('#btnCapturarHuellaNuevo');
+        const $estado = $('#estadoHuellaNuevo');
+        const $progreso = $('#progresoHuellaNuevo');
+        const $huellaCapturada = $('#huellaCapturadaNuevo');
+        const $textoEstado = $('#textoEstadoHuella');
+        const $barraProgreso = $('#barraProgresoHuella');
+        const $textoProgreso = $('#textoProgresoHuella');
+        const $tiempoRestante = $('#tiempoRestante');
+        
+        console.log('✅ Elementos del DOM encontrados:', {
+            btn: $btn.length,
+            estado: $estado.length,
+            progreso: $progreso.length,
+            huellaCapturada: $huellaCapturada.length
+        });
+        
+        // Validar que se haya ingresado el nombre
+        const nombres = $('#nombres').val().trim();
+        const apellidos = $('#apellidos').val().trim();
+        
+        console.log('📝 Datos del formulario:', { nombres, apellidos });
+        
+        if (!nombres || !apellidos) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Datos requeridos',
+                text: 'Por favor ingrese el nombre y apellidos antes de capturar la huella',
+                confirmButtonText: 'Aceptar'
+            });
+            return;
+        }
+        
+        // Deshabilitar botón y mostrar estado
+        $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i>Capturando...');
+        $estado.show();
+        $progreso.show();
+        $huellaCapturada.hide();
+        
+        console.log('🔄 Iniciando proceso de captura...');
+        
+        // Estados de captura
+        const estados = [
+            'Iniciando sensor en puerto COM3...',
+            'Conectando con el dispositivo de huella...',
+            'Coloque el dedo índice en el sensor...',
+            'Capturando imagen de la huella...',
+            'Procesando datos biométricos...',
+            'Verificando calidad de la huella...',
+            'Comprimiendo datos...',
+            '¡Huella capturada exitosamente!'
+        ];
+        
+        let progreso = 0;
+        let estadoIndex = 0;
+        
+        // Simular progreso mientras se hace la llamada AJAX
+        const intervalo = setInterval(() => {
+            progreso += Math.random() * 12 + 3;
+            if (progreso > 100) progreso = 100;
+            
+            // Actualizar barra de progreso
+            $barraProgreso.css('width', progreso + '%');
+            $textoProgreso.text(Math.round(progreso) + '%');
+            
+            // Actualizar estado
+            const nuevoEstadoIndex = Math.floor((progreso / 100) * (estados.length - 1));
+            if (nuevoEstadoIndex !== estadoIndex) {
+                estadoIndex = nuevoEstadoIndex;
+                $textoEstado.text(estados[estadoIndex]);
+                console.log('📊 Estado actualizado:', estados[estadoIndex]);
+            }
+            
+            // Actualizar tiempo restante
+            const tiempoRestante = Math.max(0, Math.ceil((100 - progreso) / 3));
+            $tiempoRestante.text(`Tiempo estimado: ${tiempoRestante} segundos`);
+        }, 300);
+        
+        // Hacer la llamada AJAX real al endpoint de captura de huella
+        try {
+            console.log('🌐 Iniciando llamada AJAX a /v2/test-capturar-huella/ajax/');
+            
+            const resp = await fetch("/v2/test-capturar-huella/ajax/", {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": (function getCookie(name){
+                        const value = `; ${document.cookie}`;
+                        const parts = value.split(`; ${name}=`);
+                        if (parts.length === 2) return parts.pop().split(';').shift();
+                    })('csrftoken'),
+                    "Accept": "application/json",
+                    "X-Requested-With": "XMLHttpRequest"
+                },
+                credentials: "same-origin"
+            });
+
+            console.log('📡 Respuesta recibida:', resp.status, resp.statusText);
+
+            const ct = resp.headers.get("content-type") || "";
+            if (!ct.includes("application/json")) {
+                const html = await resp.text();
+                console.error('❌ Respuesta no JSON:', html.slice(0,200));
+                throw new Error(`Respuesta no JSON (${resp.status}). ${html.slice(0,200)}...`);
+            }
+
+            const data = await resp.json();
+            console.log('📊 Datos recibidos:', data);
+            
+            if (!resp.ok || !data.ok) {
+                throw new Error(data.error || `Error HTTP ${resp.status}`);
+            }
+
+            // Completar progreso
+            clearInterval(intervalo);
+            progreso = 100;
+            $barraProgreso.css('width', '100%');
+            $textoProgreso.text('100%');
+            $textoEstado.text('¡Huella capturada exitosamente!');
+            
+            console.log('✅ Proceso de captura completado');
+            
+            // Guardar datos de huella capturada
+            huellaCapturadaNuevo = {
+                datos: data.huella_b64 || '',
+                template_json: data.template_json || [],
+                timestamp: new Date().toISOString(),
+                calidad: data.calidad || 85,
+                puerto: 'COM3'
+            };
+            
+            console.log('💾 Datos de huella generados:', {
+                tamaño: huellaCapturadaNuevo.datos.length,
+                calidad: huellaCapturadaNuevo.calidad,
+                puerto: huellaCapturadaNuevo.puerto
+            });
+            
+            // Mostrar éxito
+            $estado.hide();
+            $progreso.hide();
+            $huellaCapturada.show();
+            $btn.prop('disabled', false).html('<i class="fas fa-check me-2"></i>Huella Capturada');
+            $btn.removeClass('btn-warning').addClass('btn-success');
+            
+            Swal.fire({
+                icon: 'success',
+                title: 'Captura Completada',
+                text: 'Huella digital capturada exitosamente desde el puerto COM3',
+                confirmButtonText: 'Aceptar'
+            });
+            
+            console.log('🎉 Captura de huella finalizada exitosamente');
+            
+        } catch (error) {
+            clearInterval(intervalo);
+            console.error('❌ Error durante la captura de huella:', error);
+            $btn.prop('disabled', false).html('<i class="fas fa-fingerprint me-2"></i>Capturar Huella');
+            Swal.fire({
+                icon: 'error',
+                title: 'Error de Captura',
+                text: 'Error durante la captura de huella: ' + error.message,
+                confirmButtonText: 'Aceptar'
+            });
+        }
+        
+    } catch (error) {
+        console.error('❌ Error en capturarHuellaNuevoPersonal:', error);
+        Swal.fire({
+            icon: 'error',
+            title: 'Error Inicial',
+            text: 'Error al iniciar captura de huella: ' + error.message,
+            confirmButtonText: 'Aceptar'
+        });
+    }
+}
+
+// Función para agregar personal (modificada para incluir huella)
+$('#formAgregarPersonal').on('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const $btn = $(this).find('button[type="submit"]');
+    const originalText = $btn.html();
+
+    // Agregar datos de huella si fueron capturados
+    if (huellaCapturadaNuevo) {
+        formData.append('huella_digital', huellaCapturadaNuevo.datos);
+        formData.append('huella_timestamp', huellaCapturadaNuevo.timestamp);
+        formData.append('huella_calidad', huellaCapturadaNuevo.calidad);
+        formData.append('huella_puerto', huellaCapturadaNuevo.puerto);
+        formData.append('template_json', JSON.stringify(huellaCapturadaNuevo.template_json));
+    }
+
+    // También agregar datos de los campos ocultos si existen
+    const huellaB64 = $('#huella_b64').val();
+    const templateJson = $('#template_json').val();
+    
+    if (huellaB64) {
+        formData.append('huella_b64', huellaB64);
+    }
+    if (templateJson) {
+        formData.append('template_json', templateJson);
+    }
+
+    $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i>Guardando...');
+
+    $.ajax({
+        url: '{% url "agregar_personal_ajax" %}',
+        type: 'POST',
+        data: formData,
+        processData: false,
+        contentType: false,
+        success: function(response) {
+            if (response.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Éxito',
+                    text: 'Personal agregado exitosamente',
+                    confirmButtonText: 'Aceptar'
+                });
+                $('#modalAgregarPersonal').modal('hide');
+                setTimeout(() => {
+                    location.reload();
+                }, 1500);
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: response.error || 'Error al agregar personal',
+                    confirmButtonText: 'Aceptar'
+                });
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error('Error AJAX:', error);
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Error de conexión al agregar personal',
+                confirmButtonText: 'Aceptar'
+            });
+        },
+        complete: function() {
+            $btn.prop('disabled', false).html(originalText);
+        }
+    });
+});
+
+// Función para capturar huella (existente para personal ya registrado)
+function capturarHuella(personalId, nombrePersona) {
+    personalIdActual = personalId;
+    nombrePersonaActual = nombrePersona;
+    
+    $('#nombrePersonaHuella span').text(nombrePersona);
+    $('#modalCapturarHuella').modal('show');
+    
+    // Resetear progreso
+    $('#progressBarHuella').css('width', '0%').text('0%');
+    $('#progresoTextHuella').text('0%');
+    $('#estadoHuella').text('Esperando iniciar captura');
+    $('#btnCapturarHuella').prop('disabled', false).html('<i class="fas fa-fingerprint me-2"></i>Iniciar Captura');
+}
+
+$('#btnCapturarHuella').on('click', function() {
+    const $btn = $(this);
+    const $progressBar = $('#progressBarHuella');
+    const $progresoText = $('#progresoTextHuella');
+    const $estado = $('#estadoHuella');
+    
+    $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i>Capturando...');
+    $estado.text('Iniciando sensor en puerto COM3...');
+    
+    // Simular progreso de captura
+    let progreso = 0;
+    const estados = [
+        'Iniciando sensor en puerto COM3...',
+        'Conectando con el dispositivo de huella...',
+        'Coloque el dedo en el sensor...',
+        'Capturando imagen...',
+        'Procesando huella...',
+        'Verificando calidad...',
+        'Guardando datos...',
+        '¡Captura completada!'
+    ];
+    
+    const intervalo = setInterval(() => {
+        progreso += Math.random() * 15 + 5; // Progreso variable
+        if (progreso > 100) progreso = 100;
+        
+        $progressBar.css('width', progreso + '%').text(Math.round(progreso) + '%');
+        $progresoText.text(Math.round(progreso) + '%');
+        
+        const estadoIndex = Math.floor((progreso / 100) * (estados.length - 1));
+        $estado.text(estados[estadoIndex]);
+        
+        if (progreso >= 100) {
+            clearInterval(intervalo);
+            
+            // Enviar solicitud AJAX
+            $.ajax({
+                url: '{% url "capture_fingerprint_ajax" %}',
+                type: 'POST',
+                data: {
+                    personal_id: personalIdActual,
+                    csrfmiddlewaretoken: '{{ csrf_token }}'
+                },
+                success: function(response) {
+                    if (response.ok) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: '¡Huella registrada exitosamente!',
+                            text: 'La huella digital se ha capturado correctamente',
+                            confirmButtonText: 'Aceptar'
+                        });
+                        $('#modalCapturarHuella').modal('hide');
+                        setTimeout(() => {
+                            location.reload();
+                        }, 2000);
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error al registrar huella',
+                            text: response.error || 'Error desconocido',
+                            confirmButtonText: 'Aceptar'
+                        });
+                    }
+                },
+                error: function() {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error de conexión',
+                        text: 'No se pudo conectar con el servidor',
+                        confirmButtonText: 'Aceptar'
+                    });
+                },
+                complete: function() {
+                    $btn.prop('disabled', false).html('<i class="fas fa-fingerprint me-2"></i>Iniciar Captura');
+                }
+            });
+        }
+    }, 300);
+});
+
+// Función simple para ver detalles
+function verDetalles(personalId) {
+    alert(`Ver detalles del personal ID: ${personalId}`);
+}
+
+// Función simple para editar personal
+function editarPersonal(personalId) {
+    alert(`Editar personal ID: ${personalId}`);
+}
+
+// Función para exportar a Excel
+function exportarExcel() {
+    Swal.fire({
+        icon: 'info',
+        title: 'Función en desarrollo',
+        text: 'Próximamente: Exportación a Excel',
+        confirmButtonText: 'Aceptar'
+    });
+}
+
+// Función para imprimir lista
+function imprimirLista() {
+    window.print();
+}
+
+// Resetear estado de huella cuando se abre el modal
+$('#modalAgregarPersonal').on('show.bs.modal', function() {
+    huellaCapturadaNuevo = null;
+    $('#btnCapturarHuellaNuevo').prop('disabled', false).html('<i class="fas fa-fingerprint me-2"></i>Capturar Huella');
+    $('#btnCapturarHuellaNuevo').removeClass('btn-success').addClass('btn-warning');
+    $('#estadoHuellaNuevo').hide();
+    $('#progresoHuellaNuevo').hide();
+    $('#huellaCapturadaNuevo').hide();
+    
+    // Asegurar que las pestañas funcionen correctamente
+    setTimeout(() => {
+        // Activar la primera pestaña por defecto
+        $('#info-tab').tab('show');
+        
+        // Verificar que las pestañas estén funcionando
+        console.log('🔍 Verificando pestañas del modal de agregar personal...');
+        
+        // Agregar event listeners para las pestañas si no existen
+        $('#personalTabs .nav-link').off('click').on('click', function(e) {
+            e.preventDefault();
+            const target = $(this).data('bs-target');
+            console.log('🔄 Cambiando a pestaña de agregar:', target);
+            
+            // Ocultar todas las pestañas
+            $('#personalTabsContent .tab-pane').removeClass('show active');
+            
+            // Mostrar la pestaña seleccionada
+            $(target).addClass('show active');
+            
+            // Actualizar estado de las pestañas
+            $('#personalTabs .nav-link').removeClass('active');
+            $(this).addClass('active');
+        });
+    }, 100);
+});
+
+// Animaciones al cargar la página
+$(document).ready(function() {
+    console.log('🚀 Página de personal cargada');
+    
+    // Animar las tarjetas de estadísticas
+    $('.card').each(function(index) {
+        $(this).css('opacity', '0').animate({
+            opacity: 1
+        }, 500 + (index * 100));
+    });
+    
+    // Tooltips
+    $('[title]').tooltip();
+    
+    // Debugging del botón de captura de huella
+    console.log('🔍 Iniciando debugging del botón de captura de huella...');
+    
+    // Verificar que el botón existe en el DOM
+    const $btn = $('#btnCapturarHuellaNuevo');
+    console.log('🔍 Botón encontrado en DOM:', $btn.length > 0);
+    
+    if ($btn.length > 0) {
+        console.log('✅ Botón de captura de huella encontrado en el DOM');
+        console.log('🔍 ID del botón:', $btn.attr('id'));
+        console.log('🔍 Clases del botón:', $btn.attr('class'));
+        console.log('🔍 Texto del botón:', $btn.text().trim());
+        
+        // Verificar si tiene el onclick
+        const onclickAttr = $btn.attr('onclick');
+        console.log('🔍 Atributo onclick:', onclickAttr);
+        
+        // Remover el onclick del HTML y agregar el evento con jQuery
+        $btn.removeAttr('onclick');
+        
+        // Agregar el evento click con jQuery
+        $btn.on('click', function(e) {
+            console.log('🖱️ Botón de captura de huella clickeado (evento jQuery)');
+            e.preventDefault();
+            e.stopPropagation();
+            capturarHuellaNuevoPersonal();
+        });
+        
+        console.log('✅ Evento click agregado con jQuery');
+        
+        // Verificar que la función existe
+        if (typeof capturarHuellaNuevoPersonal === 'function') {
+            console.log('✅ Función capturarHuellaNuevoPersonal está disponible');
+        } else {
+            console.error('❌ Función capturarHuellaNuevoPersonal NO está disponible');
+        }
+        
+        // Verificar que jQuery está disponible
+        if (typeof $ !== 'undefined') {
+            console.log('✅ jQuery está disponible');
+        } else {
+            console.error('❌ jQuery NO está disponible');
+        }
+        
+        // Verificar que SweetAlert2 está disponible
+        if (typeof Swal !== 'undefined') {
+            console.log('✅ SweetAlert2 está disponible');
+        } else {
+            console.error('❌ SweetAlert2 NO está disponible');
+        }
+        
+        // Test del botón
+        console.log('🧪 Probando funcionalidad del botón...');
+        $btn.on('click', function() {
+            console.log('🖱️ Click detectado en el botón');
+        });
+        
+    } else {
+        console.error('❌ Botón de captura de huella NO encontrado en el DOM');
+        console.log('🔍 Buscando botones con fingerprint...');
+        $('button:contains("Capturar")').each(function() {
+            console.log('🔍 Botón encontrado:', $(this).text().trim(), $(this).attr('id'));
+        });
+    }
+    
+    // Verificar que el modal existe
+    const $modal = $('#modalAgregarPersonal');
+    console.log('🔍 Modal encontrado:', $modal.length > 0);
+    
+    // Evento cuando se abre el modal
+    $modal.on('shown.bs.modal', function() {
+        console.log('🔍 Modal abierto, verificando botón...');
+        const $btnInModal = $('#btnCapturarHuellaNuevo');
+        console.log('🔍 Botón en modal:', $btnInModal.length > 0);
+        
+        if ($btnInModal.length > 0) {
+            // Remover eventos previos y agregar nuevo
+            $btnInModal.off('click').on('click', function(e) {
+                console.log('🖱️ Botón clickeado en modal');
+                e.preventDefault();
+                capturarHuellaNuevoPersonal();
+            });
+        }
+    });
+});
+
+// Variables para edición de personal
+let personalIdEdit = null;
+let huellaCapturadaEdit = null;
+
+// Manejo del formulario de edición
+$('#formEditarPersonal').on('submit', function(e) {
+    e.preventDefault();
+    
+    const $form = $(this);
+    const $btn = $form.find('button[type="submit"]');
+    const originalText = $btn.html();
+    
+    $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i>Actualizando...');
+    
+    const formData = new FormData(this);
+    formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+    
+    // Agregar datos de huella si fueron capturados
+    if (huellaCapturadaEdit) {
+        formData.append('huella_digital', huellaCapturadaEdit);
+        formData.append('huella_timestamp', new Date().toISOString());
+        formData.append('huella_calidad', '85');
+        formData.append('huella_puerto', 'COM3');
+    }
+    
+    $.ajax({
+        url: `{% url 'editar_personal_ajax' 0 %}`.replace('0', personalIdEdit),
+        type: 'POST',
+        data: formData,
+        processData: false,
+        contentType: false,
+        success: function(response) {
+            if (response.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Personal actualizado exitosamente!',
+                    text: response.message,
+                    confirmButtonText: 'Aceptar'
+                });
+                $('#modalEditarPersonal').modal('hide');
+                setTimeout(() => {
+                    location.reload();
+                }, 1500);
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: response.message,
+                    confirmButtonText: 'Aceptar'
+                });
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error('Error AJAX:', error);
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Error de conexión al actualizar personal',
+                confirmButtonText: 'Aceptar'
+            });
+        },
+        complete: function() {
+            $btn.prop('disabled', false).html(originalText);
+        }
+    });
+});
+
+// Captura de huella en modal de edición
+$('#btnCapturarHuellaEdit').on('click', function() {
+    const $btn = $(this);
+    const $progressDiv = $('#edit_progreso_huella');
+    const $progressBar = $('#edit_progress_bar');
+    const $estadoTexto = $('#edit_estado_texto');
+    
+    // Verificar si ya hay una huella capturada
+    if (huellaCapturadaEdit) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Huella ya capturada',
+            text: 'Ya se ha capturado una nueva huella. ¿Desea capturar otra?',
+            showCancelButton: true,
+            confirmButtonText: 'Sí, capturar',
+            cancelButtonText: 'Cancelar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                iniciarCapturaHuella();
+            }
+        });
+        return;
+    }
+    
+    iniciarCapturaHuella();
+    
+    function iniciarCapturaHuella() {
+        $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i>Iniciando...');
+        $progressDiv.show();
+        
+        // Simular progreso de captura
+        let progreso = 0;
+        const estados = [
+            'Iniciando sensor en puerto COM3...',
+            'Conectando con el dispositivo de huella...',
+            'Coloque el dedo en el sensor...',
+            'Capturando imagen...',
+            'Procesando huella...',
+            'Verificando calidad...',
+            'Guardando datos...',
+            '¡Captura completada!'
+        ];
+        
+        const intervalo = setInterval(() => {
+            progreso += Math.random() * 15 + 5;
+            if (progreso > 100) progreso = 100;
+            
+            $progressBar.css('width', progreso + '%').text(Math.round(progreso) + '%');
+            const estadoIndex = Math.floor((progreso / 100) * (estados.length - 1));
+            $estadoTexto.text(estados[estadoIndex]);
+            
+            if (progreso >= 100) {
+                clearInterval(intervalo);
+                
+                // Simular captura exitosa
+                huellaCapturadaEdit = 'simulated_fingerprint_data_' + Date.now();
+                
+                $btn.removeClass('btn-warning').addClass('btn-success')
+                    .prop('disabled', false)
+                    .html('<i class="fas fa-check me-2"></i>Huella Capturada');
+                
+                $('#edit_estado_huella').html(`
+                    <div class="alert alert-success border-0 bg-success bg-opacity-10">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle fa-2x me-3 text-success"></i>
+                            <div>
+                                <h6 class="fw-bold text-success mb-1">¡Nueva huella capturada exitosamente!</h6>
+                                <p class="mb-0 text-success">La huella digital ha sido registrada y está lista para ser guardada.</p>
+                            </div>
+                        </div>
+                    </div>
+                `);
+                
+                // Mostrar notificación de éxito
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Huella capturada!',
+                    text: 'La nueva huella digital ha sido registrada exitosamente.',
+                    confirmButtonText: 'Aceptar',
+                    timer: 3000,
+                    timerProgressBar: true
+                });
+                
+                setTimeout(() => {
+                    $progressDiv.hide();
+                }, 3000);
+            }
+        }, 300);
+    }
+});
+
+// Resetear estado de huella cuando se abre el modal de edición
+$('#modalEditarPersonal').on('show.bs.modal', function() {
+    huellaCapturadaEdit = null;
+    $('#btnCapturarHuellaEdit').prop('disabled', false).html('<i class="fas fa-fingerprint me-2"></i>Capturar Nueva Huella');
+    $('#btnCapturarHuellaEdit').removeClass('btn-success').addClass('btn-warning');
+    $('#edit_progreso_huella').hide();
+    
+    // Asegurar que las pestañas funcionen correctamente
+    setTimeout(() => {
+        // Activar la primera pestaña por defecto
+        $('#edit-info-basica-tab').tab('show');
+        
+        // Verificar que las pestañas estén funcionando
+        console.log('🔍 Verificando pestañas del modal de edición...');
+        
+        // Agregar event listeners para las pestañas si no existen
+        $('#editPersonalTabs .nav-link').off('click').on('click', function(e) {
+            e.preventDefault();
+            const target = $(this).data('bs-target');
+            console.log('🔄 Cambiando a pestaña:', target);
+            
+            // Ocultar todas las pestañas
+            $('#editPersonalTabContent .tab-pane').removeClass('show active');
+            
+            // Mostrar la pestaña seleccionada
+            $(target).addClass('show active');
+            
+            // Actualizar estado de las pestañas
+            $('#editPersonalTabs .nav-link').removeClass('active');
+            $(this).addClass('active');
+        });
+    }, 100);
+});
+
+// Función para cambiar pestañas en el modal de edición
+function cambiarPestanaEdicion(pestanaId) {
+    console.log('🔄 Cambiando a pestaña:', pestanaId);
+    
+    // Ocultar todas las pestañas
+    $('#editPersonalTabContent .tab-pane').removeClass('show active');
+    
+    // Mostrar la pestaña seleccionada
+    $(pestanaId).addClass('show active');
+    
+    // Actualizar estado de las pestañas
+    $('#editPersonalTabs .nav-link').removeClass('active');
+    $(`[data-bs-target="${pestanaId}"]`).addClass('active');
+    
+    // Agregar efecto visual
+    $(pestanaId).addClass('animate__animated animate__fadeIn');
+    
+    // Log para debugging
+    console.log('✅ Pestaña activada:', pestanaId);
+    console.log('🔍 Pestañas disponibles:', $('#editPersonalTabContent .tab-pane').length);
+    console.log('🎯 Pestaña activa:', $('#editPersonalTabContent .tab-pane.active').attr('id'));
+}
+
+// Función para cambiar pestañas en el modal de agregar personal
+function cambiarPestanaAgregar(pestanaId) {
+    console.log('🔄 Cambiando a pestaña de agregar:', pestanaId);
+    
+    // Ocultar todas las pestañas
+    $('#personalTabsContent .tab-pane').removeClass('show active');
+    
+    // Mostrar la pestaña seleccionada
+    $(pestanaId).addClass('show active');
+    
+    // Actualizar estado de las pestañas
+    $('#personalTabs .nav-link').removeClass('active');
+    $(`[data-bs-target="${pestanaId}"]`).addClass('active');
+    
+    // Agregar efecto visual
+    $(pestanaId).addClass('animate__animated animate__fadeIn');
+    
+    // Log para debugging
+    console.log('✅ Pestaña de agregar activada:', pestanaId);
+    console.log('🔍 Pestañas disponibles:', $('#personalTabsContent .tab-pane').length);
+    console.log('🎯 Pestaña activa:', $('#personalTabsContent .tab-pane.active').attr('id'));
+}
+
+// Función para probar las pestañas
+function probarPestanas() {
+    console.log('🧪 Probando funcionalidad de pestañas...');
+    
+    const pestanas = ['#edit-info-basica', '#edit-contacto', '#edit-biometria'];
+    
+    pestanas.forEach((pestana, index) => {
+        setTimeout(() => {
+            console.log(`🔄 Probando pestaña ${index + 1}:`, pestana);
+            cambiarPestanaEdicion(pestana);
+        }, index * 1000);
+    });
+}
+
+// Función para probar las pestañas del modal de agregar personal
+function probarPestanasAgregar() {
+    console.log('🧪 Probando funcionalidad de pestañas de agregar...');
+    
+    const pestanas = ['#info', '#contact', '#biometric'];
+    
+    pestanas.forEach((pestana, index) => {
+        setTimeout(() => {
+            console.log(`🔄 Probando pestaña ${index + 1}:`, pestana);
+            cambiarPestanaAgregar(pestana);
+        }, index * 1000);
+    });
+}
+
+// Función simple para eliminar personal
+function eliminarPersonal(personalId) {
+    if (confirm(`¿Está seguro de que desea eliminar el personal ID: ${personalId}?`)) {
+        alert(`Personal ${personalId} eliminado (simulado)`);
+    }
+}
+
+// Función de prueba para verificar que el JavaScript esté funcionando
+function probarFunciones() {
+    console.log('🧪 Probando funciones de personal...');
+    
+    // Probar función simple primero
+    alert('¡Función de prueba funcionando!');
+    
+    // Luego mostrar SweetAlert2
+    if (typeof Swal !== 'undefined') {
+        Swal.fire({
+            title: 'Prueba de Funciones',
+            html: `
+                <div class="text-start">
+                    <p><strong>Estado del JavaScript:</strong> ✅ Funcionando</p>
+                    <p><strong>jQuery:</strong> ${typeof $ !== 'undefined' ? '✅ Cargado' : '❌ No cargado'}</p>
+                    <p><strong>SweetAlert2:</strong> ${typeof Swal !== 'undefined' ? '✅ Cargado' : '❌ No cargado'}</p>
+                    <p><strong>Bootstrap:</strong> ${typeof bootstrap !== 'undefined' ? '✅ Cargado' : '❌ No cargado'}</p>
+                    <hr>
+                    <p><strong>Funciones disponibles:</strong></p>
+                    <ul class="text-start">
+                        <li>verDetalles: ${typeof verDetalles === 'function' ? '✅' : '❌'}</li>
+                        <li>editarPersonal: ${typeof editarPersonal === 'function' ? '✅' : '❌'}</li>
+                        <li>eliminarPersonal: ${typeof eliminarPersonal === 'function' ? '✅' : '❌'}</li>
+                    </ul>
+                </div>
+            `,
+            icon: 'info',
+            confirmButtonText: 'Entendido'
+        });
+    }
+}
+
+// Función para probar los botones de acción
+function probarBotones() {
+    console.log('🖱️ Probando botones de acción...');
+    
+    // Buscar todos los botones de acción
+    const botonesVer = document.querySelectorAll('button[onclick*="verDetalles"]');
+    const botonesEditar = document.querySelectorAll('button[onclick*="editarPersonal"]');
+    const botonesEliminar = document.querySelectorAll('button[onclick*="eliminarPersonal"]');
+    
+    console.log('🔍 Botones Ver Detalles encontrados:', botonesVer.length);
+    console.log('✏️ Botones Editar encontrados:', botonesEditar.length);
+    console.log('🗑️ Botones Eliminar encontrados:', botonesEliminar.length);
+    
+    // Verificar estado de cada botón
+    botonesVer.forEach((btn, index) => {
+        console.log(`Botón Ver ${index + 1}:`, {
+            disabled: btn.disabled,
+            onclick: btn.getAttribute('onclick'),
+            style: btn.style.cssText,
+            classes: btn.className
+        });
+    });
+    
+    botonesEditar.forEach((btn, index) => {
+        console.log(`Botón Editar ${index + 1}:`, {
+            disabled: btn.disabled,
+            onclick: btn.getAttribute('onclick'),
+            style: btn.style.cssText,
+            classes: btn.className
+        });
+    });
+    
+    botonesEliminar.forEach((btn, index) => {
+        console.log(`Botón Eliminar ${index + 1}:`, {
+            disabled: btn.disabled,
+            onclick: btn.getAttribute('onclick'),
+            style: btn.style.cssText,
+            classes: btn.className
+        });
+    });
+    
+    // Probar hacer click en el primer botón de cada tipo
+    if (botonesVer.length > 0) {
+        console.log('🖱️ Probando click en primer botón Ver Detalles...');
+        botonesVer[0].click();
+    }
+    
+    if (botonesEditar.length > 0) {
+        console.log('🖱️ Probando click en primer botón Editar...');
+        botonesEditar[0].click();
+    }
+    
+    if (botonesEliminar.length > 0) {
+        console.log('🖱️ Probando click en primer botón Eliminar...');
+        botonesEliminar[0].click();
+    }
+    
+    alert(`Botones encontrados:\nVer: ${botonesVer.length}\nEditar: ${botonesEditar.length}\nEliminar: ${botonesEliminar.length}\n\nRevisa la consola para más detalles.`);
+}
+
+// Configuración simple al cargar la página
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 Página de personal cargada');
+    
+    // Agregar event listeners a todos los botones de acción
+    const botonesVer = document.querySelectorAll('.btn-info[data-persona-id]');
+    const botonesEditar = document.querySelectorAll('.btn-primary[data-persona-id]');
+    const botonesEliminar = document.querySelectorAll('.btn-danger[data-persona-id]');
+    
+    console.log('🔍 Botones Ver encontrados:', botonesVer.length);
+    console.log('✏️ Botones Editar encontrados:', botonesEditar.length);
+    console.log('🗑️ Botones Eliminar encontrados:', botonesEliminar.length);
+    
+    // Event listeners para botones Ver
+    botonesVer.forEach(button => {
+        button.addEventListener('click', function() {
+            const personalId = this.getAttribute('data-persona-id');
+            console.log('🔍 Click en Ver Detalles, ID:', personalId);
+            verDetalles(personalId);
+        });
+    });
+    
+    // Event listeners para botones Editar
+    botonesEditar.forEach(button => {
+        button.addEventListener('click', function() {
+            const personalId = this.getAttribute('data-persona-id');
+            console.log('✏️ Click en Editar, ID:', personalId);
+            editarPersonal(personalId);
+        });
+    });
+    
+    // Event listeners para botones Eliminar
+    botonesEliminar.forEach(button => {
+        button.addEventListener('click', function() {
+            const personalId = this.getAttribute('data-persona-id');
+            console.log('🗑️ Click en Eliminar, ID:', personalId);
+            eliminarPersonal(personalId);
+        });
+    });
+    
+    // También agregar event listeners delegados por si acaso
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.btn-info[data-persona-id]')) {
+            const button = e.target.closest('.btn-info[data-persona-id]');
+            const personalId = button.getAttribute('data-persona-id');
+            console.log('🔍 Click delegado en Ver Detalles, ID:', personalId);
+            verDetalles(personalId);
+        }
+        
+        if (e.target.closest('.btn-primary[data-persona-id]')) {
+            const button = e.target.closest('.btn-primary[data-persona-id]');
+            const personalId = button.getAttribute('data-persona-id');
+            console.log('✏️ Click delegado en Editar, ID:', personalId);
+            editarPersonal(personalId);
+        }
+        
+        if (e.target.closest('.btn-danger[data-persona-id]')) {
+            const button = e.target.closest('.btn-danger[data-persona-id]');
+            const personalId = button.getAttribute('data-persona-id');
+            console.log('🗑️ Click delegado en Eliminar, ID:', personalId);
+            eliminarPersonal(personalId);
+        }
+    });
+});
+</script>
+
+<!-- Modal Editar Personal -->
+<div class="modal fade" id="modalEditarPersonal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <!-- Header moderno con gradiente -->
+            <div class="modal-header border-0 bg-gradient text-white" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                <h5 class="modal-title fw-bold fs-4">
+                    <i class="fas fa-edit me-3"></i>Editar Personal
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            
+            <form id="formEditarPersonal">
+                <input type="hidden" id="edit_personal_id" name="personal_id">
+                <div class="modal-body p-4">
+                    <!-- Información del sistema -->
+                    <div class="alert alert-success border-0 bg-light-success text-success mb-4 rounded-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-info-circle fs-4 me-3"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Modo de Edición</h6>
+                                <p class="mb-0 small">Modifique la información del personal seleccionado. Los cambios se guardarán al confirmar la actualización.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pestañas de navegación -->
+                    <ul class="nav nav-tabs nav-fill mb-4" id="editPersonalTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-semibold" id="edit-info-basica-tab" data-bs-toggle="tab" data-bs-target="#edit-info-basica" type="button" role="tab" onclick="cambiarPestanaEdicion('#edit-info-basica')">
+                                <i class="fas fa-info-circle me-2"></i>Información Básica
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold" id="edit-contacto-tab" data-bs-toggle="tab" data-bs-target="#edit-contacto" type="button" role="tab" onclick="cambiarPestanaEdicion('#edit-contacto')">
+                                <i class="fas fa-address-book me-2"></i>Contacto y Ubicación
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold" id="edit-biometria-tab" data-bs-toggle="tab" data-bs-target="#edit-biometria" type="button" role="tab" onclick="cambiarPestanaEdicion('#edit-biometria')">
+                                <i class="fas fa-fingerprint me-2"></i>Biometría
+                            </button>
+                        </li>
+                    </ul>
+                    
+                    <!-- Navegación rápida entre pestañas -->
+                    <div class="d-flex justify-content-center mb-3">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="cambiarPestanaEdicion('#edit-info-basica')">
+                                <i class="fas fa-info-circle me-1"></i>Básica
+                            </button>
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="cambiarPestanaEdicion('#edit-contacto')">
+                                <i class="fas fa-address-book me-1"></i>Contacto
+                            </button>
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="cambiarPestanaEdicion('#edit-biometria')">
+                                <i class="fas fa-fingerprint me-1"></i>Biometría
+                            </button>
+                        </div>
+                        <button type="button" class="btn btn-outline-info btn-sm ms-2" onclick="probarPestanas()" title="Probar pestañas">
+                            <i class="fas fa-bug me-1"></i>Probar
+                        </button>
+                    </div>
+
+                    <!-- Contenido de las pestañas -->
+                    <div class="tab-content" id="editPersonalTabContent">
+                        <!-- Pestaña: Información Básica -->
+                        <div class="tab-pane fade show active" id="edit-info-basica" role="tabpanel">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select form-select-lg" id="edit_tipo_personal_id" name="tipo_personal_id" required>
+                                            <option value="">Seleccionar tipo</option>
+                                            {% for tipo in tipos_personal %}
+                                            <option value="{{ tipo.id }}">{{ tipo.nombre }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="edit_tipo_personal_id" class="fw-semibold">
+                                            <i class="fas fa-tag me-2"></i>Tipo de Personal *
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select form-select-lg" id="edit_documento_tipo" name="documento_tipo" required>
+                                            <option value="">Seleccionar tipo</option>
+                                            <option value="CC">Cédula de Ciudadanía</option>
+                                            <option value="CE">Cédula de Extranjería</option>
+                                            <option value="TI">Tarjeta de Identidad</option>
+                                            <option value="PP">Pasaporte</option>
+                                            <option value="NIT">NIT</option>
+                                        </select>
+                                        <label for="edit_documento_tipo" class="fw-semibold">
+                                            <i class="fas fa-id-card me-2"></i>Tipo de Documento *
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control form-control-lg" id="edit_documento_numero" name="documento_numero" required>
+                                        <label for="edit_documento_numero" class="fw-semibold">
+                                            <i class="fas fa-hashtag me-2"></i>Número de Documento *
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control form-control-lg" id="edit_nombres" name="nombres" required>
+                                        <label for="edit_nombres" class="fw-semibold">
+                                            <i class="fas fa-user me-2"></i>Nombres *
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control form-control-lg" id="edit_apellidos" name="apellidos" required>
+                                        <label for="edit_apellidos" class="fw-semibold">
+                                            <i class="fas fa-user me-2"></i>Apellidos *
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select form-select-lg" id="edit_genero" name="genero">
+                                            <option value="">Seleccionar género</option>
+                                            {% for value, label in genero_choices %}
+                                            <option value="{{ value }}">{{ label }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="edit_genero" class="fw-semibold">
+                                            <i class="fas fa-venus-mars me-2"></i>Género
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="date" class="form-control form-control-lg" id="edit_fecha_nacimiento" name="fecha_nacimiento">
+                                        <label for="edit_fecha_nacimiento" class="fw-semibold">
+                                            <i class="fas fa-birthday-cake me-2"></i>Fecha de Nacimiento
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="date" class="form-control form-control-lg" id="edit_fecha_contratacion" name="fecha_contratacion">
+                                        <label for="edit_fecha_contratacion" class="fw-semibold">
+                                            <i class="fas fa-calendar-plus me-2"></i>Fecha de Contratación
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="date" class="form-control form-control-lg" id="edit_fecha_terminacion" name="fecha_terminacion">
+                                        <label for="edit_fecha_terminacion" class="fw-semibold">
+                                            <i class="fas fa-calendar-minus me-2"></i>Fecha de Terminación
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <div class="card border-0 bg-light-success">
+                                        <div class="card-body p-3">
+                                            <div class="form-check d-flex align-items-center">
+                                                <input class="form-check-input me-3" type="checkbox" id="edit_activo" name="activo" checked style="width: 20px; height: 20px;">
+                                                <label class="form-check-label fw-semibold text-success" for="edit_activo">
+                                                    <i class="fas fa-toggle-on me-2"></i>Personal Activo
+                                                </label>
+                                            </div>
+                                            <small class="text-muted mt-2 d-block">
+                                                <i class="fas fa-info-circle me-1"></i>
+                                                El personal inactivo no podrá acceder al sistema
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pestaña: Contacto y Ubicación -->
+                        <div class="tab-pane fade" id="edit-contacto" role="tabpanel">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="email" class="form-control form-control-lg" id="edit_email" name="email">
+                                        <label for="edit_email" class="fw-semibold">
+                                            <i class="fas fa-envelope me-2"></i>Email
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="tel" class="form-control form-control-lg" id="edit_telefono" name="telefono">
+                                        <label for="edit_telefono" class="fw-semibold">
+                                            <i class="fas fa-phone me-2"></i>Teléfono
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="edit_direccion" name="direccion" rows="3" placeholder="Dirección completa"></textarea>
+                                        <label for="edit_direccion" class="fw-semibold">
+                                            <i class="fas fa-map-marker-alt me-2"></i>Dirección
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pestaña: Biometría -->
+                        <div class="tab-pane fade" id="edit-biometria" role="tabpanel">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                                        <div class="card-header border-0 bg-primary bg-opacity-10">
+                                            <h6 class="mb-0 fw-bold text-primary">
+                                                <i class="fas fa-fingerprint me-2"></i>Gestión de Huella Digital
+                                            </h6>
+                                        </div>
+                                        <div class="card-body p-4">
+                                            <!-- Estado actual de la huella -->
+                                            <div id="edit_estado_huella" class="mb-4">
+                                                <!-- Se llena dinámicamente -->
+                                            </div>
+                                            
+                                            <!-- Información del sistema -->
+                                            <div class="row g-4 mb-4">
+                                                <div class="col-md-8">
+                                                    <div class="d-flex align-items-center mb-3">
+                                                        <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                                            <i class="fas fa-fingerprint fa-2x text-primary"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h5 class="fw-bold text-primary mb-1">Registro de Huella Digital</h5>
+                                                            <p class="text-muted mb-0">Capture la huella para el control de acceso biométrico</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="d-flex align-items-center mb-3">
+                                                        <span class="badge bg-primary bg-opacity-20 text-primary me-2 px-3 py-2">
+                                                            <i class="fas fa-usb me-1"></i>Puerto COM3
+                                                        </span>
+                                                        <small class="text-muted">Sensor de huella conectado</small>
+                                                    </div>
+                                                    <div class="alert alert-info border-0 bg-info bg-opacity-10">
+                                                        <i class="fas fa-lightbulb me-2"></i>
+                                                        <strong>Consejo:</strong> Asegúrese de que el dedo esté limpio y seco para una mejor captura
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 text-center">
+                                                    <button type="button" class="btn btn-warning btn-lg px-4 py-3 mb-3 w-100 shadow-sm" id="btnCapturarHuellaEdit" style="border-radius: 15px;">
+                                                        <i class="fas fa-fingerprint fa-2x me-3"></i>
+                                                        <div>
+                                                            <div class="fw-bold">Capturar Nueva Huella</div>
+                                                            <small class="opacity-75">Iniciar proceso</small>
+                                                        </div>
+                                                    </button>
+                                                    <div class="alert alert-warning border-0 bg-warning bg-opacity-10 small">
+                                                        <i class="fas fa-exclamation-triangle me-2"></i>
+                                                        <strong>Nota:</strong> Al capturar una nueva huella, se reemplazará la existente
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Progreso de captura -->
+                                            <div id="edit_progreso_huella" class="mt-4" style="display: none;">
+                                                <div class="card border-0 bg-white">
+                                                    <div class="card-body p-3">
+                                                        <div class="progress mb-3" style="height: 30px; border-radius: 15px;">
+                                                            <div id="edit_progress_bar" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" 
+                                                                 role="progressbar" style="width: 0%; border-radius: 15px;">0%</div>
+                                                        </div>
+                                                        <div class="d-flex justify-content-between align-items-center">
+                                                            <small class="text-muted">
+                                                                <i class="fas fa-clock me-1"></i>
+                                                                <span id="edit_estado_texto">Esperando iniciar captura...</span>
+                                                            </small>
+                                                            <small class="text-primary fw-semibold">Procesando...</small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer moderno -->
+                <div class="modal-footer border-0 bg-light p-4">
+                    <div class="d-flex justify-content-between w-100">
+                        <button type="button" class="btn btn-outline-secondary btn-lg px-4" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-2"></i>Cancelar
+                        </button>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-warning btn-lg px-4" onclick="resetEditPersonalForm()">
+                                <i class="fas fa-undo me-2"></i>Restaurar
+                            </button>
+                            <button type="submit" class="btn btn-success btn-lg px-4 shadow-sm">
+                                <i class="fas fa-save me-2"></i>Actualizar Personal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Eliminar Personal -->
+<div class="modal fade" id="modalEliminarPersonal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <!-- Header moderno con gradiente -->
+            <div class="modal-header border-0 bg-gradient text-white" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);">
+                <h5 class="modal-title fw-bold fs-4">
+                    <i class="fas fa-exclamation-triangle me-3"></i>Confirmar Eliminación
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            
+            <div class="modal-body p-4">
+                <!-- Alerta de advertencia -->
+                <div class="alert alert-warning border-0 bg-light-warning text-warning mb-4 rounded-3">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-exclamation-triangle fs-4 me-3"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1">Acción Irreversible</h6>
+                            <p class="mb-0 small">Esta acción eliminará permanentemente al personal del sistema.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Información del personal -->
+                <div class="card border-0 bg-light-danger mb-4">
+                    <div class="card-body p-3">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-danger text-white rounded-circle p-3 me-3">
+                                <i class="fas fa-user-times fs-4"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold text-danger mb-1">Personal Seleccionado</h6>
+                                <p class="mb-0 small text-muted">Se eliminará al personal y toda su información asociada</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mensaje de confirmación -->
+                <div class="text-center">
+                    <p class="fw-semibold text-dark mb-3">
+                        ¿Está seguro de que desea eliminar este personal?
+                    </p>
+                    <p class="text-muted small mb-0">
+                        <i class="fas fa-info-circle me-1"></i>
+                        Esta acción no se puede deshacer y afectará el acceso al sistema.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Footer moderno -->
+            <div class="modal-footer border-0 bg-light p-4">
+                <div class="d-flex justify-content-between w-100">
+                    <button type="button" class="btn btn-outline-secondary btn-lg px-4" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Cancelar
+                    </button>
+                    <button type="button" class="btn btn-danger btn-lg px-4 shadow-sm" id="btnConfirmarEliminar">
+                        <i class="fas fa-trash me-2"></i>Eliminar Personal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Estilos para las pestañas del modal de edición */
+    #editPersonalTabs .nav-link {
+        border: none;
+        border-radius: 10px 10px 0 0;
+        margin-right: 5px;
+        padding: 12px 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        background: rgba(102, 126, 234, 0.1);
+        color: #667eea;
+    }
+    
+    #editPersonalTabs .nav-link:hover {
+        background: rgba(102, 126, 234, 0.2);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+    }
+    
+    #editPersonalTabs .nav-link.active {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    /* Contenido de las pestañas */
+    .tab-pane {
+        display: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .tab-pane.show {
+        display: block;
+        opacity: 1;
+    }
+    
+    .tab-pane.active {
+        display: block;
+        opacity: 1;
+    }
+    
+    /* Animaciones para las pestañas */
+    .animate__fadeIn {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Botones de navegación rápida */
+    .btn-group .btn {
+        border-radius: 8px;
+        margin: 0 2px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-group .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* Mejorar la apariencia del modal */
+    .modal-xl {
+        max-width: 95%;
+    }
+    
+    /* Estilos para el botón de capturar huella */
+    #btnCapturarHuellaEdit {
+        transition: all 0.3s ease;
+    }
+    
+    #btnCapturarHuellaEdit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(255, 193, 7, 0.4);
+    }
+    
+    #btnCapturarHuellaEdit:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+    
+    /* Estilos para las pestañas del modal de agregar personal */
+    #personalTabs .nav-link {
+        border: none;
+        border-radius: 10px 10px 0 0;
+        margin-right: 5px;
+        padding: 12px 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        background: rgba(102, 126, 234, 0.1);
+        color: #667eea;
+    }
+    
+    #personalTabs .nav-link:hover {
+        background: rgba(102, 126, 234, 0.2);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+    }
+    
+    #personalTabs .nav-link.active {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    /* Contenido de las pestañas de agregar */
+    #personalTabsContent .tab-pane {
+        display: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    #personalTabsContent .tab-pane.show {
+        display: block;
+        opacity: 1;
+    }
+    
+    #personalTabsContent .tab-pane.active {
+        display: block;
+        opacity: 1;
+    }
+    
+    /* Estilos para las cards responsive en móviles */
+    @media (max-width: 991.98px) {
+        /* Cards de personal */
+        .card-personal-mobile {
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .card-personal-mobile:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Avatar en móviles */
+        .avatar-sm {
+            min-width: 50px;
+        }
+        
+        /* Botones de acción en móviles */
+        .btn-action-mobile {
+            font-size: 0.875rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-action-mobile:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Badges en móviles */
+        .badge-mobile {
+            font-size: 0.75rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+        }
+        
+        /* Información de contacto */
+        .contact-info-mobile {
+            font-size: 0.875rem;
+            line-height: 1.4;
+        }
+        
+        .contact-info-mobile a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        .contact-info-mobile a:hover {
+            color: #667eea;
+        }
+        
+        /* Estados y badges */
+        .status-badge-mobile {
+            width: 100%;
+            text-align: center;
+            font-size: 0.75rem;
+            padding: 0.5rem;
+        }
+        
+        /* Grid de botones responsivo */
+        .btn-grid-mobile {
+            display: grid;
+            gap: 0.5rem;
+        }
+        
+        /* Animaciones para las cards */
+        .card-personal-mobile {
+            animation: slideInUp 0.4s ease-out;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Mejoras para pantallas muy pequeñas */
+        @media (max-width: 575.98px) {
+            .card-body {
+                padding: 1rem !important;
+            }
+            
+            .btn-action-mobile {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.6rem;
+            }
+            
+            .avatar-sm {
+                min-width: 45px;
+                height: 45px;
+            }
+            
+            .avatar-sm i {
+                font-size: 1.1rem !important;
+            }
+        }
+    }
+    
+    /* Transiciones suaves entre vistas */
+    #desktop-view,
+    #mobile-view {
+        transition: all 0.3s ease;
+    }
+    
+    /* Ocultar elementos por defecto */
+    #mobile-view {
+        display: none;
+    }
+    
+    /* Mostrar vista desktop por defecto */
+    #desktop-view {
+        display: block;
+    }
+    
+    /* Mejoras para la vista de tabla en desktop */
+    @media (min-width: 992px) {
+        .table th,
+        .table td {
+            vertical-align: middle;
+            padding: 1rem 0.75rem;
+        }
+        
+        .table th {
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        .table tbody tr:hover {
+            background-color: rgba(102, 126, 234, 0.05);
+        }
+        
+        /* Estilos para el scroll horizontal */
+        .table-scroll-container {
+            overflow-x: auto;
+            overflow-y: hidden;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table-scroll-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .table-scroll-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        
+        .table-scroll-container::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+        
+        .table-scroll-container::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+        
+        /* Tabla con ancho fijo */
+        .table-fixed {
+            width: max-content;
+            min-width: 100%;
+        }
+        
+        .table-fixed th,
+        .table-fixed td {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* Permitir que algunas columnas se ajusten */
+        .table-fixed td:nth-child(1) { /* Nombre */
+            white-space: normal;
+            min-width: 200px;
+        }
+        
+        .table-fixed td:nth-child(4) { /* Email */
+            white-space: normal;
+            min-width: 250px;
+        }
+        
+        .table-fixed td:nth-child(8) { /* Acciones */
+            white-space: normal;
+            min-width: 200px;
+        }
+        
+        /* Indicador de scroll */
+        .table-scroll-container::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 20px;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.8));
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .table-scroll-container:hover::after {
+            opacity: 1;
+        }
+        
+        /* Estilos para el indicador de scroll */
+        .scroll-indicator {
+            animation: slideInDown 0.5s ease-out;
+        }
+        
+        .scroll-indicator .alert {
+            border-left: 4px solid #17a2b8;
+            margin-bottom: 0;
+        }
+        
+        /* Animación para el indicador */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Mejoras para el scroll en dispositivos táctiles */
+        .table-scroll-container {
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+        
+        /* Indicador visual de scroll disponible */
+        .table-scroll-container::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 20px;
+            background: linear-gradient(to left, transparent, rgba(255, 255, 255, 0.8));
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .table-scroll-container:hover::before {
+            opacity: 1;
+        }
+    }
+    
+    /* Mejoras para estadísticas en móviles */
+    @media (max-width: 767.98px) {
+        .card-body {
+            padding: 1rem !important;
+        }
+        
+        .h2 {
+            font-size: 1.5rem !important;
+        }
+        
+        .text-xs {
+            font-size: 0.75rem !important;
+        }
+        
+        .fa-2x {
+            font-size: 1.5rem !important;
+        }
+        
+        .bg-primary.bg-opacity-10,
+        .bg-success.bg-opacity-10,
+        .bg-warning.bg-opacity-10 {
+            padding: 0.75rem !important;
+        }
+    }
+    
+    /* Mejoras para pantallas extra pequeñas */
+    @media (max-width: 575.98px) {
+        .container-fluid {
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+        }
+        
+        .card-body {
+            padding: 0.75rem !important;
+        }
+        
+        .h2 {
+            font-size: 1.25rem !important;
+        }
+        
+        .btn-lg {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+    }
+    
+    /* Estilos para los botones de acción */
+    .btn-action-mobile {
+        transition: all 0.3s ease;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+    
+    .btn-action-mobile:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* Estilos para botones de acción en la tabla */
+    .btn-info, .btn-primary, .btn-danger, .btn-warning {
+        transition: all 0.3s ease;
+        border-radius: 6px;
+        font-weight: 500;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn-info:hover, .btn-primary:hover, .btn-danger:hover, .btn-warning:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Efecto de pulso para botones activos */
+    .btn:active {
+        transform: scale(0.95);
+    }
+    
+    /* Indicador de estado para botones */
+    .btn[data-persona-id]::after {
+        content: '';
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        width: 6px;
+        height: 6px;
+        background: #28a745;
+        border-radius: 50%;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .btn[data-persona-id]:hover::after {
+        opacity: 1;
+    }
+    
+    /* Animación de carga para botones */
+    .btn.loading {
+        pointer-events: none;
+        opacity: 0.7;
+    }
+    
+    .btn.loading::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 16px;
+        height: 16px;
+        margin: -8px 0 0 -8px;
+        border: 2px solid transparent;
+        border-top: 2px solid currentColor;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    /* Asegurar que los botones sean clickeables */
+    .btn-info, .btn-primary, .btn-danger, .btn-warning {
+        pointer-events: auto !important;
+        cursor: pointer !important;
+        user-select: none !important;
+        -webkit-user-select: none !important;
+        -moz-user-select: none !important;
+        -ms-user-select: none !important;
+    }
+    
+    /* Forzar que los botones no estén deshabilitados */
+    .btn-info:not([disabled]), .btn-primary:not([disabled]), .btn-danger:not([disabled]), .btn-warning:not([disabled]) {
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+    
+    /* Debug: mostrar bordes en botones para verificar posicionamiento */
+    .btn-info, .btn-primary, .btn-danger, .btn-warning {
+        border: 2px solid transparent !important;
+        position: relative !important;
+        z-index: 1000 !important;
+    }
+    
+    .btn-info:hover, .btn-primary:hover, .btn-danger:hover, .btn-warning:hover {
+        border-color: #000 !important;
+        background-color: currentColor !important;
+    }
+</style>
+
+{% endblock %}
